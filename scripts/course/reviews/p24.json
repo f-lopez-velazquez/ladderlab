@@ -1,0 +1,312 @@
+{
+  "id": 24,
+  "extra": [
+    {
+      "before": "cierre-paro",
+      "steps": [
+        {
+          "say": "Gira el selector S3_RECETA a 1 y enseguida mantén apretado el botón S1_INICIO y, sin soltarlo, regresa el selector S3_RECETA a 0.",
+          "act": {
+            "all": [
+              {
+                "toggle": "S3_RECETA"
+              },
+              {
+                "hold": "S1_INICIO",
+                "s": 2.5,
+                "after": 0.6
+              },
+              {
+                "toggleOff": "S3_RECETA",
+                "after": 1.2
+              }
+            ]
+          },
+          "id": "prueba-1-1",
+          "auto": true,
+          "title": "Preparación de la prueba 1",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        },
+        {
+          "say": "Suelta todo, no toques nada y observa la máquina.",
+          "act": {
+            "none": true
+          },
+          "settle": 0.8,
+          "within": 3,
+          "expect": {
+            "sig": "%Q1.0",
+            "is": false
+          },
+          "title": "Prueba a fondo: S3_RECETA, S1_INICIO y S3_RECETA",
+          "ok": "Así es: la luz H3_RECETA_NARANJA está apagada.",
+          "fail": "No es lo que esperaba: la luz H3_RECETA_NARANJA debe estar apagada.",
+          "note": "En esta situación la luz H3_RECETA_NARANJA debe estar apagada. Si no es así, algo falta en cómo se decide esa salida.",
+          "avoid": "No debe pasar lo contrario: la luz H3_RECETA_NARANJA encendida.",
+          "id": "prueba-1-2",
+          "auto": true
+        }
+      ],
+      "rules": [],
+      "kind": "state"
+    },
+    {
+      "before": "cierre-paro",
+      "steps": [
+        {
+          "say": "Mantén apretado el botón S1_INICIO y, sin soltarlo, mantén apretado el botón S2_PARO y, sin soltarlo, gira el selector S3_RECETA a 1.",
+          "act": {
+            "all": [
+              {
+                "hold": "S1_INICIO",
+                "s": 3.6
+              },
+              {
+                "hold": "S2_PARO",
+                "s": 2.5,
+                "after": 0.6
+              },
+              {
+                "toggle": "S3_RECETA",
+                "after": 1.2
+              }
+            ]
+          },
+          "id": "prueba-2-1",
+          "auto": true,
+          "title": "Preparación de la prueba 2",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        },
+        {
+          "say": "Suelta todo, no toques nada y observa la máquina.",
+          "act": {
+            "none": true
+          },
+          "settle": 0.8,
+          "within": 3,
+          "expect": {
+            "sig": "%Q0.7",
+            "is": false
+          },
+          "title": "Prueba a fondo: S1_INICIO, S2_PARO y S3_RECETA",
+          "ok": "Así es: la luz H2_RECETA_VERDE está apagada.",
+          "fail": "No es lo que esperaba: la luz H2_RECETA_VERDE debe estar apagada.",
+          "note": "En esta situación la luz H2_RECETA_VERDE debe estar apagada. Si no es así, algo falta en cómo se decide esa salida.",
+          "avoid": "No debe pasar lo contrario: la luz H2_RECETA_VERDE encendida.",
+          "id": "prueba-2-2",
+          "auto": true
+        },
+        {
+          "say": "Regresa el selector S3_RECETA a 0.",
+          "act": {
+            "toggleOff": "S3_RECETA"
+          },
+          "id": "prueba-2-3",
+          "auto": true,
+          "title": "Preparación de la prueba 2",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        }
+      ],
+      "rules": [],
+      "kind": "state"
+    },
+    {
+      "before": "cierre-paro",
+      "steps": [
+        {
+          "say": "Pulsa el paro de emergencia S0_EMERGENCIA y enseguida gira el selector S3_RECETA a 1.",
+          "act": {
+            "all": [
+              {
+                "toggle": "S0_EMERGENCIA"
+              },
+              {
+                "toggle": "S3_RECETA",
+                "after": 0.6
+              }
+            ]
+          },
+          "id": "prueba-4-1",
+          "auto": true,
+          "title": "Preparación de la prueba 4",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        },
+        {
+          "say": "Suelta todo, no toques nada y observa la máquina.",
+          "act": {
+            "none": true
+          },
+          "settle": 0.8,
+          "within": 3,
+          "expect": {
+            "sig": "%Q1.0",
+            "is": false
+          },
+          "title": "Prueba a fondo: S0_EMERGENCIA y S3_RECETA",
+          "ok": "Así es: la luz H3_RECETA_NARANJA está apagada.",
+          "fail": "No es lo que esperaba: la luz H3_RECETA_NARANJA debe estar apagada.",
+          "note": "En esta situación la luz H3_RECETA_NARANJA debe estar apagada. Si no es así, algo falta en cómo se decide esa salida.",
+          "avoid": "No debe pasar lo contrario: la luz H3_RECETA_NARANJA encendida.",
+          "id": "prueba-4-2",
+          "auto": true
+        },
+        {
+          "say": "Libera el paro de emergencia S0_EMERGENCIA.",
+          "act": {
+            "toggleOff": "S0_EMERGENCIA"
+          },
+          "id": "prueba-4-3",
+          "auto": true,
+          "title": "Preparación de la prueba 4",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        },
+        {
+          "say": "Regresa el selector S3_RECETA a 0.",
+          "act": {
+            "toggleOff": "S3_RECETA"
+          },
+          "id": "prueba-4-4",
+          "auto": true,
+          "title": "Preparación de la prueba 4",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        }
+      ],
+      "rules": [],
+      "kind": "state"
+    },
+    {
+      "before": "cierre-paro",
+      "steps": [
+        {
+          "say": "Pulsa el paro de emergencia S0_EMERGENCIA.",
+          "act": {
+            "toggle": "S0_EMERGENCIA"
+          },
+          "id": "prueba-6-1",
+          "auto": true,
+          "title": "Preparación de la prueba 6",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        },
+        {
+          "say": "Suelta todo, no toques nada y observa la máquina.",
+          "act": {
+            "none": true
+          },
+          "settle": 8,
+          "within": 10.5,
+          "expect": {
+            "all": [
+              {
+                "sig": "%Q1.1",
+                "is": true
+              },
+              {
+                "sig": "%Q1.2",
+                "is": false
+              }
+            ]
+          },
+          "title": "Prueba a fondo: S0_EMERGENCIA",
+          "ok": "Así es: la luz H4_ALARMA está encendida y la sirena BZ1_AVISO está callada.",
+          "fail": "No es lo que esperaba: la luz H4_ALARMA debe estar encendida y la sirena BZ1_AVISO debe estar callada.",
+          "note": "En esta situación la luz H4_ALARMA debe estar encendida y la sirena BZ1_AVISO debe estar callada. Si no es así, algo falta en cómo se decide esa salida.",
+          "avoid": "No debe pasar lo contrario: la luz H4_ALARMA apagada y la sirena BZ1_AVISO sonando.",
+          "id": "prueba-6-2",
+          "auto": true
+        },
+        {
+          "say": "Libera el paro de emergencia S0_EMERGENCIA.",
+          "act": {
+            "toggleOff": "S0_EMERGENCIA"
+          },
+          "id": "prueba-6-3",
+          "auto": true,
+          "title": "Preparación de la prueba 6",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        }
+      ],
+      "rules": [],
+      "kind": "state"
+    },
+    {
+      "before": "end",
+      "steps": [],
+      "rules": [
+        {
+          "id": "auto-7-1",
+          "when": {
+            "all": [
+              {
+                "sig": "%I0.1",
+                "is": false
+              },
+              {
+                "sig": "%Q1.0",
+                "is": true
+              }
+            ]
+          },
+          "for": 0.06,
+          "say": [
+            "¡Alto! La luz H3_RECETA_NARANJA está encendida con el botón S2_PARO apretado. ¡Eso no debe pasar!",
+            "¡Oye! La luz H3_RECETA_NARANJA no debe estar encendida con el botón S2_PARO apretado."
+          ],
+          "severity": "warn",
+          "target": "H3_RECETA_NARANJA"
+        }
+      ]
+    },
+    {
+      "before": "end",
+      "steps": [],
+      "rules": [
+        {
+          "id": "auto-8-1",
+          "when": {
+            "all": [
+              {
+                "sig": "%I0.1",
+                "is": false
+              },
+              {
+                "sig": "%Q0.7",
+                "is": true
+              }
+            ]
+          },
+          "for": 0.06,
+          "say": [
+            "¡Alto! La luz H2_RECETA_VERDE está encendida con el botón S2_PARO apretado. ¡Eso no debe pasar!",
+            "¡Oye! La luz H2_RECETA_VERDE no debe estar encendida con el botón S2_PARO apretado."
+          ],
+          "severity": "warn",
+          "target": "H2_RECETA_VERDE"
+        }
+      ]
+    }
+  ]
+}

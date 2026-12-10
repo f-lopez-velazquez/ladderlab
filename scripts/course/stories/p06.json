@@ -1,0 +1,124 @@
+[
+  {
+    "kind": "escena",
+    "title": "Clasificación de cajas por color",
+    "text": "En un centro de distribución de paquetería, las cajas rojas corresponden a envíos urgentes y deben apartarse hacia una zona especial, mientras que el resto continúa por la vía normal.",
+    "focus": [
+      "BANDA",
+      "LINEA"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "point",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "idle",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Manos a la obra! Revisemos los equipos antes de ponerlos en marcha.",
+    "at": "reposo-inicial"
+  },
+  {
+    "kind": "uso",
+    "title": "Operación normal del puesto de trabajo",
+    "text": "El operador pulsa los mandos de marcha para iniciar el proceso productivo con seguridad, verificando que los sensores y actuadores respondan en el orden previsto.",
+    "focus": [
+      "LINEA",
+      "BANDA"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Damos la orden y la máquina arranca de inmediato con suavidad!",
+    "at": "arranque-linea"
+  },
+  {
+    "kind": "maquina",
+    "title": "Comportamiento continuo y señalización",
+    "text": "Separa automáticamente las cajas rojas hacia el rack B con el desviador temporizado y envía las demás cajas al rack A.",
+    "focus": [
+      "BANDA",
+      "SENSOR_COLOR"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "happy",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "idle"
+      }
+    ],
+    "speaker": 1,
+    "say": "Señalización clara en el tablero: los actuadores cumplen su ciclo de trabajo.",
+    "at": "caja-normal"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "choque",
+    "title": "Riesgo de daño o falla en la maniobra",
+    "text": "Si el desviador no se activa a tiempo con las cajas rojas o golpea una caja equivocada, la mercancía se desvía al ramal erróneo o se estrella contra la guía lateral.",
+    "focus": [
+      "BANDA",
+      "LINEA"
+    ],
+    "tag": [
+      "BANDA"
+    ],
+    "target": "BANDA",
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "angry",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Cuidado! ¡Esa caja no debía desviarse hacia este estante!",
+    "at": "detecta-roja",
+    "boom": "¡CRASH!"
+  },
+  {
+    "kind": "meta",
+    "title": "Automatización confiable y protegida",
+    "text": "La instalación cumple todas las pautas de seguridad, protege a los operadores, evita mermas de material y supera con éxito la supervisión del puesto.",
+    "focus": [
+      "BANDA",
+      "SENSOR_COLOR"
+    ],
+    "tag": [
+      "SENSOR_COLOR"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "cheer",
+        "pose": "wave"
+      },
+      {
+        "who": "sup",
+        "mood": "happy",
+        "pose": "stand"
+      }
+    ],
+    "say": "¡Excelente trabajo! Proceso estable, seguro y listo para producción.",
+    "at": "reposo-inicial"
+  }
+]

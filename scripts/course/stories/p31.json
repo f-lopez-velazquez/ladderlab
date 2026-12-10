@@ -1,0 +1,124 @@
+[
+  {
+    "kind": "escena",
+    "title": "Arranque escalonado y paro en cascada de tres ba",
+    "text": "En una nave de embarque, tres bandas transportadoras en serie trasladan cajas hacia la bahía de carga. Para evitar atoros y picos de corriente, arrancan de la última a la primera y se detienen en cascada inversa.",
+    "focus": [
+      "B1",
+      "ARRANQUE"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "point",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "idle",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Manos a la obra! Revisemos los equipos antes de ponerlos en marcha.",
+    "at": "arranque-b3"
+  },
+  {
+    "kind": "uso",
+    "title": "Operación normal del puesto de trabajo",
+    "text": "El operador pulsa los mandos de marcha para iniciar el proceso productivo con seguridad, verificando que los sensores y actuadores respondan en el orden previsto.",
+    "focus": [
+      "ARRANQUE",
+      "B1"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Damos la orden y la máquina arranca de inmediato con suavidad!",
+    "at": "arranque-b2"
+  },
+  {
+    "kind": "maquina",
+    "title": "Comportamiento continuo y señalización",
+    "text": "Coordina la secuencia temporal inversa de arranque y directa de parada, con evacuación automática y bloqueo total ante averías.",
+    "focus": [
+      "B1",
+      "TORRE"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "happy",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "idle"
+      }
+    ],
+    "speaker": 1,
+    "say": "Señalización clara en el tablero: los actuadores cumplen su ciclo de trabajo.",
+    "at": "arranque-b1"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "atasco",
+    "title": "Riesgo de daño o falla en la maniobra",
+    "text": "Si una de las bandas intermedias se detiene por sobrecarga térmica y las bandas anteriores no paran de inmediato, las cajas se amontonan en la unión.",
+    "focus": [
+      "B1",
+      "ARRANQUE"
+    ],
+    "tag": [
+      "B1"
+    ],
+    "target": "B1",
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "angry",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Atasco en cascada! ¡Una banda falló y las demás deben detenerse ya!",
+    "at": "transporte-cajas",
+    "boom": "¡CLONK!"
+  },
+  {
+    "kind": "meta",
+    "title": "Automatización confiable y protegida",
+    "text": "La instalación cumple todas las pautas de seguridad, protege a los operadores, evita mermas de material y supera con éxito la supervisión del puesto.",
+    "focus": [
+      "B1",
+      "TORRE"
+    ],
+    "tag": [
+      "TORRE"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "cheer",
+        "pose": "wave"
+      },
+      {
+        "who": "sup",
+        "mood": "happy",
+        "pose": "stand"
+      }
+    ],
+    "say": "¡Excelente trabajo! Proceso estable, seguro y listo para producción.",
+    "at": "arranque-b3"
+  }
+]

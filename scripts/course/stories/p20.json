@@ -1,0 +1,124 @@
+[
+  {
+    "kind": "escena",
+    "title": "Centro de distribución con tres destinos",
+    "text": "En un centro logístico, las cajas rojas van al destino A, las azules al B y el resto al C. Cada estación cuenta sus paquetes y avisa cuando se llena para proteger la línea.",
+    "focus": [
+      "PB_RESET",
+      "SW_LINEA"
+    ],
+    "cast": [
+      {
+        "who": "tono",
+        "mood": "point",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "idle",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Manos a la obra! Revisemos los equipos antes de ponerlos en marcha.",
+    "at": "arranque"
+  },
+  {
+    "kind": "uso",
+    "title": "Operación normal del puesto de trabajo",
+    "text": "El operador pulsa los mandos de marcha para iniciar el proceso productivo con seguridad, verificando que los sensores y actuadores respondan en el orden previsto.",
+    "focus": [
+      "SW_LINEA",
+      "PB_RESET"
+    ],
+    "cast": [
+      {
+        "who": "tono",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Damos la orden y la máquina arranca de inmediato con suavidad!",
+    "at": "clasifica-roja"
+  },
+  {
+    "kind": "maquina",
+    "title": "Comportamiento continuo y señalización",
+    "text": "Clasifica cajas por color a tres destinos con conteo individual, parando la línea si un rack se llena o si se presiona el paro de emergencia.",
+    "focus": [
+      "PB_RESET",
+      "TORRE_ROJO"
+    ],
+    "cast": [
+      {
+        "who": "tono",
+        "mood": "happy",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "idle"
+      }
+    ],
+    "speaker": 1,
+    "say": "Señalización clara en el tablero: los actuadores cumplen su ciclo de trabajo.",
+    "at": "clasifica-azul"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "caida",
+    "title": "Riesgo de daño o falla en la maniobra",
+    "text": "Si los sensores de color confunden el paquete o los desviadores tardan en actuar, los paquetes terminan en el contenedor equivocado o caen de la banda.",
+    "focus": [
+      "PB_RESET",
+      "SW_LINEA"
+    ],
+    "tag": [
+      "PB_RESET"
+    ],
+    "target": "PB_RESET",
+    "cast": [
+      {
+        "who": "tono",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "angry",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Paquete descarriado! ¡El desviador actuó con retraso y golpeó la caja!",
+    "at": "clasifica-resto",
+    "boom": "¡PLAF!"
+  },
+  {
+    "kind": "meta",
+    "title": "Automatización confiable y protegida",
+    "text": "La instalación cumple todas las pautas de seguridad, protege a los operadores, evita mermas de material y supera con éxito la supervisión del puesto.",
+    "focus": [
+      "PB_RESET",
+      "TORRE_ROJO"
+    ],
+    "tag": [
+      "TORRE_ROJO"
+    ],
+    "cast": [
+      {
+        "who": "tono",
+        "mood": "cheer",
+        "pose": "wave"
+      },
+      {
+        "who": "sup",
+        "mood": "happy",
+        "pose": "stand"
+      }
+    ],
+    "say": "¡Excelente trabajo! Proceso estable, seguro y listo para producción.",
+    "at": "arranque"
+  }
+]

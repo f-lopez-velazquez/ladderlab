@@ -1,0 +1,124 @@
+[
+  {
+    "kind": "escena",
+    "title": "Riego por ciclos con sensor de lluvia",
+    "text": "En un jardín, una bomba saca agua de la cisterna y riega en tres ciclos con pausa. Si llueve se cancela el riego, y si la cisterna se vacía todo se detiene.",
+    "focus": [
+      "B1",
+      "AUTO"
+    ],
+    "cast": [
+      {
+        "who": "pepe",
+        "mood": "point",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "idle",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Manos a la obra! Revisemos los equipos antes de ponerlos en marcha.",
+    "at": "reposo"
+  },
+  {
+    "kind": "uso",
+    "title": "Operación normal del puesto de trabajo",
+    "text": "El operador pulsa los mandos de marcha para iniciar el proceso productivo con seguridad, verificando que los sensores y actuadores respondan en el orden previsto.",
+    "focus": [
+      "AUTO",
+      "B1"
+    ],
+    "cast": [
+      {
+        "who": "pepe",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Damos la orden y la máquina arranca de inmediato con suavidad!",
+    "at": "manual"
+  },
+  {
+    "kind": "maquina",
+    "title": "Comportamiento continuo y señalización",
+    "text": "controla el riego automático de tres ciclos con pausa, el riego manual, la cancelación por lluvia y el paro por falta de agua.",
+    "focus": [
+      "B1",
+      "TORRE"
+    ],
+    "cast": [
+      {
+        "who": "pepe",
+        "mood": "happy",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "idle"
+      }
+    ],
+    "speaker": 1,
+    "say": "Señalización clara en el tablero: los actuadores cumplen su ciclo de trabajo.",
+    "at": "suelta-manual"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "derrame",
+    "title": "Riesgo de daño o falla en la maniobra",
+    "text": "Si los aspersores riegan durante una tormenta o la cisterna se agota sin detener la bomba, se desperdicia agua potable y la bomba se sobrecalienta.",
+    "focus": [
+      "B1",
+      "AUTO"
+    ],
+    "tag": [
+      "B1"
+    ],
+    "target": "B1",
+    "cast": [
+      {
+        "who": "pepe",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "angry",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Desperdicio de agua! ¡El sensor de lluvia debía cancelar el riego!",
+    "at": "llueve",
+    "boom": "¡AGUA!"
+  },
+  {
+    "kind": "meta",
+    "title": "Automatización confiable y protegida",
+    "text": "La instalación cumple todas las pautas de seguridad, protege a los operadores, evita mermas de material y supera con éxito la supervisión del puesto.",
+    "focus": [
+      "B1",
+      "TORRE"
+    ],
+    "tag": [
+      "TORRE"
+    ],
+    "cast": [
+      {
+        "who": "pepe",
+        "mood": "cheer",
+        "pose": "wave"
+      },
+      {
+        "who": "sup",
+        "mood": "happy",
+        "pose": "stand"
+      }
+    ],
+    "say": "¡Excelente trabajo! Proceso estable, seguro y listo para producción.",
+    "at": "reposo"
+  }
+]

@@ -1,0 +1,13 @@
+CODEGO INDUSTRIAL - 40 PRACTICAS GUIADAS
+Version verificada: 6.9.0
+
+1. Lee el cuaderno PDF o la guía interactiva en la web: objetivo, qué debe lograr tu máquina y la demostración con El Supervisor.
+2. En la aplicación, usa "Abrir" y elige Pxx-inicio.ladder (o pulsa "Cargar" en la lista de prácticas).
+3. La planta ya está armada y conectada. El Ladder está vacío.
+4. Programa tu solución y valida. Simular permite probar libremente; Revisar con el Supervisor inicia la evaluación paso a paso. Para dos pulsadores juntos, usa dos dedos, teclas 1-9 o Multimando en la planta.
+5. Guarda con otro nombre para conservar el archivo de inicio limpio.
+
+Todos los pines empiezan sin asignar. Las prácticas se realizan sin Arduino.
+No se incluyen soluciones, programas de referencia ni resultados contestados.
+Aplicación: https://zolvek.com.mx/productos/codego-industrial/app/
+Alternativa: https://study-do.web.app/

@@ -1,0 +1,255 @@
+{
+  "id": 20,
+  "extra": [
+    {
+      "before": "start",
+      "steps": [
+        {
+          "say": "Pulsa el paro de emergencia EMERGENCIA.",
+          "act": {
+            "toggle": "EMERGENCIA"
+          },
+          "id": "prueba-1-1",
+          "auto": true,
+          "title": "Preparación de la prueba 1",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        },
+        {
+          "say": "Suelta todo, no toques nada y observa la máquina.",
+          "act": {
+            "none": true
+          },
+          "settle": 0.8,
+          "within": 3,
+          "expect": {
+            "sig": "%Q0.5",
+            "is": false
+          },
+          "title": "Prueba a fondo: EMERGENCIA",
+          "ok": "Así es: la luz ámbar de TORRE_ROJO está apagada.",
+          "fail": "No es lo que esperaba: la luz ámbar de TORRE_ROJO debe estar apagada.",
+          "note": "En esta situación la luz ámbar de TORRE_ROJO debe estar apagada. Si no es así, algo falta en cómo se decide esa salida.",
+          "avoid": "No debe pasar lo contrario: la luz ámbar de TORRE_ROJO encendida.",
+          "id": "prueba-1-2",
+          "auto": true
+        },
+        {
+          "say": "Libera el paro de emergencia EMERGENCIA.",
+          "act": {
+            "toggleOff": "EMERGENCIA"
+          },
+          "id": "prueba-1-3",
+          "auto": true,
+          "title": "Preparación de la prueba 1",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        }
+      ],
+      "rules": [],
+      "kind": "state"
+    },
+    {
+      "before": "start",
+      "steps": [
+        {
+          "say": "Pulsa el paro de emergencia EMERGENCIA.",
+          "act": {
+            "toggle": "EMERGENCIA"
+          },
+          "id": "prueba-2-1",
+          "auto": true,
+          "title": "Preparación de la prueba 2",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        },
+        {
+          "say": "Suelta todo, no toques nada y observa la máquina.",
+          "act": {
+            "none": true
+          },
+          "settle": 8,
+          "within": 10.5,
+          "expect": {
+            "sig": "%Q0.4",
+            "is": true
+          },
+          "title": "Prueba a fondo: EMERGENCIA",
+          "ok": "Así es: la luz roja de TORRE_ROJO está encendida.",
+          "fail": "No es lo que esperaba: la luz roja de TORRE_ROJO debe estar encendida.",
+          "note": "En esta situación la luz roja de TORRE_ROJO debe estar encendida. Si no es así, algo falta en cómo se decide esa salida.",
+          "avoid": "No debe pasar lo contrario: la luz roja de TORRE_ROJO apagada.",
+          "id": "prueba-2-2",
+          "auto": true
+        },
+        {
+          "say": "Libera el paro de emergencia EMERGENCIA.",
+          "act": {
+            "toggleOff": "EMERGENCIA"
+          },
+          "id": "prueba-2-3",
+          "auto": true,
+          "title": "Preparación de la prueba 2",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        }
+      ],
+      "rules": [],
+      "kind": "state"
+    },
+    {
+      "before": "start",
+      "steps": [
+        {
+          "say": "Antes de tocar nada, observa la planta en reposo.",
+          "act": {
+            "none": true
+          },
+          "settle": 0.8,
+          "within": 3,
+          "expect": {
+            "all": [
+              {
+                "sig": "%Q0.6",
+                "is": false
+              },
+              {
+                "sig": "%Q0.0",
+                "is": false
+              },
+              {
+                "sig": "%Q0.1",
+                "is": false
+              },
+              {
+                "sig": "%Q1.1",
+                "is": false
+              }
+            ]
+          },
+          "title": "La planta en reposo",
+          "ok": "Así es: la luz verde de TORRE_ROJO está apagada y todas las bandas están detenidas.",
+          "fail": "No es lo que esperaba: la luz verde debe estar apagada y las bandas detenidas.",
+          "note": "En esta situación la luz verde de TORRE_ROJO debe estar apagada, la banda CV_PRINCIPAL debe estar detenida, la banda CV_TRAMO2 debe estar detenida y la banda CV_RAMAL_C debe estar detenida. Si no es así, algo falta en cómo se decide esa salida.",
+          "avoid": "No debe pasar lo contrario: la luz verde de TORRE_ROJO encendida, la banda CV_PRINCIPAL avanzando, la banda CV_TRAMO2 avanzando y la banda CV_RAMAL_C avanzando.",
+          "id": "prueba-3-1",
+          "auto": true
+        }
+      ],
+      "rules": [],
+      "kind": "state"
+    },
+    {
+      "before": "start",
+      "steps": [
+        {
+          "say": "Antes de tocar nada, observa la planta en reposo.",
+          "act": {
+            "none": true
+          },
+          "settle": 8,
+          "within": 10.5,
+          "expect": {
+            "sig": "%Q0.5",
+            "is": true
+          },
+          "title": "La planta en reposo",
+          "ok": "Así es: la luz ámbar de TORRE_ROJO está encendida.",
+          "fail": "No es lo que esperaba: la luz ámbar de TORRE_ROJO debe estar encendida.",
+          "note": "En esta situación la luz ámbar de TORRE_ROJO debe estar encendida. Si no es así, algo falta en cómo se decide esa salida.",
+          "avoid": "No debe pasar lo contrario: la luz ámbar de TORRE_ROJO apagada.",
+          "id": "prueba-4-1",
+          "auto": true
+        }
+      ],
+      "rules": [],
+      "kind": "state"
+    },
+    {
+      "before": "cierre-jornada",
+      "steps": [
+        {
+          "say": "Sin tocar nada, observa un momento cómo está la máquina.",
+          "act": {
+            "none": true
+          },
+          "settle": 8,
+          "within": 10.5,
+          "expect": {
+            "sig": "%Q0.4",
+            "is": true
+          },
+          "title": "Estado de la máquina",
+          "ok": "Así es: la luz roja de TORRE_ROJO está encendida.",
+          "fail": "No es lo que esperaba: la luz roja de TORRE_ROJO debe estar encendida.",
+          "note": "En esta situación la luz roja de TORRE_ROJO debe estar encendida. Si no es así, algo falta en cómo se decide esa salida.",
+          "avoid": "No debe pasar lo contrario: la luz roja de TORRE_ROJO apagada.",
+          "id": "prueba-5-1",
+          "auto": true
+        }
+      ],
+      "rules": [],
+      "kind": "state"
+    },
+    {
+      "before": "start",
+      "steps": [
+        {
+          "say": "Antes de tocar nada, observa la planta en reposo.",
+          "act": {
+            "none": true
+          },
+          "settle": 0.8,
+          "within": 3,
+          "expect": {
+            "sig": "%Q0.4",
+            "is": false
+          },
+          "title": "La planta en reposo",
+          "ok": "Así es: la luz roja de TORRE_ROJO está apagada.",
+          "fail": "No es lo que esperaba: la luz roja de TORRE_ROJO debe estar apagada.",
+          "note": "En esta situación la luz roja de TORRE_ROJO debe estar apagada. Si no es así, algo falta en cómo se decide esa salida.",
+          "avoid": "No debe pasar lo contrario: la luz roja de TORRE_ROJO encendida.",
+          "id": "prueba-6-1",
+          "auto": true
+        }
+      ],
+      "rules": [],
+      "kind": "state"
+    },
+    {
+      "before": "cierre-jornada",
+      "steps": [
+        {
+          "say": "Sin tocar nada, observa un momento cómo está la máquina.",
+          "act": {
+            "none": true
+          },
+          "settle": 8,
+          "within": 10.5,
+          "expect": {
+            "sig": "%Q0.7",
+            "is": true
+          },
+          "title": "Estado de la máquina",
+          "ok": "Así es: la sirena de TORRE_ROJO está sonando.",
+          "fail": "No es lo que esperaba: la sirena de TORRE_ROJO debe estar sonando.",
+          "note": "En esta situación la sirena de TORRE_ROJO debe estar sonando. Si no es así, algo falta en cómo se decide esa salida.",
+          "avoid": "No debe pasar lo contrario: la sirena de TORRE_ROJO callada.",
+          "id": "prueba-7-1",
+          "auto": true
+        }
+      ],
+      "rules": [],
+      "kind": "state"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+[
+  {
+    "kind": "escena",
+    "title": "Armado de pedidos por tamaño",
+    "text": "En un centro logístico automatizado, el operario selecciona pedidos de tamaño chico (3 cajas), mediano (5) o grande (8). La tolva suministra la cantidad exacta y el sistema avisa al completar.",
+    "focus": [
+      "BANDA",
+      "PEDIDO_MEDIANO"
+    ],
+    "cast": [
+      {
+        "who": "paty",
+        "mood": "point",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "idle",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Manos a la obra! Revisemos los equipos antes de ponerlos en marcha.",
+    "at": "inicio-pedido-chico"
+  },
+  {
+    "kind": "uso",
+    "title": "Operación normal del puesto de trabajo",
+    "text": "El operador pulsa los mandos de marcha para iniciar el proceso productivo con seguridad, verificando que los sensores y actuadores respondan en el orden previsto.",
+    "focus": [
+      "PEDIDO_MEDIANO",
+      "BANDA"
+    ],
+    "cast": [
+      {
+        "who": "paty",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Damos la orden y la máquina arranca de inmediato con suavidad!",
+    "at": "cambio-sabotaje-selectores"
+  },
+  {
+    "kind": "maquina",
+    "title": "Comportamiento continuo y señalización",
+    "text": "Controla el suministro exacto de unidades por preset retenido e inmunidad a cambios durante la marcha.",
+    "focus": [
+      "BANDA",
+      "AVISO"
+    ],
+    "cast": [
+      {
+        "who": "paty",
+        "mood": "happy",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "idle"
+      }
+    ],
+    "speaker": 1,
+    "say": "Señalización clara en el tablero: los actuadores cumplen su ciclo de trabajo.",
+    "at": "fin-pedido-chico"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "atasco",
+    "title": "Riesgo de daño o falla en la maniobra",
+    "text": "Si se cambia la selección del selector mientras la banda está despachando, el pedido sale con cajas faltantes o de tamaño equivocado para el cliente.",
+    "focus": [
+      "BANDA",
+      "PEDIDO_MEDIANO"
+    ],
+    "tag": [
+      "BANDA"
+    ],
+    "target": "BANDA",
+    "cast": [
+      {
+        "who": "paty",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "angry",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Error de surtido! ¡No se debe cambiar el selector en medio del conteo!",
+    "at": "bloqueo-nuevo-pedido",
+    "boom": "¡ALTO!"
+  },
+  {
+    "kind": "meta",
+    "title": "Automatización confiable y protegida",
+    "text": "La instalación cumple todas las pautas de seguridad, protege a los operadores, evita mermas de material y supera con éxito la supervisión del puesto.",
+    "focus": [
+      "BANDA",
+      "AVISO"
+    ],
+    "tag": [
+      "AVISO"
+    ],
+    "cast": [
+      {
+        "who": "paty",
+        "mood": "cheer",
+        "pose": "wave"
+      },
+      {
+        "who": "sup",
+        "mood": "happy",
+        "pose": "stand"
+      }
+    ],
+    "say": "¡Excelente trabajo! Proceso estable, seguro y listo para producción.",
+    "at": "inicio-pedido-chico"
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "id": 2,
+  "extra": [
+    {
+      "before": "end",
+      "steps": [],
+      "rules": [
+        {
+          "id": "auto-1-1",
+          "when": {
+            "all": [
+              {
+                "sig": "%I0.1",
+                "is": true
+              },
+              {
+                "sig": "%Q0.1",
+                "is": true
+              }
+            ]
+          },
+          "for": 0.06,
+          "say": [
+            "¡Alto! La luz CAJA_LISTA está encendida con el botón RETIRAR apretado. ¡Eso no debe pasar!",
+            "¡Oye! La luz CAJA_LISTA no debe estar encendida con el botón RETIRAR apretado."
+          ],
+          "severity": "warn",
+          "target": "CAJA_LISTA"
+        }
+      ]
+    },
+    {
+      "before": "start",
+      "steps": [
+        {
+          "say": "Antes de tocar nada, observa la planta en reposo.",
+          "act": {
+            "none": true
+          },
+          "settle": 0.8,
+          "within": 3,
+          "expect": {
+            "sig": "%Q0.0",
+            "is": false
+          },
+          "title": "La planta en reposo",
+          "ok": "Así es: la banda BANDA está detenida.",
+          "fail": "No es lo que esperaba: la banda BANDA debe estar detenida.",
+          "note": "En esta situación la banda BANDA debe estar detenida. Si no es así, algo falta en cómo se decide esa salida.",
+          "avoid": "No debe pasar lo contrario: la banda BANDA avanzando.",
+          "id": "prueba-2-1",
+          "auto": true
+        }
+      ],
+      "rules": [],
+      "kind": "state"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+[
+  {
+    "kind": "escena",
+    "title": "Planta de envasado de pintura: mezcla, llenado y",
+    "text": "En una planta de pinturas se prepara un lote verde, se trasvasa al tanque de dosificación y se envasan latas en una banda; la lata que ya no alcanza pintura se desvía a la rampa de rechazo.",
+    "focus": [
+      "TK_MEZCLA",
+      "INICIO"
+    ],
+    "cast": [
+      {
+        "who": "lupita",
+        "mood": "point",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "idle",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Manos a la obra! Revisemos los equipos antes de ponerlos en marcha.",
+    "at": "inicio"
+  },
+  {
+    "kind": "uso",
+    "title": "Operación normal del puesto de trabajo",
+    "text": "El operador pulsa los mandos de marcha para iniciar el proceso productivo con seguridad, verificando que los sensores y actuadores respondan en el orden previsto.",
+    "focus": [
+      "INICIO",
+      "TK_MEZCLA"
+    ],
+    "cast": [
+      {
+        "who": "lupita",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Damos la orden y la máquina arranca de inmediato con suavidad!",
+    "at": "azul"
+  },
+  {
+    "kind": "maquina",
+    "title": "Comportamiento continuo y señalización",
+    "text": "Automatiza el lote completo: mezcla azul y amarillo hasta obtener verde, trasvasa, llena cada lata y manda al rechazo la que no alcance pintura.",
+    "focus": [
+      "TK_MEZCLA",
+      "TORRE"
+    ],
+    "cast": [
+      {
+        "who": "lupita",
+        "mood": "happy",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "idle"
+      }
+    ],
+    "speaker": 1,
+    "say": "Señalización clara en el tablero: los actuadores cumplen su ciclo de trabajo.",
+    "at": "amarillo"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "derrame",
+    "title": "Riesgo de daño o falla en la maniobra",
+    "text": "Si la boquilla dosificadora descarga pintura cuando no hay lata colocada debajo de la válvula, la pintura se derrama sobre la banda y ensucia el motor.",
+    "focus": [
+      "TK_MEZCLA",
+      "INICIO"
+    ],
+    "tag": [
+      "TK_MEZCLA"
+    ],
+    "target": "TK_MEZCLA",
+    "cast": [
+      {
+        "who": "lupita",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "angry",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Pintura derramada! ¡La válvula dosificó sin lata en la posición de llenado!",
+    "at": "batido",
+    "boom": "¡SPLASH!"
+  },
+  {
+    "kind": "meta",
+    "title": "Automatización confiable y protegida",
+    "text": "La instalación cumple todas las pautas de seguridad, protege a los operadores, evita mermas de material y supera con éxito la supervisión del puesto.",
+    "focus": [
+      "TK_MEZCLA",
+      "TORRE"
+    ],
+    "tag": [
+      "TORRE"
+    ],
+    "cast": [
+      {
+        "who": "lupita",
+        "mood": "cheer",
+        "pose": "wave"
+      },
+      {
+        "who": "sup",
+        "mood": "happy",
+        "pose": "stand"
+      }
+    ],
+    "say": "¡Excelente trabajo! Proceso estable, seguro y listo para producción.",
+    "at": "inicio"
+  }
+]

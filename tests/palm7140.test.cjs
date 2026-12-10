@@ -1,0 +1,44 @@
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const P=require('../public/project'),Palm=require('../public/palm-beat-model'),Owner=require('../scripts/palm-beat-owner.cjs'),Plant=require('../public/plant-engine'),Builder=require('../public/ladder-builder'),{LadderEngine}=require('../public/ladder-engine');
+function project(players=1,pairControl='dedicated'){const p=Owner.buildOwnerProject({players,hardware:true});p.recreation.palmBeat=Palm.normalizeSettings({...p.recreation.palmBeat,players,pairControl,combinedPiston:true});Palm.ensureCombinedPiston(p);Palm.ensurePairControls(p);Palm.ensurePlant(p,Plant.create);return p;}
+function rule(){return Builder.compile({conditions:[{address:Palm.IO.clap},{address:Palm.IO.combinedDetector}],output:Palm.IO.combinedPiston,type:'bobina'});}
+function solved(players=1,pairControl='dedicated'){const p=project(players,pairControl);p.rungs.push(rule());return p;}
+function exercise(p,{allColorPistons=false,wrongPiston=false}={}){
+ const cfg=Palm.normalizeSettings({...p.recreation.palmBeat,endless:false,goalMode:'perfect',finishOnGoal:false,debounceMs:18,levels:[{...Palm.DEFAULT_LEVELS[0],bpm:120,duration:40,lives:60,perfectTarget:999,windowMs:240,notes:[...Array.from({length:(1<<(p.recreation.palmBeat.players*2))-1},(_,i)=>({lanes:Array.from({length:p.recreation.palmBeat.players*2},(_,n)=>n).filter(n=>(i+1)&(1<<n))})),...Palm.activePairs(p.recreation.palmBeat).map(({lanes})=>({lanes,gesture:'pair'}))].map((n,i)=>({...n,beat:i*2}))}]}),g=new Palm.Game(cfg),e=new LadderEngine();e.rungs=p.rungs;e.tablaMapeo=p.tablaMapeo;g.start(0);const events=[],states=[];
+ const end=g.notes.at(-1).at+3*g.beatMs+600;for(let wall=0;wall<end;wall+=10){const t=g.time(wall),n=g.notes.find(n=>t>=n.at-20&&t<n.at+80),pairs=Array(6).fill(false),gloves=Array(4).fill(false);if(n){if(n.gesture==='pair'&&cfg.pairControl==='dedicated')pairs[n.pairIndex]=true;else n.lanes.forEach(i=>gloves[i]=true);}
+ const inputs=g.beforeScan(wall,{gloves,pairs});for(const [a,v]of Object.entries(inputs))e.forzarEntrada(a,v);e.ejecutarCiclo(g.ladderTime(wall));if(n?.gesture==='pair'&&inputs[Palm.IO.combinedDetector]){states.push({detectors:Palm.IO.detectors.map(a=>inputs[a]),color:Palm.IO.pistons.map(a=>e.leerValor(a)),combined:e.leerValor(Palm.IO.combinedPiston)});if(allColorPistons)Palm.IO.pistons.forEach(a=>e.escribirValor(a,true));if(wrongPiston){e.escribirValor(Palm.IO.combinedPiston,false);n.lanes.forEach(i=>e.escribirValor(Palm.IO.pistons[i],true));}}
+ events.push(...g.afterScan(wall,a=>e.leerValor(a)));}return {g,e,events,states};
+}
+test('Combined piston is explicitly opt-in; default projects, extra addresses and old four-color rules stay unchanged',()=>{
+ for(const raw of [{},{combinedPiston:'true'},{combinedPiston:1}])assert.equal(Palm.normalizeSettings(raw).combinedPiston,false);
+ const p=Owner.buildOwnerProject({players:1}),before=JSON.stringify(p);assert.equal(Palm.ensureCombinedPiston(p),false);Palm.ensurePlant(p,Plant.create);assert.equal(JSON.stringify(p),before);assert.equal(Palm.signalInfo(p,Palm.IO.combinedPiston).canMapPin,true);
+ assert.ok(Palm.evaluateProgram(p,LadderEngine).every(r=>r.passed));
+});
+test('Only enabling adds virtual clap/detector/piston and a real cylinder counterpart, without a coil or pin changes',()=>{
+ const base=Owner.buildOwnerProject({players:1,hardware:true}),rungs=JSON.stringify(base.rungs),pins=JSON.stringify(Object.fromEntries(Object.entries(base.tablaMapeo).map(([a,s])=>[a,s.pin])));base.recreation.palmBeat.combinedPiston=true;Palm.ensureCombinedPiston(base);Palm.ensurePlant(base,Plant.create);
+ assert.equal(base.tablaMapeo[Palm.IO.combinedPiston].nombre,'PISTON_COMBINADO');assert.equal(base.plant.find(o=>o.address===Palm.IO.combinedPiston).type,'cylinder');assert.equal(base.plant.find(o=>o.address===Palm.IO.combinedDetector).type,'color_sensor');assert.equal(JSON.stringify(base.rungs),rungs);
+ for(const [a,pin]of Object.entries(JSON.parse(pins)))assert.equal(base.tablaMapeo[a].pin,pin);
+ for(const a of [Palm.IO.clap,Palm.IO.combinedDetector,Palm.IO.combinedPiston]){const info=Palm.signalInfo(base,a);assert.equal(info.virtual,true);assert.equal(info.canMapPin,false);assert.equal(base.tablaMapeo[a].pin,null);}
+ const proposal=Palm.proposeHardwareMapping(base,P);assert.equal(Object.values(proposal.table).filter(s=>s.pin!=null).length,12);
+});
+test('1P/2P and existing/dedicated controls: real Ladder handles all 15 mesa combinations and all six claps with the optional cylinder',()=>{
+ for(const players of [1,2])for(const control of ['buttons','dedicated']){const p=solved(players,control),checks=Palm.evaluateProgram(p,LadderEngine);assert.ok(checks.every(r=>r.passed),JSON.stringify(checks));const {g,states}=exercise(p);assert.equal(g.stats.hits,g.notes.length,g.lastError);assert.equal(g.stats.misses,0);assert.ok(states.some(s=>s.combined));assert.ok(states.every(s=>s.detectors.every(v=>!v)&&s.color.every(v=>!v)));}
+});
+test('Old two-piston logic is not silently accepted after opt-in; absent/stuck/wrong outputs fail the preflight and game',()=>{
+ const p=project();assert.ok(Palm.evaluateProgram(p,LadderEngine).some(r=>r.name==='Pistón combinado'&&!r.passed));assert.equal(exercise(p).g.stats.sorted[4],0);
+ const good=solved(),forced=exercise(good,{wrongPiston:true});assert.equal(forced.g.stats.sorted[4],0);assert.ok(forced.events.some(e=>e.reason==='wrong-output'));
+ const stuck=solved();stuck.rungs.at(-1).elementos=stuck.rungs.at(-1).elementos.filter(e=>e.tipo==='bobina');stuck.rungs.at(-1).connections=[{from:'L',to:stuck.rungs.at(-1).elementos[0].id},{from:stuck.rungs.at(-1).elementos[0].id,to:'R'}];assert.ok(Palm.evaluateProgram(stuck,LadderEngine).some(r=>!r.passed));
+});
+test('Virtual detector remains exact per object, and releases/pauses/resets clear clap and detector immediately',()=>{
+ const p=solved(),cfg=Palm.normalizeSettings({...p.recreation.palmBeat,endless:false,debounceMs:0,levels:[{...Palm.DEFAULT_LEVELS[0],bpm:120,duration:12,notes:[{beat:0,gesture:'pair',lanes:[0,1]}]}]}),g=new Palm.Game(cfg);g.start(0);g.beforeScan(0,{});const wall=3*g.beatMs+g.notes[0].at;
+ const inputs=g.beforeScan(wall,{pairs:[true]});assert.equal(inputs[Palm.IO.clap],true);assert.equal(inputs[Palm.IO.combinedDetector],true);assert.ok(Palm.IO.detectors.every(a=>inputs[a]===false));g.pause(wall+10);assert.equal(g.signals[Palm.IO.clap],false);assert.equal(g.signals[Palm.IO.combinedDetector],false);g.resume(wall+20);g.beforeScan(wall+30,{pairs:[true]});assert.equal(g.pairs[0],false);g.stop();assert.ok(Object.values(g.signals).every(v=>!v));
+ const wrong=new Palm.Game({...cfg,players:2});wrong.start(0);wrong.beforeScan(0,{});wrong.beforeScan(wall,{pairs:[false,true]});assert.equal(wrong.notes[0].status,'miss');assert.equal(wrong.notes[0].reason,'wrong-gesture');assert.equal(wrong.stats.hits,0);
+});
+test('Settings roundtrip and disable preserve program, pins and cylinder geometry but hide the optional plant pieces',()=>{
+ const p=solved();const o=p.plant.find(o=>o.address===Palm.IO.combinedPiston);o.x=877;o.rotation=37;const saved=P.normalizeProject(JSON.parse(JSON.stringify(p)));assert.equal(saved.recreation.palmBeat.combinedPiston,true);assert.equal(saved.plant.find(o=>o.address===Palm.IO.combinedPiston).x,877);
+ const rungs=JSON.stringify(saved.rungs),table=JSON.stringify(saved.tablaMapeo);saved.recreation.palmBeat.combinedPiston=false;Palm.ensurePlant(saved,Plant.create);assert.equal(saved.plant.find(o=>o.address===Palm.IO.combinedPiston).hidden,true);assert.equal(JSON.stringify(saved.rungs),rungs);assert.equal(JSON.stringify(saved.tablaMapeo),table);assert.equal(Palm.signalInfo(saved,Palm.IO.combinedPiston).canMapPin,false);saved.recreation.palmBeat.combinedPiston=true;Palm.ensurePlant(saved,Plant.create);assert.equal(saved.plant.find(o=>o.address===Palm.IO.combinedPiston).hidden,false);assert.equal(saved.plant.find(o=>o.address===Palm.IO.combinedPiston).rotation,37);assert.ok(Palm.evaluateProgram(saved,LadderEngine).every(r=>r.passed));
+});
+test('Occupied logical references and pins are rejected atomically; optional names never duplicate a learner name',()=>{
+ for(const a of [Palm.IO.clap,Palm.IO.combinedPiston]){const p=Owner.buildOwnerProject();p.tablaMapeo[a]={nombre:'MI_VARIABLE',pin:14,tipo:a.startsWith('%I')?'DI':'DO'};p.recreation.palmBeat.combinedPiston=true;const before=JSON.stringify(p);assert.throws(()=>Palm.ensureCombinedPiston(p),/ocupado/);assert.equal(JSON.stringify(p),before);assert.throws(()=>P.normalizeProject(p),/ocupado/);}
+ const p=Owner.buildOwnerProject();p.tablaMapeo['%M0.0']={nombre:'PISTON_COMBINADO',pin:null,tipo:'MEM'};p.recreation.palmBeat.combinedPiston=true;Palm.ensureCombinedPiston(p);assert.equal(p.tablaMapeo[Palm.IO.combinedPiston].nombre,'PISTON_COMBINADO_2');P.validateSymbolNames(p.tablaMapeo);
+});

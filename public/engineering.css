@@ -1,0 +1,14 @@
+/* Shared orthographic machine finish. All movement is driven by process state. */
+.scene-object *, .scene-object *::before, .scene-object *::after {animation-play-state: paused}
+#plant-stage.simulation-running .scene-object *,
+#plant-stage.simulation-running .scene-object *::before,
+#plant-stage.simulation-running .scene-object *::after {animation-play-state: running}
+.scene-object .object-caption {font-family: var(--font-ui);font-weight: 600;color: var(--n-800);letter-spacing: 0}
+.scene-object .object-signal {color: var(--n-600);letter-spacing: 0;font-variant-numeric: tabular-nums}
+.scene-object .dock-port {opacity: .25;transition: opacity 120ms ease-out}
+.scene-object:is(:hover,.selected,:focus-visible) .dock-port {opacity: 1}
+.simulation-running .scene-object .dock-port {opacity: 0;pointer-events: none}
+@media(prefers-reduced-motion:reduce){
+  .scene-object .dock-port {transition: none}
+}
+.visual-builder{width:min(820px,95vw);max-height:90dvh;border:1px solid #b7c5d9;border-radius:16px;padding:26px;color:#1d304c;background:#f8faff}.visual-builder header{display:flex;justify-content:space-between;align-items:center}.visual-builder h2{margin:8px 0;font-size:23px;letter-spacing:-.6px}.visual-builder small{font:10px var(--font-mono);letter-spacing:1.2px;color:#4d6490}.visual-builder p{line-height:1.6;color:#50627b}.visual-builder .vb-conditions{display:grid;gap:10px;margin:22px 0}.visual-builder .vb-conditions>div{display:grid;grid-template-columns:24px minmax(100px,1fr) minmax(110px,.6fr) 34px;gap:8px;align-items:center}.visual-builder select,.visual-builder input{width:100%;min-width:0;min-height:40px;border-radius:7px;background:white;border:1px solid #b8c7dc;padding:8px}.visual-builder .vb-output{display:flex;gap:14px;margin:18px 0}.visual-builder label{display:grid;flex:1;gap:7px;font-size:12px}.visual-builder [hidden]{display:none!important}.visual-builder footer{display:flex;justify-content:flex-end;gap:12px;border-top:1px solid #d2dbe8;padding-top:18px}.visual-builder::backdrop{background:#09142699;backdrop-filter:blur(4px)}@media(max-width:550px){.visual-builder{padding:18px}.visual-builder .vb-conditions>div{grid-template-columns:20px 1fr 32px}.visual-builder [data-not]{grid-column:2;grid-row:2}.visual-builder [data-remove]{grid-column:3;grid-row:1}.visual-builder .vb-output{flex-direction:column}}

@@ -1,0 +1,55 @@
+{
+  "id": 3,
+  "extra": [
+    {
+      "before": "end",
+      "steps": [],
+      "rules": [
+        {
+          "id": "auto-1-1",
+          "when": {
+            "all": [
+              {
+                "sig": "%I0.1",
+                "is": false
+              },
+              {
+                "sig": "%Q0.0",
+                "is": true
+              }
+            ]
+          },
+          "for": 0.06,
+          "say": [
+            "¡Alto! La luz AVISO está encendida con el botón PARO apretado. ¡Eso no debe pasar!",
+            "¡Oye! La luz AVISO no debe estar encendida con el botón PARO apretado."
+          ],
+          "severity": "warn",
+          "target": "AVISO"
+        },
+        {
+          "id": "auto-1-2",
+          "when": {
+            "all": [
+              {
+                "sig": "%I0.1",
+                "is": false
+              },
+              {
+                "sig": "%Q0.1",
+                "is": true
+              }
+            ]
+          },
+          "for": 0.06,
+          "say": [
+            "¡Alto! La sirena SIRENA está sonando con el botón PARO apretado. ¡Eso no debe pasar!",
+            "¡Oye! La sirena SIRENA no debe estar sonando con el botón PARO apretado."
+          ],
+          "severity": "warn",
+          "target": "SIRENA"
+        }
+      ]
+    }
+  ]
+}

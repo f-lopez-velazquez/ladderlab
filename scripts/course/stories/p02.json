@@ -1,0 +1,182 @@
+[
+  {
+    "kind": "escena",
+    "title": "Llegan los paquetes a la bodega",
+    "text": "Beto acomoda la zona de carga mientras el camión descarga bultos. Las cajas bajan de la tolva hacia la banda de rodillos, pero si nadie las frena a tiempo, van a dar directito contra el suelo de concreto.",
+    "focus": [
+      "TOLVA",
+      "BANDA"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "idle",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "point"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Ojo vivo, Beto! Cada paquete que cae roto sale de nuestro sueldo.",
+    "at": "prueba-2-1"
+  },
+  {
+    "kind": "uso",
+    "title": "Habilitar la recepción con la llave",
+    "text": "Para comenzar la jornada, Beto gira el selector LÍNEA hacia la derecha. El mecanismo se activa y la banda transportadora empieza a deslizar las cajas una por una desde la tolva para que avancen hacia el área de revisión.",
+    "focus": [
+      "LINEA",
+      "BANDA"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "happy",
+        "pose": "press"
+      }
+    ],
+    "say": "¡Selector en marcha y empezamos a recibir!",
+    "at": "arranque-linea:press"
+  },
+  {
+    "kind": "maquina",
+    "title": "El ojo que nunca parpadea",
+    "text": "En cuanto la caja interrumpe el haz luminoso del sensor óptico, la banda se clava al instante y enciende el piloto CAJA LISTA. No hace falta meter las manos: la detección detiene el viaje para revisarla con calma.",
+    "focus": [
+      "FOTOCELULA",
+      "CAJA_LISTA"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "happy",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "point"
+      }
+    ],
+    "speaker": 1,
+    "say": "La luz avisa que el paquete está listo para acomodarse.",
+    "at": "llegada-caja1"
+  },
+  {
+    "kind": "uso",
+    "title": "Pase libre hacia el estante",
+    "text": "Ya que Beto revisó la etiqueta del paquete, presiona el botón RETIRAR. La banda reanuda el movimiento justo el tiempo necesario para mandar la caja directo a la repisa del estante antes de esperar la siguiente.",
+    "focus": [
+      "RETIRAR",
+      "ESTANTE"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "happy",
+        "pose": "press"
+      }
+    ],
+    "say": "¡Listo el paquete, va derechito a su repisa!",
+    "at": "retirar-caja1:press"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "caida",
+    "title": "La avalancha de cajas rotas",
+    "text": "Si el sensor no frena el movimiento al pasar la caja, la banda sigue empujando sin piedad. El bulto vuela por la orilla y se estrella contra el piso, derramando mercancía frágil y bloqueando el pasillo de carga.",
+    "focus": [
+      "FOTOCELULA",
+      "BANDA"
+    ],
+    "target": "BANDA",
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "shock",
+        "pose": "slip",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "angry",
+        "pose": "cover",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Se pasó de largo! ¡Frenen eso antes de que caiga otra!",
+    "boom": "¡CRASH!",
+    "fx": [
+      "boxfall",
+      "warn"
+    ],
+    "at": "llegada-caja1",
+    "force": {
+      "on": [
+        "%Q0.0"
+      ]
+    }
+  },
+  {
+    "kind": "peligro",
+    "peligro": "general",
+    "title": "Banda encendida sin supervisión",
+    "text": "Beto cortó el selector de LÍNEA por seguridad, pero alguien aprieta RETIRAR y la banda intenta moverse. Sin energía general ningún botón debe responder, o cualquiera puede atraparse una mano durante el mantenimiento.",
+    "focus": [
+      "LINEA",
+      "RETIRAR"
+    ],
+    "target": "RETIRAR",
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "worry",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "rage",
+        "pose": "stand",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Si la línea está cortada, la máquina no debe obedecer a nadie!",
+    "boom": "¡ALTO!",
+    "fx": [
+      "warn"
+    ],
+    "at": "bloqueo-sin-linea:press",
+    "force": {
+      "on": [
+        "%Q0.0"
+      ]
+    }
+  },
+  {
+    "kind": "meta",
+    "title": "Bodega en orden y cajas a salvo",
+    "text": "Al terminar la descarga, Beto corta el selector LÍNEA y la bodega queda en absoluto silencio. Ninguna caja se cayó, los estantes quedaron llenos y el equipo descansará seguro hasta el siguiente turno de entrega.",
+    "focus": [
+      "LINEA",
+      "ESTANTE"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "cheer",
+        "pose": "jump"
+      },
+      {
+        "who": "sup",
+        "mood": "happy"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Todo acomodado en el estante y ni un solo rasguño!",
+    "at": "reposo-final"
+  }
+]

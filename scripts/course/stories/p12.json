@@ -1,0 +1,124 @@
+[
+  {
+    "kind": "escena",
+    "title": "Línea con estación de espera y rack lleno",
+    "text": "En la línea de empaque, cada caja se detiene dos segundos en la estación de inspección y continúa al almacén; al llenarse el rack con cuatro piezas, el transporte frena y da aviso de alarma.",
+    "focus": [
+      "PB_REARME",
+      "SW_LINEA"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "point",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "idle",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Manos a la obra! Revisemos los equipos antes de ponerlos en marcha.",
+    "at": "arranque"
+  },
+  {
+    "kind": "uso",
+    "title": "Operación normal del puesto de trabajo",
+    "text": "El operador pulsa los mandos de marcha para iniciar el proceso productivo con seguridad, verificando que los sensores y actuadores respondan en el orden previsto.",
+    "focus": [
+      "SW_LINEA",
+      "PB_REARME"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Damos la orden y la máquina arranca de inmediato con suavidad!",
+    "at": "llegada-estacion"
+  },
+  {
+    "kind": "maquina",
+    "title": "Comportamiento continuo y señalización",
+    "text": "Detén cada caja dos segundos en la estación de inspección y bloquea la banda con alarma sonoro-luminosa al completarse el rack.",
+    "focus": [
+      "PB_REARME",
+      "TORRETA"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "happy",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "idle"
+      }
+    ],
+    "speaker": 1,
+    "say": "Señalización clara en el tablero: los actuadores cumplen su ciclo de trabajo.",
+    "at": "espera-reanudacion"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "atasco",
+    "title": "Riesgo de daño o falla en la maniobra",
+    "text": "Si la banda no se frena al llegar la caja a la estación de inspección, el operador no puede verificar el producto y la caja choca con el siguiente puesto.",
+    "focus": [
+      "PB_REARME",
+      "SW_LINEA"
+    ],
+    "tag": [
+      "PB_REARME"
+    ],
+    "target": "PB_REARME",
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "angry",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Atención! ¡La caja pasó de largo sin detenerse en la estación!",
+    "at": "despeje-estacion",
+    "boom": "¡ALTO!"
+  },
+  {
+    "kind": "meta",
+    "title": "Automatización confiable y protegida",
+    "text": "La instalación cumple todas las pautas de seguridad, protege a los operadores, evita mermas de material y supera con éxito la supervisión del puesto.",
+    "focus": [
+      "PB_REARME",
+      "TORRETA"
+    ],
+    "tag": [
+      "TORRETA"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "cheer",
+        "pose": "wave"
+      },
+      {
+        "who": "sup",
+        "mood": "happy",
+        "pose": "stand"
+      }
+    ],
+    "say": "¡Excelente trabajo! Proceso estable, seguro y listo para producción.",
+    "at": "arranque"
+  }
+]

@@ -1,0 +1,124 @@
+[
+  {
+    "kind": "escena",
+    "title": "Cuarto frío con anti-ciclado y deshielo",
+    "text": "En una cámara frigorífica industrial, el compresor debe protegerse contra arranques sucesivos, vigilarse la puerta abierta y ejecutarse un deshielo cada tres ciclos.",
+    "focus": [
+      "TERMOSTATO",
+      "HABILITAR_FRIO"
+    ],
+    "cast": [
+      {
+        "who": "tono",
+        "mood": "point",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "idle",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Manos a la obra! Revisemos los equipos antes de ponerlos en marcha.",
+    "at": "habilitar-camara"
+  },
+  {
+    "kind": "uso",
+    "title": "Operación normal del puesto de trabajo",
+    "text": "El operador pulsa los mandos de marcha para iniciar el proceso productivo con seguridad, verificando que los sensores y actuadores respondan en el orden previsto.",
+    "focus": [
+      "HABILITAR_FRIO",
+      "TERMOSTATO"
+    ],
+    "cast": [
+      {
+        "who": "tono",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Damos la orden y la máquina arranca de inmediato con suavidad!",
+    "at": "demanda-frio-1"
+  },
+  {
+    "kind": "maquina",
+    "title": "Comportamiento continuo y señalización",
+    "text": "Diseña la protección anti-ciclado del compresor, el barrido del evaporador y el deshielo periódico.",
+    "focus": [
+      "TERMOSTATO",
+      "TORRE"
+    ],
+    "cast": [
+      {
+        "who": "tono",
+        "mood": "happy",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "idle"
+      }
+    ],
+    "speaker": 1,
+    "say": "Señalización clara en el tablero: los actuadores cumplen su ciclo de trabajo.",
+    "at": "corte-termostato-1"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "quemado",
+    "title": "Riesgo de daño o falla en la maniobra",
+    "text": "Si el compresor de refrigeración arranca y apaga en intervalos de pocos segundos sin respetar el tiempo de reposo, el bobinado del motor se calcina.",
+    "focus": [
+      "TERMOSTATO",
+      "HABILITAR_FRIO"
+    ],
+    "tag": [
+      "TERMOSTATO"
+    ],
+    "target": "TERMOSTATO",
+    "cast": [
+      {
+        "who": "tono",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "angry",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Alerta de compresor! ¡Se debe respetar el tiempo mínimo de reposo!",
+    "at": "prueba-anti-ciclado",
+    "boom": "¡HUMO!"
+  },
+  {
+    "kind": "meta",
+    "title": "Automatización confiable y protegida",
+    "text": "La instalación cumple todas las pautas de seguridad, protege a los operadores, evita mermas de material y supera con éxito la supervisión del puesto.",
+    "focus": [
+      "TERMOSTATO",
+      "TORRE"
+    ],
+    "tag": [
+      "TORRE"
+    ],
+    "cast": [
+      {
+        "who": "tono",
+        "mood": "cheer",
+        "pose": "wave"
+      },
+      {
+        "who": "sup",
+        "mood": "happy",
+        "pose": "stand"
+      }
+    ],
+    "say": "¡Excelente trabajo! Proceso estable, seguro y listo para producción.",
+    "at": "habilitar-camara"
+  }
+]

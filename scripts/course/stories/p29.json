@@ -1,0 +1,124 @@
+[
+  {
+    "kind": "escena",
+    "title": "Pasteurizadora de leche por lotes",
+    "text": "En una quesería, un tanque se llena de leche, se agita y se calienta, se mantiene, se enfría y se trasvasa al envase. Una sobretemperatura detiene todo.",
+    "focus": [
+      "TK_PAST",
+      "INICIO"
+    ],
+    "cast": [
+      {
+        "who": "lety",
+        "mood": "point",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "idle",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Manos a la obra! Revisemos los equipos antes de ponerlos en marcha.",
+    "at": "reposo"
+  },
+  {
+    "kind": "uso",
+    "title": "Operación normal del puesto de trabajo",
+    "text": "El operador pulsa los mandos de marcha para iniciar el proceso productivo con seguridad, verificando que los sensores y actuadores respondan en el orden previsto.",
+    "focus": [
+      "INICIO",
+      "TK_PAST"
+    ],
+    "cast": [
+      {
+        "who": "lety",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Damos la orden y la máquina arranca de inmediato con suavidad!",
+    "at": "inicio"
+  },
+  {
+    "kind": "maquina",
+    "title": "Comportamiento continuo y señalización",
+    "text": "controla el lote completo por etapas, con permisos de seguridad y una alarma que no se borre sola.",
+    "focus": [
+      "TK_PAST",
+      "ALARMA"
+    ],
+    "cast": [
+      {
+        "who": "lety",
+        "mood": "happy",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "idle"
+      }
+    ],
+    "speaker": 1,
+    "say": "Señalización clara en el tablero: los actuadores cumplen su ciclo de trabajo.",
+    "at": "llenando"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "quemado",
+    "title": "Riesgo de daño o falla en la maniobra",
+    "text": "Si el calentador de leche excede la temperatura de pasteurización por falta de agitación o falla del termostato, la leche se quema y se pega en el fondo.",
+    "focus": [
+      "TK_PAST",
+      "INICIO"
+    ],
+    "tag": [
+      "TK_PAST"
+    ],
+    "target": "TK_PAST",
+    "cast": [
+      {
+        "who": "lety",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "angry",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Alerta de sobrecalentamiento! ¡La leche se quema si no se bate a tiempo!",
+    "at": "lleno",
+    "boom": "¡HUMO!"
+  },
+  {
+    "kind": "meta",
+    "title": "Automatización confiable y protegida",
+    "text": "La instalación cumple todas las pautas de seguridad, protege a los operadores, evita mermas de material y supera con éxito la supervisión del puesto.",
+    "focus": [
+      "TK_PAST",
+      "ALARMA"
+    ],
+    "tag": [
+      "ALARMA"
+    ],
+    "cast": [
+      {
+        "who": "lety",
+        "mood": "cheer",
+        "pose": "wave"
+      },
+      {
+        "who": "sup",
+        "mood": "happy",
+        "pose": "stand"
+      }
+    ],
+    "say": "¡Excelente trabajo! Proceso estable, seguro y listo para producción.",
+    "at": "reposo"
+  }
+]

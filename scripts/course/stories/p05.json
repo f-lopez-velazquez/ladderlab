@@ -1,0 +1,154 @@
+[
+  {
+    "kind": "escena",
+    "title": "Turno de la mañana en el taller de corte",
+    "text": "Don Chuy llega y la cortadora ya está lista. Desde el piso nadie ve el motor, pero la torreta de tres colores del techo le avisa a todos cómo anda la máquina: ámbar es «lista», verde es «cortando» y rojo es «¡alto!».",
+    "focus": [
+      "TORRETA",
+      "M1"
+    ],
+    "cast": [
+      {
+        "who": "chuy",
+        "mood": "happy"
+      },
+      {
+        "who": "sup",
+        "mood": "point"
+      }
+    ],
+    "speaker": 1,
+    "say": "Tres luces, tres mensajes. Que nunca se contradigan.",
+    "at": "estado-lista"
+  },
+  {
+    "kind": "uso",
+    "title": "Así se arranca: un toque y ya",
+    "text": "Don Chuy aprieta ARRANQUE una sola vez y lo suelta. El motor se pone a girar solito y la torreta cambia a verde. No hace falta mantener el botón apretado: la máquina se acuerda de que ya le dijeron que arranque.",
+    "focus": [
+      "ARRANQUE",
+      "M1"
+    ],
+    "cast": [
+      {
+        "who": "chuy",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Un toque y a cortar!",
+    "at": "arranque-normal:press"
+  },
+  {
+    "kind": "maquina",
+    "title": "Quién manda sobre quién",
+    "text": "PARO detiene el corte normal. La seta de emergencia y la protección térmica mandan sobre todo lo demás: si cualquiera de las dos salta, el motor se apaga y nada vuelve a arrancar hasta que alguien lo rearme a propósito.",
+    "focus": [
+      "E1",
+      "FALLA_TERMICA"
+    ],
+    "cast": [
+      {
+        "who": "sup",
+        "mood": "point"
+      }
+    ],
+    "at": "disparo-termico"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "general",
+    "title": "Luces que mienten",
+    "text": "La protección térmica saltó, pero la torreta sigue en verde. Don Chuy, confiado, mete la mano para limpiar la cuchilla. Dos luces que se contradicen son una trampa: la torreta tiene que decir siempre la verdad.",
+    "focus": [
+      "FALLA_TERMICA",
+      "TORRETA"
+    ],
+    "tag": [
+      "FALLA_TERMICA",
+      "TORRETA"
+    ],
+    "tagDetail": false,
+    "target": "TORRETA",
+    "cast": [
+      {
+        "who": "chuy",
+        "mood": "worry",
+        "pose": "back"
+      }
+    ],
+    "say": "¡Rojo y verde a la vez no se vale!",
+    "at": "disparo-termico",
+    "fx": [
+      "warn"
+    ],
+    "force": {
+      "on": [
+        "%Q0.1",
+        "%Q0.3"
+      ]
+    },
+    "states": {
+      "FALLA_TERMICA": {
+        "latched": true
+      }
+    }
+  },
+  {
+    "kind": "peligro",
+    "peligro": "choque",
+    "title": "La emergencia que nadie escuchó",
+    "text": "Alguien golpea la seta roja y la cortadora sigue girando. Chispas, ruido y un compañero que salta hacia atrás. En una planta de verdad eso es un dedo de menos: el paro de emergencia no se negocia.",
+    "focus": [
+      "E1",
+      "M1"
+    ],
+    "target": "M1",
+    "cast": [
+      {
+        "who": "chuy",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "beto",
+        "mood": "shock",
+        "pose": "cover",
+        "side": "right"
+      }
+    ],
+    "say": "¡Apreté la seta y esto sigue girando!",
+    "at": "arranque-normal",
+    "states": {
+      "E1": {
+        "latched": true
+      }
+    }
+  },
+  {
+    "kind": "meta",
+    "title": "Todo en orden al cerrar el turno",
+    "text": "Al terminar, Don Chuy baja el termomagnético y la torreta queda totalmente apagada. Cada estado de la máquina tiene su luz y ninguna sorpresa. Mañana habrá otro turno… y la misma máquina honesta.",
+    "focus": [
+      "QF1",
+      "TORRETA"
+    ],
+    "tag": [
+      "QF1"
+    ],
+    "cast": [
+      {
+        "who": "chuy",
+        "mood": "cheer",
+        "pose": "jump"
+      },
+      {
+        "who": "sup",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Así da gusto trabajar!",
+    "at": "cierre-seguro"
+  }
+]

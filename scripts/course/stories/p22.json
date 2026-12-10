@@ -1,0 +1,124 @@
+[
+  {
+    "kind": "escena",
+    "title": "Almacén automático con brazo transferidor y elev",
+    "text": "En un centro logístico industrial, una celda automatizada recibe pallets por una banda baja, un brazo los transfiere a un elevador vertical y una banda superior los acomoda en el rack con control de inventario.",
+    "focus": [
+      "M1_BANDA_A",
+      "SW_LINEA"
+    ],
+    "cast": [
+      {
+        "who": "lupita",
+        "mood": "point",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "idle",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Manos a la obra! Revisemos los equipos antes de ponerlos en marcha.",
+    "at": "arranque-linea"
+  },
+  {
+    "kind": "uso",
+    "title": "Operación normal del puesto de trabajo",
+    "text": "El operador pulsa los mandos de marcha para iniciar el proceso productivo con seguridad, verificando que los sensores y actuadores respondan en el orden previsto.",
+    "focus": [
+      "SW_LINEA",
+      "M1_BANDA_A"
+    ],
+    "cast": [
+      {
+        "who": "lupita",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Damos la orden y la máquina arranca de inmediato con suavidad!",
+    "at": "rearme-seguridad"
+  },
+  {
+    "kind": "maquina",
+    "title": "Comportamiento continuo y señalización",
+    "text": "Sincroniza la banda de entrada, el brazo y el elevador para almacenar pallets en el rack superior sin colisiones ni caídas y con parada segura.",
+    "focus": [
+      "M1_BANDA_A",
+      "TORRE_SEÑAL"
+    ],
+    "cast": [
+      {
+        "who": "lupita",
+        "mood": "happy",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "idle"
+      }
+    ],
+    "speaker": 1,
+    "say": "Señalización clara en el tablero: los actuadores cumplen su ciclo de trabajo.",
+    "at": "llegada-caja-a"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "choque",
+    "title": "Riesgo de daño o falla en la maniobra",
+    "text": "Si el elevador de cajas sube mientras el brazo robot sigue extendido o sin confirmar posición, se produce un impacto mecánico entre la plataforma y el brazo.",
+    "focus": [
+      "M1_BANDA_A",
+      "SW_LINEA"
+    ],
+    "tag": [
+      "M1_BANDA_A"
+    ],
+    "target": "M1_BANDA_A",
+    "cast": [
+      {
+        "who": "lupita",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "angry",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Impacto en el elevador! ¡El mecanismo subió sin despejar el brazo!",
+    "at": "brazo-toma-y-gira",
+    "boom": "¡CRASH!"
+  },
+  {
+    "kind": "meta",
+    "title": "Automatización confiable y protegida",
+    "text": "La instalación cumple todas las pautas de seguridad, protege a los operadores, evita mermas de material y supera con éxito la supervisión del puesto.",
+    "focus": [
+      "M1_BANDA_A",
+      "TORRE_SEÑAL"
+    ],
+    "tag": [
+      "TORRE_SEÑAL"
+    ],
+    "cast": [
+      {
+        "who": "lupita",
+        "mood": "cheer",
+        "pose": "wave"
+      },
+      {
+        "who": "sup",
+        "mood": "happy",
+        "pose": "stand"
+      }
+    ],
+    "say": "¡Excelente trabajo! Proceso estable, seguro y listo para producción.",
+    "at": "arranque-linea"
+  }
+]

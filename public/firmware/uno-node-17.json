@@ -1,0 +1,11 @@
+{
+  "board": "uno",
+  "chip": "ATmega328P",
+  "fqbn": "arduino:avr:uno",
+  "role": "node",
+  "address": 17,
+  "file": "uno-node-17.hex",
+  "flashBytes": 5888,
+  "sha256": "1631c969eceb781ff327877acef329b0026ac91d4d5623bee2a0cb8295132d24",
+  "sourceSha256": "30cc73b90f98d0ba3d41f2d0109ff4eef7259739dff3778396639dcb45401cde"
+}

@@ -1,0 +1,55 @@
+{
+  "id": 1,
+  "extra": [
+    {
+      "before": "end",
+      "steps": [],
+      "rules": [
+        {
+          "id": "auto-1-1",
+          "when": {
+            "all": [
+              {
+                "sig": "%I0.1",
+                "is": false
+              },
+              {
+                "sig": "%Q0.0",
+                "is": true
+              }
+            ]
+          },
+          "for": 0.06,
+          "say": [
+            "¡Alto! El motor M1_VENTILADOR está girando con el botón S2_PARO apretado. ¡Eso no debe pasar!",
+            "¡Oye! El motor M1_VENTILADOR no debe estar girando con el botón S2_PARO apretado."
+          ],
+          "severity": "danger",
+          "target": "M1_VENTILADOR"
+        },
+        {
+          "id": "auto-1-2",
+          "when": {
+            "all": [
+              {
+                "sig": "%I0.1",
+                "is": false
+              },
+              {
+                "sig": "%Q0.1",
+                "is": true
+              }
+            ]
+          },
+          "for": 0.06,
+          "say": [
+            "¡Alto! La luz H1_PILOTO está encendida con el botón S2_PARO apretado. ¡Eso no debe pasar!",
+            "¡Oye! La luz H1_PILOTO no debe estar encendida con el botón S2_PARO apretado."
+          ],
+          "severity": "warn",
+          "target": "H1_PILOTO"
+        }
+      ]
+    }
+  ]
+}

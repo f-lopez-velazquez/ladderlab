@@ -1,0 +1,69 @@
+[
+  {
+    "kind": "escena",
+    "title": "Llegada del camión de reparto al andén",
+    "text": "Llega el camión con fruta fresca a la bodega del supermercado. El chofer espera frente al portón cerrado mientras el semáforo en rojo indica que el acceso todavía no está autorizado.",
+    "focus": ["GARAGE", "SEMAFORO"],
+    "cast": [
+      { "who": "paty", "mood": "point", "side": "left" },
+      { "who": "sup", "mood": "idle", "side": "right" }
+    ],
+    "speaker": 0,
+    "say": "¡Ya llegó el camión! Voy a la botonera para levantar el portón.",
+    "at": "iniciar-apertura"
+  },
+  {
+    "kind": "uso",
+    "title": "Un toque en abrir y el semáforo en ámbar",
+    "text": "Paty presiona el botón verde de abrir. El motor empieza a subir el portón seccional y el semáforo cambia de inmediato para advertir al personal que la cortina pesada se encuentra en movimiento.",
+    "focus": ["S1_ABRIR", "GARAGE"],
+    "cast": [
+      { "who": "paty", "pose": "press", "mood": "happy" }
+    ],
+    "say": "¡Un solo toque al verde y el portón sube suavemente!",
+    "at": "subiendo"
+  },
+  {
+    "kind": "maquina",
+    "title": "Tope arriba y luz verde de paso libre",
+    "text": "Al llegar arriba del todo, el final de carrera corta la marcha del motor de subida sin golpear el techo. El semáforo pasa a verde indicando que el camión ya puede retroceder con seguridad.",
+    "focus": ["GARAGE", "SEMAFORO"],
+    "cast": [
+      { "who": "paty", "mood": "happy", "pose": "stand" },
+      { "who": "sup", "mood": "idle" }
+    ],
+    "speaker": 1,
+    "say": "Portón abierto por completo. Luz verde y paso seguro al andén.",
+    "at": "tope-abierto-verde"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "choque",
+    "title": "Motor forzado contra el marco superior",
+    "text": "Si el final de carrera superior no corta a tiempo o el operador intenta bajar sin enclavamiento, el motor sigue tirando del portón contra el riel hasta doblar las guías o quemar el devanado.",
+    "focus": ["GARAGE", "S0_PARO"],
+    "tag": ["GARAGE"],
+    "target": "GARAGE",
+    "cast": [
+      { "who": "paty", "mood": "shock", "pose": "back", "side": "left" },
+      { "who": "sup", "mood": "angry", "side": "right" }
+    ],
+    "speaker": 1,
+    "say": "¡Cuidado! ¡El motor sigue empujando contra el tope mecánico!",
+    "at": "simultaneidad",
+    "fx": ["sparks"]
+  },
+  {
+    "kind": "meta",
+    "title": "Acceso seguro y maniobra sin contratiempos",
+    "text": "El portón abre y cierra con un solo toque, los topes detienen el motor a tiempo, el paro responde ante cualquier imprevisto y el semáforo guía a los choferes sin ningún peligro.",
+    "focus": ["GARAGE", "SEMAFORO"],
+    "tag": ["SEMAFORO"],
+    "cast": [
+      { "who": "paty", "mood": "cheer", "pose": "wave" },
+      { "who": "sup", "mood": "happy", "pose": "stand" }
+    ],
+    "say": "¡Excelente! Andén seguro, portón protegido y semáforo impecable.",
+    "at": "reposo-final"
+  }
+]

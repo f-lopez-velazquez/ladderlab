@@ -1,0 +1,50 @@
+# Puente USB 5.7.0 para Uno clásico / R3 (ATmega328P)
+
+`uno-bridge.hex` es la compilación sin bootloader de `LadderLabBridge.ino`.
+El manifiesto incluye SHA-256 del HEX y del fuente. Se compila para
+`arduino:avr:uno` con Arduino AVR Boards 1.8.8; ocupa 3712 bytes de los
+32256 disponibles. No se cambian fuses, EEPROM ni bootloader.
+
+Para reproducirlo: instala Arduino CLI y `arduino-cli core install arduino:avr@1.8.8`,
+y ejecuta `node scripts/build-uno-bridge.cjs` desde el proyecto. Este comando
+compila solamente; no abre puertos. También puedes cargar el fuente desde
+Arduino IDE con el perfil Arduino Uno y 57600 baudios para el control en vivo.
+
+El puente intercambia entradas/salidas con el PLC de la web mediante Firmata.
+Explora las entradas cada 2 ms, exige 5 ms de nivel estable para filtrar rebotes
+y envía los cambios sin esperar al siguiente informe periódico de 50 ms.
+Es diferente al `.ino` exportado del Ladder: ese programa se ejecuta por su
+cuenta y su firma `LADDERLAB_PROGRAM` no habilita la simulación en vivo.
+Preparar el Uno sustituye el programa de aplicación de la placa; el `.ladder`
+de la web se conserva. No admite Uno R4, Uno WiFi Rev2 ni otros chips.
+
+La carga nativa Web Serial se implementa en `uno-upload.js`; identifica el chip,
+escribe páginas de 128 bytes y comprueba cada byte por lectura. Sólo se inicia
+al pulsar Preparar Uno desde USB y confirmar. Requiere Chrome/Edge con Web Serial,
+HTTPS o localhost y un puerto libre. Si otro programa lo usa, ciérralo primero.
+La prueba del protocolo con un puerto simulado no sustituye probar una placa real.
+
+Fuentes técnicas primarias: [Web Serial](https://developer.chrome.com/docs/capabilities/serial),
+[protocolo del bootloader](https://github.com/arduino/ArduinoCore-avr/blob/master/bootloaders/optiboot/stk500.h),
+[reinicio y sincronización Arduino en AVRDUDE](https://github.com/avrdudes/avrdude/blob/main/src/arduino.c).
+El cliente se escribió en este proyecto; no incorpora código de AVRDUDE ni Optiboot.
+
+El HEX enlaza el [núcleo Arduino AVR](https://github.com/arduino/ArduinoCore-avr/tree/1.8.8).
+Su código fuente y licencia LGPL están disponibles en ese repositorio y mediante
+Arduino Boards Manager. El fuente completo de la aplicación está junto al HEX,
+en `LadderLabBridge.ino`; puede recompilarse con otra versión del núcleo.
+
+El mismo fuente incluye perfiles separados para UNO R4 WiFi, Nano ESP32, Nano Every,
+Nano 33 IoT, Nano RP2040 Connect y MKR WiFi 1010. Para ellos se compila el fuente
+con el núcleo de su modelo mediante Agente local o Arduino IDE: este HEX y la
+carga nativa del navegador siguen siendo exclusivos de Uno R3 / ATmega328P.
+El control en vivo de CodeGO es por USB, no por Wi-Fi/Bluetooth.
+
+Roles I²C (7.12.0): uno-hub.hex para la principal y uno-node-17.hex hasta
+uno-node-23.hex para secundarias con direcciones diferentes. Cada HEX tiene
+manifiesto JSON, SHA-256 de fuente con su prefijo de rol y del HEX. Reproducir
+con node scripts/build-i2c-bridge.cjs, Arduino AVR Boards 1.8.8. También compila
+ambos roles para Nano clásico, Mega 2560 y Leonardo. Ningún comando de build
+abre puertos ni programa placas. USB de principal: 115200; bus: 100 kHz.
+La interfaz selecciona el archivo correcto; no se asigna una secundaria al USB
+de ejecución. Guía completa en docs/MULTIPLES_PLACAS_I2C.md del repositorio.

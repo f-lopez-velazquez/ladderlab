@@ -1,0 +1,185 @@
+[
+  {
+    "kind": "escena",
+    "title": "Mañana ajetreada en el área de empaque",
+    "text": "Beto acomoda las cajas junto al transportador mientras el turno arranca. Los paquetes se acumulan rápido y nadie debe confiarse: una máquina que se mueve de sorpresa entre los pasillos puede golpear a quien esté distraído.",
+    "focus": [
+      "BANDA",
+      "RACK"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "happy"
+      },
+      {
+        "who": "sup",
+        "mood": "point"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡En bodega nadie se descuida! Primero avisamos, luego movemos cajas.",
+    "at": "cierre-reposo"
+  },
+  {
+    "kind": "uso",
+    "title": "Un toque para pedir camino",
+    "text": "Beto oprime el botón verde una sola vez y lo suelta de inmediato. No necesita quedarse pegado al tablero: la señal ya fue recibida y la torreta amarilla junto a la bocina se encargan de poner en alerta a toda la bodega.",
+    "focus": [
+      "ARRANQUE",
+      "AVISO"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Botón verde listo! Ya empezó la advertencia.",
+    "at": "arranque-aviso:press"
+  },
+  {
+    "kind": "maquina",
+    "title": "Tres segundos de respeto",
+    "text": "Durante tres segundos la bocina ruge y el foco ámbar destella sin descanso, pero los rodillos siguen completamente quietos. Ese tiempo muerto le da chance a los muchachos de retirar las manos y despejar la zona de carga.",
+    "focus": [
+      "SIRENA",
+      "AVISO",
+      "BANDA"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "point",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "point"
+      }
+    ],
+    "speaker": 1,
+    "say": "Tres segundos para ponerse a salvo antes de que gire el primer rodillo.",
+    "at": "cuenta-aviso"
+  },
+  {
+    "kind": "maquina",
+    "title": "Arranque suave sin sorpresas",
+    "text": "Apenas se apagan la luz y el zumbador, el motor cobra vida y los rodillos avanzan solos y constantes. La banda rueda con paso firme trasladando los bultos sin necesidad de que nadie toque otro botón.",
+    "focus": [
+      "BANDA",
+      "AVISO"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "cheer",
+        "pose": "stand"
+      }
+    ],
+    "say": "¡Silencio y marcha! Todo el empaque fluye a la perfección.",
+    "at": "arranque-banda"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "choque",
+    "title": "El susto del arranque a traición",
+    "text": "Beto oprime el verde y la banda arranca al instante sin chillar ni alumbrar. Don Chuy casi pierde el equilibrio al acomodar un paquete sobre rodillos en movimiento: una máquina que se mueve sin avisar es una trampa mortal.",
+    "focus": [
+      "ARRANQUE",
+      "BANDA"
+    ],
+    "tag": [
+      "ARRANQUE",
+      "BANDA"
+    ],
+    "target": "BANDA",
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "chuy",
+        "mood": "shock",
+        "pose": "jump",
+        "side": "right"
+      }
+    ],
+    "say": "¡Cuidado! ¡Arrancó de golpe sin que sonara la bocina!",
+    "at": "arranque-aviso",
+    "fx": [
+      "warn"
+    ],
+    "force": {
+      "on": [
+        "%Q0.2"
+      ]
+    }
+  },
+  {
+    "kind": "peligro",
+    "peligro": "atasco",
+    "title": "El botón rojo que fue ignorado",
+    "text": "Beto detecta una caja mal colocada y pulsa PARO a mitad del aviso, pero los rodillos arrancan de todos modos. La mercancía choca contra el marco y se atora al instante: el botón rojo debe anular todo de inmediato.",
+    "focus": [
+      "PARO",
+      "BANDA"
+    ],
+    "tag": [
+      "PARO",
+      "BANDA"
+    ],
+    "target": "BANDA",
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "facepalm",
+        "pose": "back"
+      },
+      {
+        "who": "sup",
+        "mood": "angry"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Si oprimimos PARO, la máquina no debe arrancar bajo ninguna circunstancia!",
+    "at": "cancelar-aviso:press",
+    "fx": [
+      "boxfall"
+    ],
+    "force": {
+      "on": [
+        "%Q0.2"
+      ]
+    }
+  },
+  {
+    "kind": "meta",
+    "title": "Turno concluido con total seguridad",
+    "text": "Beto oprime PARO al terminar la jornada; los rodillos se detienen con suavidad y todo queda en silencio. La bodega completa trabajó protegida gracias a un aviso oportuno que cuidó las manos de todos los operadores.",
+    "focus": [
+      "PARO",
+      "BANDA"
+    ],
+    "tag": [
+      "PARO"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "cheer",
+        "pose": "jump"
+      },
+      {
+        "who": "sup",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Así da gusto! Cajas entregadas a tiempo y todo el equipo sano y salvo.",
+    "at": "cierre-reposo"
+  }
+]

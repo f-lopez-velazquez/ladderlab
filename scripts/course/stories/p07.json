@@ -1,0 +1,124 @@
+[
+  {
+    "kind": "escena",
+    "title": "Extractor de una cabina de pintura",
+    "text": "En un taller de carrocería, la cabina de pintura requiere ventilación forzada para evacuar la niebla y renovar el aire mientras el operario aplica pintura.",
+    "focus": [
+      "PUERTA_CERRADA",
+      "PISTOLA"
+    ],
+    "cast": [
+      {
+        "who": "memo",
+        "mood": "point",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "idle",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Manos a la obra! Revisemos los equipos antes de ponerlos en marcha.",
+    "at": "cabina-abierta"
+  },
+  {
+    "kind": "uso",
+    "title": "Operación normal del puesto de trabajo",
+    "text": "El operador pulsa los mandos de marcha para iniciar el proceso productivo con seguridad, verificando que los sensores y actuadores respondan en el orden previsto.",
+    "focus": [
+      "PISTOLA",
+      "PUERTA_CERRADA"
+    ],
+    "cast": [
+      {
+        "who": "memo",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Damos la orden y la máquina arranca de inmediato con suavidad!",
+    "at": "arranque-extractor"
+  },
+  {
+    "kind": "maquina",
+    "title": "Comportamiento continuo y señalización",
+    "text": "Condicionar el rociado a la ventilación de la cabina y mantener la extracción activa durante seis segundos tras terminar de pintar.",
+    "focus": [
+      "PUERTA_CERRADA",
+      "ALARMA"
+    ],
+    "cast": [
+      {
+        "who": "memo",
+        "mood": "happy",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "idle"
+      }
+    ],
+    "speaker": 1,
+    "say": "Señalización clara en el tablero: los actuadores cumplen su ciclo de trabajo.",
+    "at": "marcha-estable"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "quemado",
+    "title": "Riesgo de daño o falla en la maniobra",
+    "text": "Si alguien intenta pintar con la extracción apagada o el caudal es insuficiente, los vapores tóxicos se acumulan en la cabina y disparan la alarma por riesgo de incendio.",
+    "focus": [
+      "PUERTA_CERRADA",
+      "PISTOLA"
+    ],
+    "tag": [
+      "PUERTA_CERRADA"
+    ],
+    "target": "PUERTA_CERRADA",
+    "cast": [
+      {
+        "who": "memo",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "angry",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Peligro! ¡Vapores inflamables acumulados sin ventilación!",
+    "at": "cabina-abierta",
+    "boom": "¡ALARMA!"
+  },
+  {
+    "kind": "meta",
+    "title": "Automatización confiable y protegida",
+    "text": "La instalación cumple todas las pautas de seguridad, protege a los operadores, evita mermas de material y supera con éxito la supervisión del puesto.",
+    "focus": [
+      "PUERTA_CERRADA",
+      "ALARMA"
+    ],
+    "tag": [
+      "ALARMA"
+    ],
+    "cast": [
+      {
+        "who": "memo",
+        "mood": "cheer",
+        "pose": "wave"
+      },
+      {
+        "who": "sup",
+        "mood": "happy",
+        "pose": "stand"
+      }
+    ],
+    "say": "¡Excelente trabajo! Proceso estable, seguro y listo para producción.",
+    "at": "cabina-abierta"
+  }
+]

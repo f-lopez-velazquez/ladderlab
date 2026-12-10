@@ -1,0 +1,193 @@
+[
+  {
+    "kind": "escena",
+    "title": "Humo en la cocina de Doña Rosa",
+    "text": "Doña Rosa enciende las hornillas para preparar el almuerzo y la cocina se llena de vapor y humo de manteca. Sin la campana de extracción encendida, nadie puede respirar ni ver las cazuelas.",
+    "focus": [
+      "M1_VENTILADOR"
+    ],
+    "cast": [
+      {
+        "who": "rosa",
+        "mood": "worry",
+        "pose": "cover",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "point",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Doña Rosa, prenda el extractor antes de que salte la alarma!",
+    "at": "arranque"
+  },
+  {
+    "kind": "uso",
+    "title": "Un toque al botón verde y a cocinar",
+    "text": "Doña Rosa presiona una sola vez el pulsador verde de marcha y lo suelta de inmediato. El motor arranca al instante y el extractor empieza a sacar todo el humo hacia la azotea sin tener que dejar el dedo pegado.",
+    "focus": [
+      "S1_MARCHA",
+      "M1_VENTILADOR"
+    ],
+    "cast": [
+      {
+        "who": "rosa",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Un empujoncito al verde y listo!",
+    "at": "arranque:press"
+  },
+  {
+    "kind": "maquina",
+    "title": "El extractor sigue trabajando solo",
+    "text": "Aunque Doña Rosa ya soltó el botón, el ventilador sigue girando y la luz verde del tablero avisa que la campana está activa. El sistema mantiene la marcha por sí mismo mientras ella atiende los guisados.",
+    "focus": [
+      "M1_VENTILADOR",
+      "H1_PILOTO"
+    ],
+    "cast": [
+      {
+        "who": "rosa",
+        "mood": "happy",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "idle"
+      }
+    ],
+    "speaker": 1,
+    "say": "Luz verde encendida, cocina despejada y sin humo.",
+    "at": "memoria"
+  },
+  {
+    "kind": "uso",
+    "title": "El botón rojo para cuando haya calma",
+    "text": "Terminado el servicio del día, Doña Rosa oprime el pulsador rojo de paro. El extractor se apaga de inmediato y el silencio vuelve a la fonda para limpiar las mesas con tranquilidad.",
+    "focus": [
+      "S2_PARO",
+      "M1_VENTILADOR"
+    ],
+    "cast": [
+      {
+        "who": "rosa",
+        "pose": "press",
+        "mood": "idle"
+      }
+    ],
+    "say": "Terminamos la comida, hora de apagar el ruido.",
+    "at": "paro:press"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "quemado",
+    "title": "Apretó paro y el motor no se detuvo",
+    "text": "Doña Rosa aprieta el botón rojo porque una servilleta voló hacia las aspas, pero el extractor sigue girando con fuerza. Si el paro no manda sobre la marcha, una emergencia termina en chispas o con el motor quemado.",
+    "focus": [
+      "S2_PARO",
+      "M1_VENTILADOR"
+    ],
+    "tag": [
+      "S2_PARO",
+      "M1_VENTILADOR"
+    ],
+    "target": "M1_VENTILADOR",
+    "cast": [
+      {
+        "who": "rosa",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "angry",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Peligro! ¡El botón rojo tiene que mandar siempre!",
+    "at": "prioridad",
+    "fx": [
+      "smoke"
+    ],
+    "force": {
+      "on": [
+        "%Q0.0"
+      ]
+    },
+    "states": {
+      "S2_PARO": {
+        "latched": true
+      }
+    }
+  },
+  {
+    "kind": "peligro",
+    "peligro": "general",
+    "title": "Arranque traicionero al soltar el paro",
+    "text": "Tras presionar el paro para revisar las aspas, el extractor vuelve a arrancar solo en cuanto se suelta el botón rojo. Nadie debe meter las manos si la máquina revive sin que nadie toque la marcha.",
+    "focus": [
+      "S2_PARO",
+      "M1_VENTILADOR"
+    ],
+    "tag": [
+      "S2_PARO"
+    ],
+    "cast": [
+      {
+        "who": "rosa",
+        "mood": "shock",
+        "pose": "jump",
+        "side": "left"
+      },
+      {
+        "who": "chuy",
+        "mood": "worry",
+        "pose": "cover",
+        "side": "right"
+      }
+    ],
+    "say": "¡Ay nanita, arrancó solito sin tocar el verde!",
+    "at": "sin-rearranque",
+    "fx": [
+      "warn"
+    ],
+    "force": {
+      "on": [
+        "%Q0.0",
+        "%Q0.1"
+      ]
+    }
+  },
+  {
+    "kind": "meta",
+    "title": "Campana lista y cocina segura",
+    "text": "El extractor arranca con un toque, se mantiene firme trabajando, obedece al paro sin titubear y jamás arranca por sorpresa. Doña Rosa cocina feliz y el taller aprueba la instalación.",
+    "focus": [
+      "M1_VENTILADOR",
+      "H1_PILOTO"
+    ],
+    "tag": [
+      "H1_PILOTO"
+    ],
+    "cast": [
+      {
+        "who": "rosa",
+        "mood": "cheer",
+        "pose": "wave"
+      },
+      {
+        "who": "sup",
+        "mood": "happy",
+        "pose": "stand"
+      }
+    ],
+    "say": "¡Instalación de diez! Cocina ventilada y segura.",
+    "at": "cierre"
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "id": 11,
+  "extra": [
+    {
+      "before": "end",
+      "kind": "state",
+      "steps": [
+        {
+          "id": "prueba-1-1",
+          "auto": true,
+          "title": "Un ciclo más, sin prisa",
+          "say": "Mantén CICLO al menos un segundo y después suéltalo. Espera que termine el ciclo completo.",
+          "act": {
+            "hold": "CICLO",
+            "s": 1,
+            "releaseAfter": true
+          },
+          "ok": "Botón liberado. Ahora observamos el retorno.",
+          "fail": "Suelta CICLO para continuar.",
+          "note": "El segundo es el tiempo mínimo de pulsación, no un plazo para completar el movimiento.",
+          "avoid": "No pulses otros mandos durante el ciclo."
+        },
+        {
+          "id": "prueba-1-2",
+          "auto": true,
+          "title": "Reposo después del ciclo",
+          "say": "Sin tocar nada, espera al retorno del cabezal. Debe quedarse arriba sin repetir.",
+          "act": {
+            "none": true
+          },
+          "expect": {
+            "all": [
+              {
+                "sig": "A1.lowAddress",
+                "is": true
+              },
+              {
+                "sig": "A1",
+                "is": false
+              },
+              {
+                "sig": "SELLANDO",
+                "is": false
+              }
+            ]
+          },
+          "settle": 0.5,
+          "within": 8,
+          "ok": "Completó el sellado y quedó en reposo, sin repetir.",
+          "fail": "El cabezal no volvió a reposo después de completar el sellado.",
+          "note": "El avance y el sellado son transitorios; se comprueba el reposo final, no que siga avanzando.",
+          "avoid": "No debe iniciar otro ciclo sin una nueva pulsación."
+        }
+      ],
+      "rules": []
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+[
+  {
+    "kind": "escena",
+    "title": "Anunciador de alarmas con primer evento",
+    "text": "En una nave industrial, un anunciador avisa qué zona falló primero, deja silenciar la sirena y no se borra hasta que todo esté en orden.",
+    "focus": [
+      "ZONA_2",
+      "ZONA_1"
+    ],
+    "cast": [
+      {
+        "who": "ramirez",
+        "mood": "point",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "idle",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Manos a la obra! Revisemos los equipos antes de ponerlos en marcha.",
+    "at": "reposo"
+  },
+  {
+    "kind": "uso",
+    "title": "Operación normal del puesto de trabajo",
+    "text": "El operador pulsa los mandos de marcha para iniciar el proceso productivo con seguridad, verificando que los sensores y actuadores respondan en el orden previsto.",
+    "focus": [
+      "ZONA_1",
+      "ZONA_2"
+    ],
+    "cast": [
+      {
+        "who": "ramirez",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Damos la orden y la máquina arranca de inmediato con suavidad!",
+    "at": "prueba"
+  },
+  {
+    "kind": "maquina",
+    "title": "Comportamiento continuo y señalización",
+    "text": "controla el anunciador de cuatro zonas con primer evento, silenciar, rearmar, prueba de luces y rociadores si nadie atiende.",
+    "focus": [
+      "ZONA_2",
+      "SIRENA"
+    ],
+    "cast": [
+      {
+        "who": "ramirez",
+        "mood": "happy",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "idle"
+      }
+    ],
+    "speaker": 1,
+    "say": "Señalización clara en el tablero: los actuadores cumplen su ciclo de trabajo.",
+    "at": "prueba-fin"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "general",
+    "title": "Riesgo de daño o falla en la maniobra",
+    "text": "Si una alarma de zona crítica no hace sonar la sirena ni activa los rociadores de emergencia, un incidente menor se convierte en un siniestro descontrolado.",
+    "focus": [
+      "ZONA_2",
+      "ZONA_1"
+    ],
+    "tag": [
+      "ZONA_2"
+    ],
+    "target": "ZONA_2",
+    "cast": [
+      {
+        "who": "ramirez",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "angry",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Alarma general! ¡Falla detectada en la nave industrial!",
+    "at": "falla-2",
+    "boom": "¡ALARMA!"
+  },
+  {
+    "kind": "meta",
+    "title": "Automatización confiable y protegida",
+    "text": "La instalación cumple todas las pautas de seguridad, protege a los operadores, evita mermas de material y supera con éxito la supervisión del puesto.",
+    "focus": [
+      "ZONA_2",
+      "SIRENA"
+    ],
+    "tag": [
+      "SIRENA"
+    ],
+    "cast": [
+      {
+        "who": "ramirez",
+        "mood": "cheer",
+        "pose": "wave"
+      },
+      {
+        "who": "sup",
+        "mood": "happy",
+        "pose": "stand"
+      }
+    ],
+    "say": "¡Excelente trabajo! Proceso estable, seguro y listo para producción.",
+    "at": "reposo"
+  }
+]

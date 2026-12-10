@@ -1,0 +1,397 @@
+{
+  "id": 21,
+  "extra": [
+    {
+      "before": "reposo-silencio",
+      "steps": [
+        {
+          "say": "Mantén apretado el botón S1_MARCHA y, sin soltarlo, gira el selector SW_FALLA_B2 a 1.",
+          "act": {
+            "all": [
+              {
+                "hold": "S1_MARCHA",
+                "s": 2.5
+              },
+              {
+                "toggle": "SW_FALLA_B2",
+                "after": 0.6
+              }
+            ]
+          },
+          "id": "prueba-1-1",
+          "auto": true,
+          "title": "Preparación de la prueba 1",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        },
+        {
+          "say": "Suelta todo, no toques nada y observa la máquina.",
+          "act": {
+            "none": true
+          },
+          "settle": 8,
+          "within": 10.5,
+          "expect": {
+            "all": [
+              {
+                "sig": "%Q1.1",
+                "is": true
+              },
+              {
+                "sig": "%Q1.0",
+                "is": true
+              }
+            ]
+          },
+          "title": "Prueba a fondo: S1_MARCHA y SW_FALLA_B2",
+          "ok": "Así es: la sirena BZ_ALARMA está sonando y la sirena de TL_ROJO está sonando.",
+          "fail": "No es lo que esperaba: la sirena BZ_ALARMA debe estar sonando y la sirena de TL_ROJO debe estar sonando.",
+          "note": "En esta situación la sirena BZ_ALARMA debe estar sonando y la sirena de TL_ROJO debe estar sonando. Si no es así, algo falta en cómo se decide esa salida.",
+          "avoid": "No debe pasar lo contrario: la sirena BZ_ALARMA callada y la sirena de TL_ROJO callada.",
+          "id": "prueba-1-2",
+          "auto": true
+        },
+        {
+          "say": "Regresa el selector SW_FALLA_B2 a 0.",
+          "act": {
+            "toggleOff": "SW_FALLA_B2"
+          },
+          "id": "prueba-1-3",
+          "auto": true,
+          "title": "Preparación de la prueba 1",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        }
+      ],
+      "rules": [],
+      "kind": "state"
+    },
+    {
+      "before": "reposo-silencio",
+      "steps": [
+        {
+          "say": "Mantén apretado el botón S1_MARCHA y, sin soltarlo, gira el selector SW_FALLA_B2 a 1.",
+          "act": {
+            "all": [
+              {
+                "hold": "S1_MARCHA",
+                "s": 2.5
+              },
+              {
+                "toggle": "SW_FALLA_B2",
+                "after": 0.6
+              }
+            ]
+          },
+          "id": "prueba-2-1",
+          "auto": true,
+          "title": "Preparación de la prueba 2",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        },
+        {
+          "say": "Suelta todo, no toques nada y observa la máquina.",
+          "act": {
+            "none": true
+          },
+          "settle": 8,
+          "within": 10.5,
+          "expect": {
+            "sig": "%Q0.5",
+            "is": true
+          },
+          "title": "Prueba a fondo: S1_MARCHA y SW_FALLA_B2",
+          "ok": "Así es: la luz roja de TL_ROJO está encendida.",
+          "fail": "No es lo que esperaba: la luz roja de TL_ROJO debe estar encendida.",
+          "note": "En esta situación la luz roja de TL_ROJO debe estar encendida. Si no es así, algo falta en cómo se decide esa salida.",
+          "avoid": "No debe pasar lo contrario: la luz roja de TL_ROJO apagada.",
+          "id": "prueba-2-2",
+          "auto": true
+        },
+        {
+          "say": "Regresa el selector SW_FALLA_B2 a 0.",
+          "act": {
+            "toggleOff": "SW_FALLA_B2"
+          },
+          "id": "prueba-2-3",
+          "auto": true,
+          "title": "Preparación de la prueba 2",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        }
+      ],
+      "rules": [],
+      "kind": "state"
+    },
+    {
+      "before": "end",
+      "steps": [],
+      "rules": [
+        {
+          "id": "auto-3-1",
+          "when": {
+            "all": [
+              {
+                "sig": "%I0.1",
+                "is": false
+              },
+              {
+                "sig": "%Q0.7",
+                "is": true
+              }
+            ]
+          },
+          "for": 0.06,
+          "say": [
+            "¡Alto! La luz verde de TL_ROJO está encendida con el botón S2_PARO apretado. ¡Eso no debe pasar!",
+            "¡Oye! La luz verde de TL_ROJO no debe estar encendida con el botón S2_PARO apretado."
+          ],
+          "severity": "warn",
+          "target": "TL_ROJO"
+        }
+      ]
+    },
+    {
+      "before": "reposo-silencio",
+      "steps": [
+        {
+          "say": "Gira el selector SW_FALLA_B1 a 1 y enseguida mantén apretado el botón S1_MARCHA 1 segundo y suéltalo.",
+          "act": {
+            "all": [
+              {
+                "toggle": "SW_FALLA_B1"
+              },
+              {
+                "hold": "S1_MARCHA",
+                "s": 1,
+                "after": 0.6
+              }
+            ]
+          },
+          "id": "prueba-4-1",
+          "auto": true,
+          "title": "Preparación de la prueba 4",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        },
+        {
+          "say": "Suelta todo, no toques nada y observa la máquina.",
+          "act": {
+            "none": true
+          },
+          "settle": 8,
+          "within": 10.5,
+          "expect": {
+            "sig": "%Q0.5",
+            "is": true
+          },
+          "title": "Prueba a fondo: SW_FALLA_B1 y S1_MARCHA",
+          "ok": "Así es: la luz roja de TL_ROJO está encendida.",
+          "fail": "No es lo que esperaba: la luz roja de TL_ROJO debe estar encendida.",
+          "note": "En esta situación la luz roja de TL_ROJO debe estar encendida. Si no es así, algo falta en cómo se decide esa salida.",
+          "avoid": "No debe pasar lo contrario: la luz roja de TL_ROJO apagada.",
+          "id": "prueba-4-2",
+          "auto": true
+        },
+        {
+          "say": "Regresa el selector SW_FALLA_B1 a 0.",
+          "act": {
+            "toggleOff": "SW_FALLA_B1"
+          },
+          "id": "prueba-4-3",
+          "auto": true,
+          "title": "Preparación de la prueba 4",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        }
+      ],
+      "rules": [],
+      "kind": "state"
+    },
+    {
+      "before": "reposo-silencio",
+      "steps": [
+        {
+          "say": "Gira el selector SW_FALLA_B1 a 1 y enseguida mantén apretado el botón S1_MARCHA 1 segundo y suéltalo.",
+          "act": {
+            "all": [
+              {
+                "toggle": "SW_FALLA_B1"
+              },
+              {
+                "hold": "S1_MARCHA",
+                "s": 1,
+                "after": 0.6
+              }
+            ]
+          },
+          "id": "prueba-5-1",
+          "auto": true,
+          "title": "Preparación de la prueba 5",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        },
+        {
+          "say": "Suelta todo, no toques nada y observa la máquina.",
+          "act": {
+            "none": true
+          },
+          "settle": 0.8,
+          "within": 3,
+          "expect": {
+            "sig": "%Q0.7",
+            "is": false
+          },
+          "title": "Prueba a fondo: SW_FALLA_B1 y S1_MARCHA",
+          "ok": "Así es: la luz verde de TL_ROJO está apagada.",
+          "fail": "No es lo que esperaba: la luz verde de TL_ROJO debe estar apagada.",
+          "note": "En esta situación la luz verde de TL_ROJO debe estar apagada. Si no es así, algo falta en cómo se decide esa salida.",
+          "avoid": "No debe pasar lo contrario: la luz verde de TL_ROJO encendida.",
+          "id": "prueba-5-2",
+          "auto": true
+        },
+        {
+          "say": "Regresa el selector SW_FALLA_B1 a 0.",
+          "act": {
+            "toggleOff": "SW_FALLA_B1"
+          },
+          "id": "prueba-5-3",
+          "auto": true,
+          "title": "Preparación de la prueba 5",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        }
+      ],
+      "rules": [],
+      "kind": "state"
+    },
+    {
+      "before": "start",
+      "steps": [
+        {
+          "say": "Gira el selector SW_FALLA_B2 a 1.",
+          "act": {
+            "toggle": "SW_FALLA_B2"
+          },
+          "id": "prueba-6-1",
+          "auto": true,
+          "title": "Preparación de la prueba 6",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        },
+        {
+          "say": "Suelta todo, no toques nada y observa la máquina.",
+          "act": {
+            "none": true
+          },
+          "settle": 0.8,
+          "within": 3,
+          "expect": {
+            "sig": "%Q0.5",
+            "is": false
+          },
+          "title": "Prueba a fondo: SW_FALLA_B2",
+          "ok": "Así es: la luz roja de TL_ROJO está apagada.",
+          "fail": "No es lo que esperaba: la luz roja de TL_ROJO debe estar apagada.",
+          "note": "En esta situación la luz roja de TL_ROJO debe estar apagada. Si no es así, algo falta en cómo se decide esa salida.",
+          "avoid": "No debe pasar lo contrario: la luz roja de TL_ROJO encendida.",
+          "id": "prueba-6-2",
+          "auto": true
+        },
+        {
+          "say": "Regresa el selector SW_FALLA_B2 a 0.",
+          "act": {
+            "toggleOff": "SW_FALLA_B2"
+          },
+          "id": "prueba-6-3",
+          "auto": true,
+          "title": "Preparación de la prueba 6",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        }
+      ],
+      "rules": [],
+      "kind": "state"
+    },
+    {
+      "before": "start",
+      "steps": [
+        {
+          "say": "Gira el selector SW_FALLA_B1 a 1.",
+          "act": {
+            "toggle": "SW_FALLA_B1"
+          },
+          "id": "prueba-7-1",
+          "auto": true,
+          "title": "Preparación de la prueba 7",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        },
+        {
+          "say": "Suelta todo, no toques nada y observa la máquina.",
+          "act": {
+            "none": true
+          },
+          "settle": 0.8,
+          "within": 3,
+          "expect": {
+            "all": [
+              {
+                "sig": "%Q1.1",
+                "is": false
+              },
+              {
+                "sig": "%Q1.0",
+                "is": false
+              }
+            ]
+          },
+          "title": "Prueba a fondo: SW_FALLA_B1",
+          "ok": "Así es: la sirena BZ_ALARMA está callada y la sirena de TL_ROJO está callada.",
+          "fail": "No es lo que esperaba: la sirena BZ_ALARMA debe estar callada y la sirena de TL_ROJO debe estar callada.",
+          "note": "En esta situación la sirena BZ_ALARMA debe estar callada y la sirena de TL_ROJO debe estar callada. Si no es así, algo falta en cómo se decide esa salida.",
+          "avoid": "No debe pasar lo contrario: la sirena BZ_ALARMA sonando y la sirena de TL_ROJO sonando.",
+          "id": "prueba-7-2",
+          "auto": true
+        },
+        {
+          "say": "Regresa el selector SW_FALLA_B1 a 0.",
+          "act": {
+            "toggleOff": "SW_FALLA_B1"
+          },
+          "id": "prueba-7-3",
+          "auto": true,
+          "title": "Preparación de la prueba 7",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        }
+      ],
+      "rules": [],
+      "kind": "state"
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+{
+  "id": 25,
+  "extra": [
+    {
+      "before": "end",
+      "steps": [
+        {
+          "say": "Mantén apretado el botón INICIO 1.5 segundos y suéltalo.",
+          "act": {
+            "hold": "INICIO",
+            "s": 1.5
+          },
+          "id": "prueba-1-1",
+          "auto": true,
+          "title": "Preparación de la prueba 1",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        },
+        {
+          "say": "Ahora no toques nada y observa 13 segundos la máquina.",
+          "act": {
+            "none": true
+          },
+          "settle": 13.4,
+          "within": 14.9,
+          "keep": {
+            "all": [
+              {
+                "sig": "%Q1.0",
+                "is": false
+              },
+              {
+                "sig": "%Q0.7",
+                "is": false
+              }
+            ]
+          },
+          "title": "Prueba a fondo: INICIO",
+          "ok": "Así es: la luz roja de TORRE está apagada y la sirena RECHAZO está callada.",
+          "fail": "No es lo que esperaba: la luz roja de TORRE debe estar apagada y la sirena RECHAZO debe estar callada.",
+          "note": "En esta situación la luz roja de TORRE debe estar apagada y la sirena RECHAZO debe estar callada. Si no es así, algo falta en cómo se decide esa salida.",
+          "avoid": "No debe pasar lo contrario: la luz roja de TORRE encendida y la sirena RECHAZO sonando.",
+          "id": "prueba-1-2",
+          "auto": true
+        }
+      ],
+      "rules": [],
+      "kind": "delayed"
+    },
+    {
+      "before": "reinicio",
+      "steps": [
+        {
+          "say": "Pulsa el paro de emergencia PARO.",
+          "act": {
+            "toggle": "PARO"
+          },
+          "id": "prueba-2-1",
+          "auto": true,
+          "title": "Preparación de la prueba 2",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        },
+        {
+          "say": "Suelta todo, no toques nada y observa la máquina.",
+          "act": {
+            "none": true
+          },
+          "settle": 8,
+          "within": 10.5,
+          "expect": {
+            "sig": "%Q1.3",
+            "is": true
+          },
+          "title": "Prueba a fondo: PARO",
+          "ok": "Así es: la sirena de TORRE está sonando.",
+          "fail": "No es lo que esperaba: la sirena de TORRE debe estar sonando.",
+          "note": "En esta situación la sirena de TORRE debe estar sonando. Si no es así, algo falta en cómo se decide esa salida.",
+          "avoid": "No debe pasar lo contrario: la sirena de TORRE callada.",
+          "id": "prueba-2-2",
+          "auto": true
+        },
+        {
+          "say": "Libera el paro de emergencia PARO.",
+          "act": {
+            "toggleOff": "PARO"
+          },
+          "id": "prueba-2-3",
+          "auto": true,
+          "title": "Preparación de la prueba 2",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        }
+      ],
+      "rules": [],
+      "kind": "state"
+    },
+    {
+      "before": "end",
+      "steps": [
+        {
+          "say": "Mantén apretado el botón INICIO 1.5 segundos y suéltalo.",
+          "act": {
+            "hold": "INICIO",
+            "s": 1.5
+          },
+          "id": "prueba-3-1",
+          "auto": true,
+          "title": "Preparación de la prueba 3",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        },
+        {
+          "say": "Suelta todo, no toques nada y observa la máquina.",
+          "act": {
+            "none": true
+          },
+          "settle": 8,
+          "within": 10.5,
+          "expect": {
+            "all": [
+              {
+                "sig": "%Q0.3",
+                "is": false
+              },
+              {
+                "sig": "%Q0.5",
+                "is": true
+              }
+            ]
+          },
+          "title": "Prueba a fondo: INICIO",
+          "ok": "Así es: la salida reverse de TK_MEZCLA está apagada y la banda BANDA está avanzando.",
+          "fail": "No es lo que esperaba: la salida reverse de TK_MEZCLA debe estar apagada y la banda BANDA debe estar avanzando.",
+          "note": "En esta situación la salida reverse de TK_MEZCLA debe estar apagada y la banda BANDA debe estar avanzando. Si no es así, algo falta en cómo se decide esa salida.",
+          "avoid": "No debe pasar lo contrario: la salida reverse de TK_MEZCLA activada y la banda BANDA detenida.",
+          "id": "prueba-3-2",
+          "auto": true
+        }
+      ],
+      "rules": [],
+      "kind": "state"
+    },
+    {
+      "before": "reinicio",
+      "steps": [
+        {
+          "say": "Pulsa el paro de emergencia PARO.",
+          "act": {
+            "toggle": "PARO"
+          },
+          "id": "prueba-4-1",
+          "auto": true,
+          "title": "Preparación de la prueba 4",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        },
+        {
+          "say": "Suelta todo, no toques nada y observa la máquina.",
+          "act": {
+            "none": true
+          },
+          "settle": 8,
+          "within": 10.5,
+          "expect": {
+            "sig": "%Q1.0",
+            "is": true
+          },
+          "title": "Prueba a fondo: PARO",
+          "ok": "Así es: la luz roja de TORRE está encendida.",
+          "fail": "No es lo que esperaba: la luz roja de TORRE debe estar encendida.",
+          "note": "En esta situación la luz roja de TORRE debe estar encendida. Si no es así, algo falta en cómo se decide esa salida.",
+          "avoid": "No debe pasar lo contrario: la luz roja de TORRE apagada.",
+          "id": "prueba-4-2",
+          "auto": true
+        },
+        {
+          "say": "Libera el paro de emergencia PARO.",
+          "act": {
+            "toggleOff": "PARO"
+          },
+          "id": "prueba-4-3",
+          "auto": true,
+          "title": "Preparación de la prueba 4",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        }
+      ],
+      "rules": [],
+      "kind": "state"
+    },
+    {
+      "before": "reinicio",
+      "steps": [
+        {
+          "say": "Mantén apretado el botón INICIO 1.5 segundos y suéltalo.",
+          "act": {
+            "hold": "INICIO",
+            "s": 1.5
+          },
+          "id": "prueba-5-1",
+          "auto": true,
+          "title": "Preparación de la prueba 5",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        },
+        {
+          "say": "Suelta todo, no toques nada y observa la máquina.",
+          "act": {
+            "none": true
+          },
+          "settle": 0.8800000000000001,
+          "within": 3.38,
+          "expect": {
+            "all": [
+              {
+                "sig": "%Q0.0",
+                "is": true
+              },
+              {
+                "sig": "%Q0.1",
+                "is": false
+              }
+            ]
+          },
+          "title": "Prueba a fondo: INICIO",
+          "ok": "Así es: la bomba B_AZUL está trabajando y la bomba B_AMARILLO está parada.",
+          "fail": "No es lo que esperaba: la bomba B_AZUL debe estar trabajando y la bomba B_AMARILLO debe estar parada.",
+          "note": "En esta situación la bomba B_AZUL debe estar trabajando y la bomba B_AMARILLO debe estar parada. Si no es así, algo falta en cómo se decide esa salida.",
+          "avoid": "No debe pasar lo contrario: la bomba B_AZUL parada y la bomba B_AMARILLO trabajando.",
+          "id": "prueba-5-2",
+          "auto": true
+        }
+      ],
+      "rules": [],
+      "kind": "state"
+    },
+    {
+      "before": "end",
+      "steps": [
+        {
+          "say": "Mantén apretado el botón INICIO 1 segundo y suéltalo.",
+          "act": {
+            "hold": "INICIO",
+            "s": 1
+          },
+          "id": "prueba-6-1",
+          "auto": true,
+          "title": "Preparación de la prueba 6",
+          "ok": "Listo, sigamos.",
+          "fail": "Eso no era lo que pedí; vuelve a intentarlo.",
+          "note": "Es un paso de preparación: deja la máquina como la necesita la prueba siguiente.",
+          "avoid": "No toques nada más de lo que te pido."
+        },
+        {
+          "say": "Suelta todo, no toques nada y observa la máquina.",
+          "act": {
+            "none": true
+          },
+          "settle": 7.540000000000001,
+          "within": 10.040000000000001,
+          "expect": {
+            "sig": "%Q1.1",
+            "is": true
+          },
+          "title": "Prueba a fondo: INICIO",
+          "ok": "Así es: la luz ámbar de TORRE está encendida.",
+          "fail": "No es lo que esperaba: la luz ámbar de TORRE debe estar encendida.",
+          "note": "En esta situación la luz ámbar de TORRE debe estar encendida. Si no es así, algo falta en cómo se decide esa salida.",
+          "avoid": "No debe pasar lo contrario: la luz ámbar de TORRE apagada.",
+          "id": "prueba-6-2",
+          "auto": true
+        }
+      ],
+      "rules": [],
+      "kind": "state"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+[
+  {
+    "kind": "escena",
+    "title": "Estacionamiento de cuatro cajones con barrera",
+    "text": "Un edificio de oficinas tiene cuatro cajones. Una barrera deja entrar autos sólo si hay lugar, otra los deja salir y un letrero avisa cuando está lleno.",
+    "focus": [
+      "AUTO_SALE",
+      "AUTO_ENTRA"
+    ],
+    "cast": [
+      {
+        "who": "paty",
+        "mood": "point",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "idle",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Manos a la obra! Revisemos los equipos antes de ponerlos en marcha.",
+    "at": "reposo"
+  },
+  {
+    "kind": "uso",
+    "title": "Operación normal del puesto de trabajo",
+    "text": "El operador pulsa los mandos de marcha para iniciar el proceso productivo con seguridad, verificando que los sensores y actuadores respondan en el orden previsto.",
+    "focus": [
+      "AUTO_ENTRA",
+      "AUTO_SALE"
+    ],
+    "cast": [
+      {
+        "who": "paty",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Damos la orden y la máquina arranca de inmediato con suavidad!",
+    "at": "llega-1"
+  },
+  {
+    "kind": "maquina",
+    "title": "Comportamiento continuo y señalización",
+    "text": "Lleva la cuenta de los cuatro cajones y abre cada barrera sólo cuando toca, sin que las dos estén abiertas a la vez.",
+    "focus": [
+      "AUTO_SALE",
+      "AVISO"
+    ],
+    "cast": [
+      {
+        "who": "paty",
+        "mood": "happy",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "idle"
+      }
+    ],
+    "speaker": 1,
+    "say": "Señalización clara en el tablero: los actuadores cumplen su ciclo de trabajo.",
+    "at": "pasa-1"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "choque",
+    "title": "Riesgo de daño o falla en la maniobra",
+    "text": "Si la barrera de acceso baja sobre el toldo de un auto en tránsito o se permite entrar cuando el estacionamiento está lleno, los vehículos colisionan.",
+    "focus": [
+      "AUTO_SALE",
+      "AUTO_ENTRA"
+    ],
+    "tag": [
+      "AUTO_SALE"
+    ],
+    "target": "AUTO_SALE",
+    "cast": [
+      {
+        "who": "paty",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "angry",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Cuidado con la barrera! ¡No debe bajar mientras pasa el auto!",
+    "at": "cierra-1",
+    "boom": "¡CRASH!"
+  },
+  {
+    "kind": "meta",
+    "title": "Automatización confiable y protegida",
+    "text": "La instalación cumple todas las pautas de seguridad, protege a los operadores, evita mermas de material y supera con éxito la supervisión del puesto.",
+    "focus": [
+      "AUTO_SALE",
+      "AVISO"
+    ],
+    "tag": [
+      "AVISO"
+    ],
+    "cast": [
+      {
+        "who": "paty",
+        "mood": "cheer",
+        "pose": "wave"
+      },
+      {
+        "who": "sup",
+        "mood": "happy",
+        "pose": "stand"
+      }
+    ],
+    "say": "¡Excelente trabajo! Proceso estable, seguro y listo para producción.",
+    "at": "reposo"
+  }
+]

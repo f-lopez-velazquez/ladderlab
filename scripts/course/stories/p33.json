@@ -1,0 +1,124 @@
+[
+  {
+    "kind": "escena",
+    "title": "Banda con vigilante de atasco y rearme guiado",
+    "text": "Una banda de empaque debe detectar sola cuando se atora: si no hay giro a los pocos segundos de arrancar, se detiene y exige un rearme en orden.",
+    "focus": [
+      "BANDA",
+      "ARRANQUE"
+    ],
+    "cast": [
+      {
+        "who": "lupita",
+        "mood": "point",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "idle",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Manos a la obra! Revisemos los equipos antes de ponerlos en marcha.",
+    "at": "reposo"
+  },
+  {
+    "kind": "uso",
+    "title": "Operación normal del puesto de trabajo",
+    "text": "El operador pulsa los mandos de marcha para iniciar el proceso productivo con seguridad, verificando que los sensores y actuadores respondan en el orden previsto.",
+    "focus": [
+      "ARRANQUE",
+      "BANDA"
+    ],
+    "cast": [
+      {
+        "who": "lupita",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Damos la orden y la máquina arranca de inmediato con suavidad!",
+    "at": "arranca"
+  },
+  {
+    "kind": "maquina",
+    "title": "Comportamiento continuo y señalización",
+    "text": "controla un vigilante de atasco por tiempo y un rearme que obligue a confirmar que se despejó antes de volver a arrancar.",
+    "focus": [
+      "BANDA",
+      "TORRE"
+    ],
+    "cast": [
+      {
+        "who": "lupita",
+        "mood": "happy",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "idle"
+      }
+    ],
+    "speaker": 1,
+    "say": "Señalización clara en el tablero: los actuadores cumplen su ciclo de trabajo.",
+    "at": "gira"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "atasco",
+    "title": "Riesgo de daño o falla en la maniobra",
+    "text": "Si un paquete atorado en la banda de empaque no es detectado a tiempo por el vigilante de giro, el motor patina hasta quemar la correa de transmisión.",
+    "focus": [
+      "BANDA",
+      "ARRANQUE"
+    ],
+    "tag": [
+      "BANDA"
+    ],
+    "target": "BANDA",
+    "cast": [
+      {
+        "who": "lupita",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "angry",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Atasco detectado! ¡El sensor de giro no recibe pulsos de movimiento!",
+    "at": "espera-giro",
+    "boom": "¡ALTO!"
+  },
+  {
+    "kind": "meta",
+    "title": "Automatización confiable y protegida",
+    "text": "La instalación cumple todas las pautas de seguridad, protege a los operadores, evita mermas de material y supera con éxito la supervisión del puesto.",
+    "focus": [
+      "BANDA",
+      "TORRE"
+    ],
+    "tag": [
+      "TORRE"
+    ],
+    "cast": [
+      {
+        "who": "lupita",
+        "mood": "cheer",
+        "pose": "wave"
+      },
+      {
+        "who": "sup",
+        "mood": "happy",
+        "pose": "stand"
+      }
+    ],
+    "say": "¡Excelente trabajo! Proceso estable, seguro y listo para producción.",
+    "at": "reposo"
+  }
+]

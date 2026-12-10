@@ -1,0 +1,1098 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="codego-release" content="7.22.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Diseña, simula y conecta tus proyectos Ladder con Arduino."
+    />
+    <title>CodeGO Industrial — Taller de automatización</title>
+    <meta name="application-name" content="CodeGO Industrial" />
+    <meta name="apple-mobile-web-app-title" content="CodeGO" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" href="mark.svg?v=7.22.0" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="boot.css?v=7.22.0" />
+    <link rel="stylesheet" href="tokens.css?v=7.22.0" />
+    <link rel="stylesheet" href="style.css?v=7.22.0" />
+    <link rel="stylesheet" href="plant-editor.css?v=7.22.0" />
+    <link rel="stylesheet" href="studio.css?v=7.22.0" />
+    <link rel="stylesheet" href="industrial.css?v=7.22.0" />
+    <link rel="stylesheet" href="io-games.css?v=7.22.0" />
+    <link rel="stylesheet" href="arcade.css?v=7.22.0" />
+    <link rel="stylesheet" href="variables.css?v=7.22.0" />
+    <link rel="stylesheet" href="polish.css?v=7.22.0" />
+    <link rel="stylesheet" href="dialogs.css?v=7.22.0" />
+    <link rel="stylesheet" href="incident-report.css?v=7.22.0" />
+    <link rel="stylesheet" href="engineering.css?v=7.22.0" />
+    <link rel="stylesheet" href="machines.css?v=7.22.0" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#101b30" />
+    <link rel="apple-touch-icon" href="icon-192-v621.png" />
+    <script defer src="resilience.js?v=7.22.0"></script>
+    <script defer src="autosave.js?v=7.22.0"></script>
+    <script defer src="vendor/socket.io.min.js?v=7.22.0"></script>
+    <script defer src="icons.js?v=7.22.0"></script>
+    <script defer src="plant-art.js?v=7.22.0"></script>
+    <script defer src="ladder-geometry.js?v=7.22.0"></script>
+    <script defer src="plant-engine.js?v=7.22.0"></script>
+    <script defer src="plant-visuals.js?v=7.22.0"></script>
+    <script defer src="plant-motion.js?v=7.22.0"></script>
+    <script defer src="component-lessons.js?v=7.22.0"></script>
+    <script defer src="component-help.js?v=7.22.0"></script>
+    <script defer src="palm-beat-model.js?v=7.22.0"></script>
+    <script defer src="topo-model.js?v=7.22.0"></script>
+    <script defer src="recreation-games.js?v=7.22.0"></script>
+    <script defer src="arcade-model.js?v=7.22.0"></script>
+    <script defer src="identity.js?v=7.22.0"></script>
+    <script defer src="project.js?v=7.22.0"></script>
+    <script defer src="firmata.js?v=7.22.0"></script>
+    <script defer src="multi-board.js?v=7.22.0"></script>
+    <script defer src="i2c-network.js?v=7.22.0"></script>
+    <script defer src="uno-upload.js?v=7.22.0"></script>
+    <script defer src="ladder-engine.js?v=7.22.0"></script>
+    <script defer src="scenes.js?v=7.22.0"></script>
+    <script defer src="diagnostics.js?v=7.22.0"></script>
+    <link rel="stylesheet" href="practice-guide.css?v=7.22.0" />
+    <link rel="stylesheet" href="storyboard.css?v=7.22.0" />
+    <link rel="stylesheet" href="plant-art.css?v=7.22.0" />
+    <link rel="stylesheet" href="skin.css?v=7.22.0" />
+    <link rel="stylesheet" href="context-menu.css?v=7.22.0" />
+    <link rel="stylesheet" href="vendor/palm-open-props.css?v=7.22.0" />
+    <link rel="stylesheet" href="palm-beat.css?v=7.22.0" />
+    <link rel="stylesheet" href="topo.css?v=7.22.0" />
+    <link rel="stylesheet" href="mobile.css?v=7.22.0" />
+    <script defer src="practice-timeline.js?v=7.22.0"></script>
+    <script defer src="practice-plant.js?v=7.22.0"></script>
+    <script defer src="illustration.js?v=7.22.0"></script>
+    <script defer src="scenery.js?v=7.22.0"></script>
+    <script defer src="comic-scene.js?v=7.22.0"></script>
+    <script defer src="industrial-3d.js?v=7.22.0"></script>
+    <script defer src="storyboard.js?v=7.22.0"></script>
+    <script defer src="practice-guide.js?v=7.22.0"></script>
+    <script defer src="main.js?v=7.22.0"></script>
+    <script defer src="canvas-selection.js?v=7.22.0"></script>
+    <script defer src="plant-editor.js?v=7.22.0"></script>
+    <script defer src="ladder-studio.js?v=7.22.0"></script>
+    <script defer src="plant-audio.js?v=7.22.0"></script>
+    <script defer src="workbench.js?v=7.22.0"></script>
+    <script defer src="arduino-export.js?v=7.22.0"></script>
+    <script defer src="hardware-ux.js?v=7.22.0"></script>
+    <script defer src="interaction.js?v=7.22.0"></script>
+    <script defer src="io-feedback.js?v=7.22.0"></script>
+    <script defer src="arcade-ui.js?v=7.22.0"></script>
+    <script defer src="palm-beat-identity.js?v=7.22.0"></script>
+    <script defer src="palm-beat-songs.js?v=7.22.0"></script>
+    <script defer src="palm-beat-voices.js?v=7.22.0"></script>
+    <script defer src="palm-beat-sound.js?v=7.22.0"></script>
+    <script defer src="palm-beat-media.js?v=7.22.0"></script>
+    <script defer src="ladder-builder.js?v=7.22.0"></script>
+    <script defer src="palm-beat-fx.js?v=7.22.0"></script>
+    <script defer src="palm-beat-worlds.js?v=7.22.0"></script>
+    <script defer src="palm-beat-art.js?v=7.22.0"></script>
+    <script defer src="palm-beat-stage.js?v=7.22.0"></script>
+    <script defer src="palm-beat-ui.js?v=7.22.0"></script>
+    <script defer src="topo-audio.js?v=7.22.0"></script>
+    <script defer src="topo-stage.js?v=7.22.0"></script>
+    <script defer src="topo-ui.js?v=7.22.0"></script>
+    <script defer src="variables-ui.js?v=7.22.0"></script>
+    <script defer src="multi-hardware-ui.js?v=7.22.0"></script>
+    <script defer src="ui-feedback.js?v=7.22.0"></script>
+    <script defer src="dialog-kit.js?v=7.22.0"></script>
+    <script defer src="incident-report-model.js?v=7.22.0"></script>
+    <script defer src="identity-ui.js?v=7.22.0"></script>
+    <script defer src="supervisor.js?v=7.22.0"></script>
+    <script defer src="supervisor-ui.js?v=7.22.0"></script>
+    <script defer src="practice-supervisor.js?v=7.22.0"></script>
+    <script defer src="comic-director.js?v=7.22.0"></script>
+    <script defer src="live-comic.js?v=7.22.0"></script>
+    <script defer src="mobile.js?v=7.22.0"></script>
+    <script defer src="incident-report.js?v=7.22.0"></script>
+    <script defer src="context-menu.js?v=7.22.0"></script>
+    <script defer src="pwa.js?v=7.22.0"></script>
+    <script defer src="boot-ui.js?v=7.22.0"></script>
+  </head>
+  <body>
+    <div id="app-boot" class="app-boot" role="status" aria-label="CodeGO Industrial está iniciando">
+      <div class="app-boot__content">
+        <img class="app-boot__mark" src="mark.svg?v=7.22.0" width="78" height="78" alt="" />
+        <p class="app-boot__name">Code<span>GO</span></p>
+        <p class="app-boot__edition">Industrial</p>
+        <span class="app-boot__rail" aria-hidden="true"></span>
+        <p class="app-boot__status">Preparando tu taller</p>
+      </div>
+    </div>
+    <div class="app studio-shell">
+      <header class="topbar">
+        <a class="brand codego-brand" href="./" aria-label="CodeGO Industrial, inicio"
+          ><img src="mark.svg?v=7.22.0" width="30" height="30" alt="" /><span class="brand-lockup"
+            ><strong>Code<span>GO</span></strong><small>Industrial</small></span
+          ></a
+        >
+        <div class="file-actions">
+          <button id="new-project"><svg class="i" aria-hidden="true"><use href="#i-doc-plus"/></svg>Nuevo</button
+          ><button id="open-project"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>Abrir</button
+          ><button id="save-project"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg>Guardar</button
+          ><input
+            type="file"
+            id="open-file"
+            accept=".ladder,.json,.ld"
+            hidden
+          />
+        </div>
+        <div class="project-heading">
+          <input
+            id="project-name"
+            aria-label="Nombre del proyecto"
+            maxlength="80"
+            value="Control de motor"
+          /><span id="save-state" title="Estado de guardado">Copia local</span
+          ><button id="identity-badge" class="identity-badge" type="button" hidden title="Huella de autoría del archivo"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span></span></button>
+        </div>
+        <div class="run-controls">
+          <span id="run-state"><i></i> EN EDICIÓN</span
+          ><button id="step" title="Ejecutar un ciclo"><svg class="i" aria-hidden="true"><use href="#i-step"/></svg>Paso</button
+          ><button id="toggle-run" class="primary"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Simular</span></button>
+        </div>
+        <span id="connection-summary" class="connection-summary"
+          >Sin hardware</span
+        ><button id="connect-board" title="Conectar Arduino"><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg>USB</button>
+      </header>
+      <nav class="workspace-tabs" aria-label="Herramientas de trabajo">
+        <button
+          id="toggle-library"
+          title="Mostrar u ocultar componentes"
+          aria-label="Componentes"
+        >
+          <svg class="i" aria-hidden="true"><use href="#i-panel"/></svg>
+        </button>
+        <div class="view-tabs">
+          <button data-view="ladder">Ladder</button
+          ><button data-view="split">Ladder + planta</button
+          ><button data-view="plant" class="active">Planta</button>
+        </div>
+        <button id="open-practices" title="40 prácticas guiadas de automatización"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>Prácticas</button>
+        <button id="active-practice-pill" class="active-practice-pill" style="display:none;" title="Ver qué debes lograr en la práctica activa"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><span>P01: Ver misión</span></button>
+        <button id="open-arcade" title="Escenarios recreativos para programar con Ladder"><svg class="i" aria-hidden="true"><use href="#i-gamepad"/></svg>Recreativo</button>
+        <button id="report-incident" title="Reportar un problema con contexto técnico"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg>Reportar</button>
+        <div class="history-controls">
+          <button id="undo" title="Deshacer (Ctrl Z)" aria-label="Deshacer">
+            <svg class="i" aria-hidden="true"><use href="#i-undo"/></svg></button
+          ><button
+            id="redo"
+            title="Rehacer (Ctrl Shift Z)"
+            aria-label="Rehacer"
+          >
+            <svg class="i" aria-hidden="true"><use href="#i-redo"/></svg>
+          </button>
+        </div>
+        <button id="show-board" title="Configurar placa y variables">
+          <svg class="i" aria-hidden="true"><use href="#i-chip"/></svg>E/S <small id="board-name">Uno</small>
+        </button>
+          <button id="open-arduino" title="Exportar firmware y bibliotecas">
+          <svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Arduino
+        </button>
+        <span class="toolbar-spacer"></span
+        ><button
+          id="toggle-inspector"
+          title="Mostrar propiedades, capas y monitor"
+        >
+          <svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg>Propiedades</button
+        ><button id="workspace-settings" title="Organizar paneles">
+          <svg class="i" aria-hidden="true"><use href="#i-layout"/></svg>Paneles</button
+        ><button id="focus-workspace" title="Ampliar espacio de trabajo (F8)">
+          <svg class="i" aria-hidden="true"><use href="#i-expand"/></svg>Ampliar
+        </button>
+      </nav>
+      <div id="practice-bar" class="practice-bar" aria-label="Práctica activa y Supervisor" hidden></div>
+      <div class="workbench">
+        <aside class="sidebar" aria-label="Biblioteca de componentes">
+          <div class="library-tabs">
+            <button id="library-plant-tab" class="active">Planta</button
+            ><button id="library-ladder-tab">Ladder</button>
+          </div>
+          <input
+            id="component-search"
+            type="search"
+            placeholder="Buscar…"
+            aria-label="Buscar componente"
+          />
+          <section
+            id="library-guide"
+            class="library-guide"
+            aria-labelledby="library-guide-title"
+            aria-describedby="library-guide-description"
+            hidden
+          ></section>
+          <div class="library-section">
+            <div id="plant-library"></div>
+            <div id="library" hidden></div>
+          </div>
+          <button class="library-program" id="show-program">
+            Programa <small id="rung-total">Plano continuo</small>
+          </button>
+        </aside>
+        <main class="workspace">
+          <div
+            class="workspace-content"
+            data-view="plant"
+            id="workspace-content"
+          >
+            <section class="ladder-pane" aria-label="Editor Ladder">
+              <div class="canvas-toolbar">
+                <strong>LD <span>Programa principal</span></strong>
+                <div class="ladder-tools">
+                  <button id="add-rung"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Circuito</button
+                  ><button id="validate-program"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Validar</button
+                  ><button id="ladder-zoom-out" aria-label="Alejar Ladder">
+                    <svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button
+                  ><span id="ladder-zoom-label">100%</span
+                  ><button id="ladder-zoom-in" aria-label="Acercar Ladder">
+                    <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button
+                  ><button id="ladder-fit" title="Ajustar diagrama al ancho">
+                    <svg class="i" aria-hidden="true"><use href="#i-fit"/></svg>Ajustar</button
+                  ><button
+                    data-maximize="ladder"
+                    aria-label="Ampliar Ladder"
+                    title="Ampliar Ladder"
+                  >
+                    <svg class="i" aria-hidden="true"><use href="#i-expand"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="ladder-sheet" id="ladder-sheet">
+                <div class="sheet-heading">
+                  <span id="sheet-count">PLANO CONTINUO</span
+                  ><span id="sheet-hint"
+                    >Arrastra para seleccionar · Shift suma · Ctrl A selecciona
+                    todo</span
+                  >
+                </div>
+                <div id="rungs-container"></div>
+                <button class="add-rung-bottom" id="add-rung-bottom">
+                  Ampliar plano hacia abajo
+                </button>
+              </div>
+            </section>
+            <div
+              id="canvas-divider"
+              role="separator"
+              tabindex="0"
+              aria-label="Cambiar proporción entre Ladder y planta"
+            ></div>
+            <section class="plant-pane" aria-label="Planta virtual">
+              <div class="plant-toolbar">
+                <strong class="pane-title">PLANTA</strong>
+                <div
+                  class="editor-modes"
+                  role="group"
+                  aria-label="Modo de planta"
+                >
+                  <button id="plant-edit" class="active">Editar</button
+                  ><button id="plant-operate">Operar</button>
+                </div>
+                <button id="plant-image-add" title="Añadir imagen 2D">
+                  <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Imagen</button
+                ><button
+                  id="plant-reset"
+                  aria-label="Restablecer posiciones y controles"
+                  title="Restablecer posiciones y controles"
+                >
+                  <svg class="i" aria-hidden="true"><use href="#i-rotate-ccw"/></svg>
+                </button>
+                <details class="tool-menu">
+                  <summary title="Escenarios, entrada y fondo">
+                    <svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg>Opciones
+                  </summary>
+                  <div class="tool-popover">
+                    <label
+                      >Escenario<select
+                        id="preset-select"
+                        aria-label="Escenarios prearmados"
+                      >
+                        <option value="transport">Transporte</option>
+                        <option value="tank">Depósito y tuberías</option>
+                        <option value="elevator">Elevador</option>
+                        <option value="sorting">Clasificación por color</option>
+                        <option value="pallet">Pallets y almacén</option>
+                        <option value="overflow">Fluidos y derrame</option>
+                        <option value="mixing">Mezcla de colores</option>
+                        <option value="arm">Brazo y empujador</option>
+                        <option value="garage">Puerta de garaje</option>
+                      </select></label
+                    ><button id="load-demo">Abrir escenario</button
+                    ><label
+                      >Fuente de entradas<select id="input-source">
+                        <option value="physical">
+                          Entradas físicas de la placa
+                        </option>
+                        <option value="mixed">Planta + entradas físicas</option>
+                        <option value="virtual">
+                          Planta → salidas físicas
+                        </option>
+                      </select></label
+                    ><label class="button" for="plant-background"
+                      >Cargar fondo</label
+                    ><button id="clear-background">Quitar fondo</button
+                    ><label
+                      ><input type="checkbox" id="plant-grid" checked />
+                      Cuadrícula</label
+                    ><label
+                      ><input type="checkbox" id="plant-snap" checked /> Ajustar
+                      a 10 px</label
+                    >
+                    <p id="scene-guide-text">
+                      Doble clic para editar un equipo.
+                    </p>
+                  </div>
+                </details>
+                <input
+                  id="plant-background"
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  hidden
+                /><input
+                  id="plant-image-file"
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  hidden
+                />
+                <div class="zoom-controls">
+                  <button id="plant-zoom-out" aria-label="Alejar planta">
+                    <svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button
+                  ><select id="plant-zoom" aria-label="Zoom de planta">
+                    <option value="0.35">35%</option>
+                    <option value="0.5">50%</option>
+                    <option value="0.65">65%</option>
+                    <option value="0.8">80%</option>
+                    <option value="1">100%</option>
+                    <option value="1.25">125%</option>
+                    <option value="1.5">150%</option></select
+                  ><button id="plant-zoom-in" aria-label="Acercar planta">
+                    <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button
+                  ><button id="plant-fit"><svg class="i" aria-hidden="true"><use href="#i-fit"/></svg>Ajustar</button
+                  ><button
+                    data-maximize="plant"
+                    aria-label="Ampliar planta"
+                    title="Ampliar planta"
+                  >
+                    <svg class="i" aria-hidden="true"><use href="#i-expand"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div
+                class="plant-viewport"
+                id="plant-viewport"
+                tabindex="0"
+                aria-label="Lienzo de planta, arrastra el fondo para desplazarte"
+              >
+                <div id="scene-sizer"><div id="plant-stage"></div></div>
+              </div>
+              <div class="scene-status">
+                <span id="scene-mode-label">EDICIÓN</span
+                ><span id="scene-object-count">0 objetos</span
+                ><span id="scene-time">00:00</span>
+              </div>
+            </section>
+          </div>
+          <section id="live-comic" class="live-comic" aria-label="Historieta en vivo" hidden>
+            <header class="lc-head">
+              <strong>Historieta en vivo</strong><span class="lc-sub">lo que hace tu máquina, contado como en el taller</span><span class="lc-count" role="status"></span>
+              <div class="lc-actions"><button type="button" data-act="all" title="Ver toda la historieta de esta corrida">Ver todo</button><button type="button" data-act="clear" title="Borrar las viñetas">Limpiar</button><button type="button" data-act="toggle" aria-expanded="true">Plegar</button></div>
+            </header>
+            <div class="lc-strip" role="list" aria-live="polite"></div>
+          </section>
+          <footer class="statusbar">
+            <span id="status-message"
+              >Arrastra un equipo al lienzo. Doble clic para configurar.</span
+            ><span id="scan-time">Ciclo —</span>
+            <a class="program-credit" href="https://zolvek.com.mx" target="_blank" rel="noopener">Programado por Francisco López Velázquez - zolvek.com.mx</a>
+            <button id="open-release-notes" class="status-release" type="button" title="Ver novedades de la última actualización">Novedades</button>
+            <span class="app-version" aria-label="Versión 7.22.0">Versión 7.22.0</span>
+            <details id="diagnostics-panel">
+              <summary id="diagnostics-summary" role="status">Programa válido</summary>
+              <div id="diagnostics-list" aria-live="polite"></div>
+            </details>
+          </footer>
+        </main>
+        <aside class="inspector" aria-label="Inspector" hidden>
+          <div class="inspector-title">
+            <strong>Propiedades</strong
+            ><button id="close-inspector" aria-label="Cerrar inspector">
+              <svg class="i" aria-hidden="true"><use href="#i-x"/></svg>
+            </button>
+          </div>
+          <div id="inspector-content"></div>
+          <details class="scene-layers">
+            <summary>Objetos y capas</summary>
+            <div id="scene-layers"></div>
+          </details>
+          <details class="io-monitor">
+            <summary>Monitor E/S</summary>
+            <div id="io-monitor"></div>
+          </details>
+        </aside>
+      </div>
+    </div>
+    <dialog id="properties-dialog" class="property-dialog">
+      <div class="dialog-heading">
+        <h2>Propiedades del componente</h2>
+        <button type="button" id="close-properties" data-close aria-label="Cerrar propiedades"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div id="properties-host"></div>
+    </dialog>
+    <dialog id="release-notes-dialog" class="release-notes-dialog">
+      <div class="dialog-heading">
+        <div>
+          <span class="eyebrow">ACTUALIZACIÓN 7.22.0</span>
+          <h2>Novedades de CodeGO Industrial</h2>
+        </div>
+        <button type="button" data-close aria-label="Cerrar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <ul class="release-list">
+        <li><strong>Fiesta Piñata · Arduino para el golpe combinado.</strong> Activa «Usar pistón combinado» para preparar el detector real, la salida del pistón y un aviso opcional de detección en pantalla. El tercer botón conserva su propia entrada. Consulta el cableado en «Guantes» y asigna los pines desde E/S.</li>
+      </ul>
+      <p>Gracias a Sairus y a los alumnos por sus observaciones.</p>
+      <details>
+        <summary>Novedades anteriores</summary>
+      <ul class="release-list">
+        <li><strong>Topo Loco · Hasta tres topos juntos.</strong> En Feria y Topo Loco pueden salir dos o tres a la vez. Calentamiento conserva un topo por turno.</li>
+        <li><strong>Cada madriguera cuenta.</strong> Golpea los topos juntos o uno por uno. Su sensor, LED y señal de acierto funcionan por separado. «Comprobar mi programa» también prueba grupos.</li>
+      </ul>
+      <ul class="release-list">
+        <li><strong>Dojo Impact y Palm Beat · LED y vibradores.</strong> Ladder muestra la entrada de cada bobina y el valor final de su salida. El juego avisa si varias bobinas escriben el mismo LED o vibrador y explica cómo reunir las condiciones en una sola bobina.</li>
+        <li><strong>Drum Session · Bongó en vivo.</strong> Nueva música con bongós grave y agudo, clave, cencerro y un bajo sincopado. Los versos, redobles, estribillos y el solo cambian el ritmo durante la partida.</li>
+        <li><strong>Bombo profundo para el combinado.</strong> La pieza bicolor deja un golpe libre en la música. Tu acierto hace sonar el bombo y lo marca en pantalla.</li>
+        <li><strong>Combinaciones en ambas modalidades.</strong> En 1 jugador el bombo combinado entra en la segunda etapa. En 2 jugadores aparece antes de la primera meta y se alternan las seis parejas de colores.</li>
+      </ul>
+      <ul class="release-list">
+        <li><strong>Topo Loco</strong> · «Jugar otra vez» inicia una partida nueva después de ganar o perder.</li>
+        <li><strong>Drum Session · 1 jugador</strong> · La caja y el tom aparecen juntos en la tercera banda desde la segunda etapa.</li>
+        <li><strong>Fiesta Piñata</strong> · La pieza bicolor se rompe con el tercer botón, <strong>COMBINADO</strong> (<code>%I2.0</code>, tecla <kbd>3</kbd>).</li>
+      </ul>
+      <ul class="release-list">
+        <li><strong>Topo Loco, un juego aparte:</strong> ocho madrigueras y un solo topo a la vez, siempre al azar (nunca dos seguidos en la misma) y sin objetos combinados. Es una feria de día o de noche, con carpa, noria, banderines, un mazo de madera que cae al instante cuando pulsas, polvo, estrellas y confeti. Tiene tres niveles (Calentamiento, Feria y Topo loco) y una meta de topos o modo infinito. Cada topo lleva un casco del color y el número de su madriguera.</li>
+        <li><strong>Teclado, pantalla o Arduino:</strong> las teclas 1–8 por defecto, el bloque Q W E R / A S D F (como se ve en pantalla), A S D F · J K L Ñ para dos manos, o las que elijas. También se juega tocando las madrigueras o los ocho botones, y con ocho pulsadores físicos. En modo Mixto funcionan a la vez; Esc pausa.</li>
+        <li><strong>Ladder bien hecho:</strong> son ocho circuitos iguales, PULSADOR_n + TOPO_n_ARRIBA → MARTILLO_n, y el Circuito guiado te lleva de una madriguera a la siguiente. «Comprobar mi programa» ejecuta tu Ladder con las 256 combinaciones de pulsadores y cada uno de los ocho topos. Si pulsas la madriguera correcta y tu martillo no baja, el juego te dice qué circuito revisar. GANAR, PERDER, ACIERTO, ERROR, GOLPE_1–8 y FALLO_1–8 son salidas de sólo lectura que puedes usar como contactos.</li>
+        <li><strong>Arduino con el mapa listo:</strong> pulsadores D2–D9 a GND, LED D10–D13 y A0–A3, y el driver del vibrador en A4, con diagrama de cableado y «Proponer pines» para cualquiera de las 12 placas. Cada LED se enciende con su topo o lo gobierna tu Ladder, y el vibrador late con cada golpe. Probado con un Arduino simulado sobre Web Serial y Firmata; no se probó con una placa física.</li>
+        <li><strong>La música responde a tus golpes:</strong> una polca de feria con tuba, calíope, xilófono y glockenspiel que se enciende con tu combo y sube de tono cada dieciséis compases. Cada topo que golpeas toca su nota de la escala (sol la si re mi) sobre la banda. Original, generada por fórmulas y sin descargas.</li>
+        <li><strong>Un cambio:</strong> las dos tarjetas de «Topo Loco» de Palm Beat (con banda y dos o cuatro madrigueras) se retiraron de Recreativo: Topo Loco es ahora este juego aparte. Los proyectos que ya tenías guardados con esa versión siguen abriéndose.</li>
+        <li><strong>Drum Session, una batería en pantalla:</strong> cada carril es un tambor. Con una persona tocas la caja y el tom con tus dos manos y la banda pone el bombo y el hi-hat; con dos personas, la segunda toca el bombo y el hi-hat. Un aplauso (dos golpes a la vez) es el platillo crash. La canción es de rock: medio tiempo en la intro y los versos, redoble antes del estribillo, estribillo a todo volumen y un solo de batería en el puente. Tú tocas la parte de batería y la banda toca todo lo que no tocas; un fallo deja el hueco en el ritmo.</li>
+        <li><strong>Clásico con canción propia:</strong> «Turno nocturno» (una persona, La menor, electro industrial con acid y campanas de acero) y «Doble turno» (dos personas, Re dórico, electro-funk a dúo) tienen intro, verso, pre-estribillo, estribillo y puente, su kit de percusión, su escenario (lámparas de sodio y un reloj que marca las tres; dos focos, uno azul y otro magenta) y sus cubetas (tolva de acero con franjas de peligro; módulo doble A y B). Si prefieres la partitura aleatoria de siempre, en Ajustes → «Música y ranking de esta versión» desmarca «Tocar la canción»: vuelve exactamente a la de antes y con sus récords de antes. Los récords de Clásico con canción son aparte.</li>
+        <li><strong>Mismo Ladder en Drum Session:</strong> pulsador + detector → pistón, un circuito por color (dos con una persona y cuatro con dos). Los carriles se llaman Caja, Tom, Bombo y Hi-hat, pero las señales y sus pines son los de siempre: PULSADOR_, DETECTOR_ y PISTON_ con AMARILLO, ROJO, VERDE y BLANCO. Las tarjetas de Recreativo muestran cada versión en su modalidad de una y de dos personas.</li>
+        <li><strong>Instrumentos y sonidos nuevos:</strong> un kit de rock (bombo con golpe y sonido grave, caja con bordón, toms afinados y platillos), un kit de feria (toms de madera, mazo y silbato, que ahora toca Topo Loco), el acero de la fábrica y dos voces electro, con guitarras distorsionadas, órgano, tuba, xilófono, calíope, acid y campanas. Todos originales, generados por fórmulas y calibrados a la misma sonoridad.</li>
+        <li><strong>Escena de Drum Session:</strong> las cubetas son una caja, un tom, un bombo y un hi-hat sobre una tarima con focos, bafles y público. Las baquetas caen sobre el tambor. Con la música, los bafles laten con el bombo, los focos destellan con la caja y el platillo lanza rayos.</li>
+        <li><strong>Una canción por versión:</strong> Spider-Beat, Super Bloques, Fiesta Piñata, Santa Express, Dojo Impact y Squishy Beat (y ahora también Turno nocturno, Doble turno y Drum Session) tienen intro, verso, pre-estribillo, estribillo y puente, con sus acordes y su tonalidad. Cada vuelta sube de tono y el estribillo llega con un «drop» (destello, golpe de cámara y ráfaga temática). Los banners anuncian la sección en el idioma de cada versión.</li>
+        <li><strong>Tu parte es la melodía:</strong> lo que debes pulsar sale del mismo riff que toca la banda. Cada color suena con su instrumento y la altura de la nota decide el carril. En la primera etapa tocas cuatro notas y la banda hace el resto; al subir de nivel te quedas con más de la canción. Pulsar un poco antes cae sobre la rejilla del compás; un error apaga un momento el brillo de la banda.</li>
+        <li><strong>Instrumentos nuevos:</strong> cuerdas pulsadas (Karplus-Strong), campanas y teclas por FM, metales, acordeón, flauta de bambú, koto, vibráfono, celesta y más, todos originales y calibrados a la misma sonoridad. Los hi-hats usan un banco metálico estilo 808.</li>
+        <li><strong>Escena que responde a cada nota:</strong> las ventanas de la ciudad se encienden con la melodía, los bloques sueltan monedas, las luces de la guirnalda siguen la melodía, los farolillos del dojo laten con el tambor y los corazones y estrellas de Squishy suben con cada campana. Las cubetas ahora son objetos propios: cápsula de telaraña, tubería con ladrillos, olla de talavera con papel picado, chimenea con nieve, tambor taiko y tarro de gelatina.</li>
+        <li><strong>Corrección importante:</strong> en 7.15.0 la curva de tempo y el swing propios de cada edición sólo funcionaban en las pruebas; en el navegador se cargaban en un orden que los anulaba. Ahora se aplican de verdad. Los récords de cada versión con canción se separan por canción; los de la partitura aleatoria de Clásico se conservan.</li>
+        <li><strong>Acción propia al pulsar:</strong> al bajar un guante sale al instante la acción de tu versión, con su sonido y antes de que el PLC juzgue. Spider-Beat dispara una telaraña desde el guante que atrapa el objeto y lo sostiene mientras mantienes el botón; Super Bloques lanza una bola de poder con rebote; Fiesta Piñata, un palo con cintas; Santa Express, un bastón de caramelo con gancho; Dojo Impact, un puño de energía que agrieta la tabla; Squishy Beat, un brazo elástico con patita; Turno nocturno, un brazo telescópico con garra; Doble turno, dos rayos trenzados. Si el momento es incorrecto, la acción también falla.</li>
+        <li><strong>Música y sonido propios, sincronizados:</strong> cada versión tiene su kit, instrumentos, tonalidad, groove, rellenos, subidas y capas que se suman con tu combo (la música se aviva cuando juegas bien). Todo se programa sobre el reloj de audio y la misma rejilla del juego; tus aciertos completan la batería. Los sonidos son originales, generados por fórmulas, sin muestras ni descargas.</li>
+        <li><strong>Ritmo de juego propio:</strong> las ediciones tienen swing, anticipaciones y curva de tempo diferentes; el primer nivel siempre enseña a tiempo. Si eliges la partitura aleatoria de Clásico, conservas su ritmo y sus partidas de siempre.</li>
+        <li><strong>Efectos y animaciones:</strong> ambientes que laten con la música real, ráfagas temáticas, palabras («¡THWIP!», «¡ÓRALE!», «¡KIAI!»), anillos que se cierran justo en el pulso, cámara con impactos, avisos de racha y fiesta de victoria. La calidad se ajusta sola si tu equipo va justo y respeta «reducir movimiento».</li>
+        <li><strong>Pantalla completa inmersiva:</strong> puntos, combo, racha y margen pasan a la escena con el estilo de cada versión, la barra de controles se vuelve translúcida, la cuenta atrás abre con un título cinematográfico y el escenario flota suavemente sobre el fondo. Los números siguen disponibles para lectores de pantalla.</li>
+        <li><strong>Mismo juego, mismo Ladder:</strong> no cambian tus circuitos, señales, pines, firmware ni los criterios de acierto. Las tarjetas del menú muestran la acción de cada versión.</li>
+        <li><strong>Pistón combinado opcional:</strong> en Ajustes → Aplauso y palmas en mesa activa «Pistón combinado para aplausos» y guarda. Se añaden APLAUSO (%I1.6), DETECTOR_COMBINADO (%I1.5) y PISTON_COMBINADO (%Q6.0), sin GPIO. El cilindro aparece en planta y sobre la banda de aplausos; sus contactos y bobina siguen el Ladder.</li>
+        <li><strong>Una regla para el combinado:</strong> APLAUSO + DETECTOR_COMBINADO → PISTON_COMBINADO. Con esta opción, el barril combinado usa su pistón; las piezas separadas usan los pistones de color. Programar permite añadir explícitamente el circuito mediante la interfaz gráfica. No se añade código al activar el ajuste y no se duplican bobinas.</li>
+        <li><strong>Tu proyecto se conserva:</strong> opción desactivada por defecto, válida con los controles actuales o con aplauso separado. Al desactivarla se ocultan sus piezas de planta y vuelve la clasificación anterior; las variables, posiciones y circuitos se conservan. Si una dirección nueva ya está ocupada, se explica el conflicto y se cancela el guardado sin reemplazarla.</li>
+        <li><strong>Ajustes accesible en vistas combinadas:</strong> un único botón en la cabecera del inicio, también en móvil y pantalla completa. Ya no necesitas cambiar a Solo juego ni buscarlo al final del contenido. Abre y enfoca la opción de aplauso sin cambiar tu disposición de paneles.</li>
+        <li><strong>Vista triple móvil:</strong> corregido el solapamiento entre planta y juego que podía tapar los controles. Cada panel conserva su propia fila. El acceso a Ajustes no desplaza la cabecera al abrir la opción.</li>
+        <li><strong>Aplauso separado, opcional:</strong> los barriles de dos colores combinados usan su botón de pareja o tecla 1–6; dos barriles separados y sincronizados usan los dos colores a la vez. En el modo separado, un gesto no sustituye al otro. Se mantiene la opción actual por defecto.</li>
+        <li><strong>Mismo Ladder:</strong> el control de aplauso activa sus dos colores lógicos. Conservas tus circuitos de pulsador + detector → pistón. Las nuevas señales APLAUSO se ven en Nombres y señales, E/S y planta, y el .ladder guarda la opción. En Arduino se necesita un contacto adicional por pareja: los cuatro pulsadores solos no distinguen el contacto entre guantes. La asignación respeta pines ocupados; el inicio USB explica cuáles faltan.</li>
+        <li><strong>Un USB + I²C:</strong> admite Uno/Nano clásicos, Mega 2560 y Leonardo de 5 V. Principal y secundarias tienen número, nombre, modelo y dirección propios. La guía muestra SDA/SCL/GND, alimentación y las dos resistencias del bus. Los demás perfiles conservan USB por placa, directo o mediante hub.</li>
+        <li><strong>Preparación sin editar código:</strong> prepara cada secundaria por USB temporal y después la principal. Uno admite carga desde el navegador; los otros modelos usan el Agente actualizado o el .ino descargable de cada tarjeta. Sólo la principal necesita USB de datos a la PC para ejecutar.</li>
+        <li><strong>Mismas variables y vistas:</strong> entradas/salidas entre placas, Ladder, planta y Palm Beat conservan su funcionamiento. SDA/SCL quedan reservados y las direcciones se asignan automáticamente sin borrar pines ocupados. CRC, secuencia y sesión comprueban cada intercambio. Un fallo detiene el grupo; para continuar hay que verificar de nuevo.</li>
+        <li><strong>Permiso del Agente local:</strong> si usas la web pública, permite el acceso a la red local cuando el navegador lo solicite. La guía y el mensaje de conexión explican ese paso y la alternativa de abrir la app desde http://localhost:3000. USB directo conserva sus permisos por placa.</li>
+        <li><strong>Hub e identificación visual:</strong> el diagrama muestra la conexión directa o equipo → hub USB de datos → placas. Cada placa tiene número, color, nombre, modelo, tensión y sus pines asignados. «Localizar por cable» reconoce qué USB retiras y reconectas antes de ejecutar; avisa si es otra placa o si retiraste el hub completo. Puedes descargar etiquetas para las placas y sus cables. Las tarjetas destacan las entradas físicas al cambiar.</li>
+        <li><strong>Varias placas, un Ladder:</strong> añade placas en E/S, nómbralas y elige su modelo. Asigna placa y pin a cada entrada o salida. El mismo número de pin se puede usar en placas distintas; se bloquean duplicados dentro de una misma placa.</li>
+        <li><strong>Opción USB por placa:</strong> un USB por placa, sin cables de comunicación entre Arduinos. Selecciona cada USB, prepara sólo la placa que lo necesite y pulsa Conectar y verificar todas. El Agente local debe actualizarse para admitir varias placas. La computadora ejecuta el Ladder y coordina la red; no es ejecución autónoma entre placas.</li>
+        <li><strong>Grupo verificado y parada ante fallos:</strong> una conexión incompleta no habilita las salidas. Si se pierde una placa, se detiene el programa y se envía apagado a las demás. La reconexión conserva los roles elegidos y exige verificar de nuevo; los clones idénticos no se reasignan por suposición.</li>
+        <li><strong>Entradas de ambas polaridades:</strong> elige «A GND» con pull-up interno o «A positivo» con resistencia pull-down externa. Se indica el voltaje de la placa y el cableado junto a cada entrada. El antiguo HIGH con pull-up permanece como opción avanzada para lógica inversa.</li>
+        <li><strong>Lectura eléctrica y lógica:</strong> USB muestra el nivel real HIGH/LOW y su valor lógico, también con el programa detenido. Aplicar un cambio de polaridad vuelve a verificar los pines sobre el mismo puerto; después pulsa Simular. La configuración se guarda en el .ladder y se usa al exportar el .ino.</li>
+        <li><strong>Seis modelos nuevos:</strong> UNO R4 WiFi, Nano ESP32, Nano Every, Nano 33 IoT, Nano RP2040 Connect y MKR WiFi 1010 se suman a los perfiles anteriores. Cada uno usa su núcleo, firmware y numeración de conector. El control de la app sigue siendo por USB; Wi-Fi/Bluetooth integrado no activa un transporte inalámbrico.</li>
+        <li><strong>Numeración del Nano ESP32:</strong> D0–D13 y A0–A7 mantienen sus etiquetas tanto con «By Arduino pin» como con «By GPIO number» en el IDE. El puente y el .ino exportado traducen estas referencias; no se ofrecen los LED RGB internos como pines externos.</li>
+        <li><strong>Pines específicos de cada modelo:</strong> Nano Every admite A6/A7 como digitales; Nano RP2040 Connect mantiene sin asignar las conexiones NINA internas y A6/A7 dependientes de ese módulo. MKR usa A0 desde la referencia 15 y Nano ESP32 desde la 17. El panel muestra la tensión y el pinout del modelo.</li>
+        <li><strong>Preparación y juego con la placa elegida:</strong> el Agente local instala el núcleo correcto y compila/carga el puente 5.7.0. También puedes cargarlo en Arduino IDE y conectar por USB directo. La carga nativa desde el navegador sigue siendo exclusiva de Uno clásico/R3. Preparar mapa en Palm Beat funciona con todos los perfiles y respeta tus pines ocupados.</li>
+        <li><strong>Pines libres para tus variables:</strong> corregido el bloqueo que impedía asignar GPIO a una entrada o salida nueva sin pin. Puedes añadir %I y %Q y elegir cualquier pin disponible compatible con su tipo, incluidos A0–A5 en Uno. Los pines ocupados indican qué variable los utiliza.</li>
+        <li><strong>El juego admite tus circuitos adicionales:</strong> las entradas del alumno pueden convivir con los guantes y controlar salidas propias. Usa ACIERTO, ERROR, PERFECT, GANAR, PERDER y las alertas como contactos, con timers si lo deseas, para activar tus %Q con GPIO. Los detectores, pistones y resultados de pantalla conservan sus direcciones virtuales.</li>
+        <li><strong>Mapa propuesto sin borrar tu cableado:</strong> Preparar mapa conserva las asignaciones existentes y sólo completa señales del juego sin pin. Abre la tabla para revisar, aplicar o cancelar; si faltan pines, conserva tu configuración. En USB sólo son obligatorios los pulsadores de la modalidad elegida; LEDs y vibradores son opcionales.</li>
+        <li><strong>Inicio desplazable:</strong> corregido el contenido que quedaba recortado dentro del menú. Rueda, teclado y tacto alcanzan todos los controles, el TOP 6 y los ajustes, también en vistas combinadas y pantallas pequeñas.</li>
+        <li><strong>Presupuesto para perder:</strong> por puntos eliges el margen y los puntos que consume cada error; no se restan puntos ganados. Por PERFECTOS, cada error consume una unidad del margen configurado; BIEN sigue siendo un acierto válido. En infinito el límite es una racha de errores y cualquier acierto la reinicia.</li>
+        <li><strong>Casi perder:</strong> CASI_PERDER_50, CASI_PERDER_30, CASI_PERDER_10 y CASI_PERDER_5 (%Q5.4–7) permanecen activas cuando queda como máximo ese porcentaje del margen. Son acumulativas: al 5% están activas las cuatro. Pausar conserva el aviso; ganar, terminar manualmente o reiniciar lo limpia.</li>
+        <li><strong>PERDER por color:</strong> PERDER_AMARILLO y PERDER_ROJO (%Q5.0–1), también VERDE y BLANCO (%Q5.2–3), dan pulsos de 150 ms por cada fallo relacionado con esos colores. Un objeto combinado fallado activa sus colores; una pulsación incorrecta identifica el guante pulsado. Son referencias virtuales sin GPIO, disponibles como contactos para timers y salidas propias.</li>
+        <li><strong>Dos actividades:</strong> Palm Beat · 1 jugador usa dos guantes; Palm Beat · 2 jugadores usa cuatro. Cada una abre un Ladder vacío y conserva su modalidad y sus ajustes. Los archivos anteriores siguen abriendo con su número de jugadores.</li>
+        <li><strong>Resultados por color:</strong> GANAR_AMARILLO, GANAR_ROJO, GANAR_VERDE y GANAR_BLANCO (%Q4.0–3) dan un pulso de 150 ms al acertar. PERFECT_AMARILLO, PERFECT_ROJO, PERFECT_VERDE y PERFECT_BLANCO (%Q4.4–7) sólo lo dan con PERFECTO. En simultáneos o aplausos se activan los colores correspondientes. Son salidas virtuales de sólo lectura, sin GPIO; úsalas como contactos para LED, vibradores y timers propios.</li>
+        <li><strong>Final a tu medida:</strong> en Inicio elige ganar por una cantidad de PERFECTOS o por puntos y edita la meta junto al presupuesto de penalización. GANAR (%Q3.0) queda activo al cumplirla y la partida termina. En infinito continúa hasta perder o finalizar; no hay victoria final. Los archivos anteriores conservan su comportamiento hasta elegir un nuevo modo.</li>
+        <li><strong>Reabrir sin recargar:</strong> al cerrar se detienen la sesión, el audio y el lienzo antes de volver al editor. Se descartan cargas de recursos de sesiones anteriores y los cambios de vista no cierran y reabren el diálogo del juego.</li>
+        <li><strong>Pantalla completa:</strong> se amplía la vista elegida, sin cabecera, barra de tareas ni pie del editor. Dentro permanecen pausa, reinicio, salida, selección de vista y E/S desplegable. En Juego, el lienzo ocupa prácticamente toda la pantalla.</li>
+        <li><strong>Mover elementos en Ladder:</strong> se comprueba el tamaño real de los símbolos y sólo los elementos que se mueven frente al resto del plano. Se aceptan los contactos separados 110 px de los archivos existentes. El movimiento en grupo conserva su distribución; las superposiciones reales con otras piezas siguen rechazándose. Se conservan cables, referencias y pines.</li>
+        <li><strong>Detectores visibles en Ladder:</strong> el barril activa la entrada virtual de su color y cierra el contacto NA sin necesidad de pulsar. El estado cerrado se resalta en azul cuando no llega corriente; al cerrar también el pulsador, el circuito energizado aparece en verde. La cabecera del plano explica ambos estados.</li>
+        <li><strong>Actualización pendiente a la vista:</strong> Actualizar CodeGO permanece en la barra aunque cierres el aviso. Puedes volver a abrirlo desde allí; al aceptar, guarda el proyecto y recarga. La actualización no interrumpe una partida sin tu intervención.</li>
+        <li><strong>Preparar Uno desde USB:</strong> instala el puente de control en vivo con confirmación, comprueba la firma ATmega328P y verifica por lectura toda la memoria escrita. Después conecta y verifica las E/S en el mismo puerto. Disponible para Uno clásico / R3; sustituye el programa de la placa y conserva el Ladder de la web.</li>
+        <li><strong>Firma autónoma y conexión real:</strong> una firma de un .ino exportado ya no aparece como conexión en vivo correcta. El panel explica cómo preparar el puente. En Palm Beat, Arduino abre la conexión USB porque sus detectores virtuales se ejecutan en la aplicación.</li>
+        <li><strong>Pulsadores que cuentan:</strong> al verificar USB, Palm Beat activa entradas físicas junto al teclado y la pantalla. Las prácticas restauran las entradas mantenidas después de parar y arrancar. El puente explora cada 2 ms y filtra rebotes con 5 ms de estabilidad, sin esperar 50 ms para enviar un cambio.</li>
+        <li><strong>Recuperar la imagen:</strong> ante un error del lienzo, la partida queda en pausa con un botón de recuperación. Se liberan las imágenes al cambiar de vista; el modo de recuperación conserva resolución y efectos con cachés de Canvas. No hace falta recargar para volver a intentar el dibujo.</li>
+        <li><strong>Contactos y corriente:</strong> un detector activo cierra su contacto NA; un contacto NC se cierra con su referencia a 0. El puente y la etiqueta muestran abierto/cerrado; los cables verdes siguen indicando el paso real de corriente.</li>
+        <li><strong>Planta conectada al juego:</strong> cuatro detectores de color, pistones animados, pulsadores, LED, vibradores y los cuatro resultados usan sus mismas direcciones. Se completan las plantas anteriores conservando el programa y sus pines. Los cambios breves del PLC actualizan las vistas visibles en ese ciclo.</li>
+        <li><strong>Desplazamiento en E/S:</strong> corregida la tabla que quedaba recortada. Puedes llegar a la última señal en las vistas de Ladder, planta, juego y sus combinaciones, también en pantalla completa. En pantallas estrechas la tabla permite desplazamiento horizontal.</li>
+        <li><strong>Tu objetivo de PERFECTOS:</strong> edita «Perfectos para GANAR» junto al margen de pérdida, de 1 a 999. Los objetivos iniciales son 10, 20 y 30 según el nivel. El contador se ve durante la partida.</li>
+        <li><strong>Compatibilidad con archivos anteriores:</strong> un archivo guardado con la regla antigua puede conservar GANAR como hito y seguir jugando. Para aplicar el nuevo final por meta, elige el modo en Inicio. El modo Infinito nuevo no tiene victoria final.</li>
+        <li><strong>Una vista que se respeta:</strong> Ladder, planta, juego y sus combinaciones se eligen en un solo selector. La biblioteca sólo cambia los componentes disponibles. Pantalla completa y los cambios de tamaño conservan la disposición.</li>
+        <li><strong>E/S siempre a mano:</strong> monitor plegable con nombre, dirección, valor, GPIO, origen y función. Distingue señales físicas, referencias virtuales y memorias. El proyecto nuevo propone cuatro entradas y ocho salidas Arduino ya mapeadas.</li>
+        <li><strong>Resultados para tu programa:</strong> GANAR Q3.0 conserva el objetivo de PERFECTOS alcanzado y PERDER Q3.1 conserva la derrota; ACIERTO Q3.2 y ERROR Q3.3 dan pulsos de 150 ms. Son salidas virtuales de sólo lectura, sin pin: úsalas como contactos.</li>
+        <li><strong>Tu feedback con temporizadores:</strong> los LED y vibradores funcionan automáticamente por defecto. Si les asignas una bobina, tu Ladder toma el control. Los timers continúan tras terminar la partida; pausa y paro desactivan las salidas físicas.</li>
+        <li><strong>Tú completas la batería:</strong> amarillo: bombo; rojo: caja; verde: tom; blanco: platillo. Los aplausos tienen una palmada conjunta. Si no aciertas, esa parte no suena. El acompañamiento deja espacio al instrumento del objeto y la melodía responde inmediatamente al acierto, en la misma tonalidad.</li>
+        <li><strong>Nombres y señales, más claros:</strong> los cuatro vibradores Q2.0–Q2.3 aparecen con nombre editable y GPIO. Se distinguen entradas y salidas Arduino, detectores y pistones virtuales sin pin, y memorias internas %M. Renombrar actualiza el Ladder y la planta.</li>
+        <li><strong>Sentir y ver el ritmo:</strong> un pulso de vibración al acertar mesa y dos al acertar aplauso, separados según el tempo; pausa y fin los apagan. Un indicador muestra el pulso, la llegada de los objetos y frases de ocho aciertos. La respuesta indica si caíste antes o después del pulso.</li>
+        <li><strong>Un beat con más cuerpo:</strong> batería con acentos y variaciones, bajo sincopado y acordes cortos. La armonía avanza entre fases y la respuesta musical del guante comparte la tonalidad y el reloj del acompañamiento.</li>
+        <li><strong>Movimiento más ligero y nítido:</strong> materiales, guantes, barriles y brillos se reutilizan a resolución completa. El escenario en pausa deja de redibujar fotogramas idénticos y mantiene vivos los indicadores de los guantes.</li>
+        <li><strong>Contacto inmediato:</strong> los botones se iluminan desde la pulsación, mientras el Ladder sigue comprobando cada acierto. Inicio fácil, modo infinito, choques, vibradores y programas de una o dos personas se conservan.</li>
+        <li><strong>Vuelve al ritmo después de un error:</strong> una pulsación adelantada ya no invalida el siguiente barril. Suelta los pulsadores y acierta cuando llegue al detector; el margen de pérdida sigue la regla del modo elegido.</li>
+        <li><strong>Impactos con más energía:</strong> anillos expansivos, chispas de cada color y estelas al clasificar, con percusión de impacto y brillo. Los aplausos combinan ambos colores; los efectos respetan el movimiento reducido.</li>
+        <li><strong>Un vibrador por guante:</strong> cuatro micromotores visibles en planta y salidas reservadas Q2.0–Q2.3. El mapa Uno/Nano propone D6, D7, D12 y D13 para sus drivers, además de los cuatro pulsadores y cuatro LED.</li>
+        <li><strong>Nombres distintos y mejores marcas:</strong> se comprueban los nombres de los dos jugadores y cada persona o pareja ocupa un solo puesto del TOP 6 por categoría, con su mejor resultado.</li>
+        <li><strong>Palm Beat · Gráficos y pantalla completa inmersivos:</strong> renderizado 2.5D con escala HiDPI proporcional para 1 y 2 jugadores, rodillos móviles, líneas de pulso musicales iluminadas en la banda, cortinas PVC flexibles y pistones neumáticos con tirantes, mangueras y dial de presión.</li>
+        <li><strong>Escáner óptico multiespectral realista:</strong> pórtico 3D con haz volumétrico, lente de zafiro, retículas láser y reflejo activo que recorre la superficie de las cajas al pasar por la zona de detección.</li>
+        <li><strong>Dos cajas a la par vs color combinado:</strong> cada color lleva una pieza independiente en su banda; si llegan alineadas al detector, golpea la mesa con esas manos a la vez. Un aplauso muestra una sola pieza con los dos colores de los guantes que deben chocar.</li>
+        <li><strong>Zona de atasco y aplastamiento progresivo:</strong> las cajas falladas o no clasificadas a tiempo viajan al final de la banda, se acumulan contra el mamparo hidráulico con baliza de advertencia y se van apachurrando y deformando entre sí.</li>
+        <li><strong>Margen personalizable:</strong> define entre 1 y 999 fallos de margen en PERFECTOS o errores consecutivos en infinito. En puntos, configura el presupuesto y la penalización por error en Inicio o Ajustes.</li>
+        <li><strong>Beat melódico y sincronizado:</strong> batería, bajo, acordes y melodías por color comparten tonalidad y reloj. Los acentos siguen la llegada de las piezas y el tempo de cada fase; la pausa cancela también la cuenta regresiva pendiente.</li>
+        <li><strong>Ritmo en orden ascendente y fiebre de combos:</strong> progresión suave desde palmas individuales a 60 BPM hasta dobles en mesa, aplausos combinados, síncopas y acordes cooperativos de 3 y 4 palmas con multiplicadores <code>FIEBRE</code>.</li>
+        <li><strong>Palm Beat industrial:</strong> una banda realista lleva objetos al detector de color; tus circuitos accionan pistones y clasifican cada objeto en su contenedor. Los objetos combinados requieren varios guantes juntos.</li>
+        <li><strong>Arduino, cuatro entradas y ocho salidas:</strong> cuatro pulsadores, cuatro LEDs de respuesta directa y cuatro salidas para drivers de vibración, con mapa Uno/Nano preparado desde Guantes. Los sensores y pistones de pantalla no consumen pines.</li>
+        <li><strong>Programar es más sencillo:</strong> elige pulsador, detector y pistón con tres menús. Dos circuitos para una persona o cuatro para dos. Inicio, reinicio y LEDs se resuelven fuera del programa del alumno.</li>
+        <li><strong>Ritmo continuo:</strong> batería con frases, variaciones y acentos alineados con cada objeto; audio programado por adelantado y buffers reutilizados. El modo infinito comienza despacio y aumenta gradualmente.</li>
+        <li><strong>Versión siempre al día:</strong> el pie muestra la versión publicada. Novedades avisa hasta que abras sus cambios y vuelve a avisar cuando haya novedades nuevas.</li>
+        <li><strong>Pulsadores simultáneos:</strong> combina varios dedos, teclas 1–9 o el modo Multimando de la planta. La primera pulsación ya no se libera al tocar un segundo botón.</li>
+        <li><strong>Prácticas revisadas:</strong> conteo real de cajas explicado en P08, sentido 0/1 de los sensores aclarado en P09 y tiempos de evaluación corregidos en P11. Se revisaron también pruebas transitorias en otras prácticas. Gracias al alumno <strong>Sairus</strong> por señalar estos problemas y ayudar a mejorar las prácticas.</li>
+        <li><strong>Palm Beat con batería original:</strong> batería original con bombo, caja, toms y platillos, pista renovada, dos programas privados separados y Circuito guiado para construir condiciones y acciones con menús.</li>
+        <li><strong>Una o dos personas:</strong> el inicio identifica los dos guantes de cada persona. Cada modalidad utiliza su propio archivo y sus propios circuitos, sin programar un selector de jugadores.</li>
+        <li><strong>Palm Beat, más espacio para jugar:</strong> menú con TOP 6, puntuación compacta, pausa y reinicio dentro de pantalla completa. Combina el juego con Ladder y planta desde el selector de vistas.</li>
+        <li><strong>Del guante a Ladder:</strong> prueba entradas reales, identifica detectores y salidas y consulta el cableado de tus cuatro pulsadores Arduino desde la cabina.</li>
+        <li><strong>De fácil a desafiante:</strong> inicio lento, patrones nuevos por partida y una progresión gradual hacia palmas simultáneas, parejas y variaciones rítmicas.</li>
+        <li><strong>Reporte directo y rastreable:</strong> el botón Reportar abre un formulario breve de dos pasos, valida lo necesario y entrega una referencia <code>CG-...</code> al quedar almacenado en línea.</li>
+        <li><strong>Diagnóstico transparente:</strong> antes de enviar puedes ver o desactivar el contexto automático. Incluye versión, vista, práctica, pantalla, navegador, cantidades de elementos y errores internos recientes; nunca el proyecto completo.</li>
+        <li><strong>Buzón privado:</strong> cualquier persona puede crear un reporte, pero la web no puede listar, leer, modificar ni borrar incidencias. La revisión requiere una sesión administrativa del proyecto.</li>
+        <li><strong>Cajas visibles de verdad:</strong> las piezas que crea una tolva ahora aparecen, se desplazan, activan sensores y llegan al Rack también en la vista; se eliminó el problema de las «cajas fantasma».</li>
+        <li><strong>Ayuda en cada equipo:</strong> el botón <b>i</b> vive tanto sobre cada componente de la planta como en su inspector y abre una explicación animada sin modificar el proyecto.</li>
+        <li><strong>Rack comprensible:</strong> muestra qué equipo lo alimenta, su ocupación, cómo funcionan sus dos sensores y confirma la capacidad exacta al guardar.</li>
+        <li><strong>Demostraciones fieles:</strong> «Qué debes observar» presenta la acción; «Resultado comprobado en la planta» aparece sólo en el cuadro donde el motor real verificó el efecto.</li>
+        <li><strong>Reproductor compacto:</strong> reproducir, reiniciar, ampliar, pantalla completa y cambio de paso viven en una sola barra de iconos con nombres accesibles y atajos visibles al pasar el cursor.</li>
+        <li><strong>Tarjetas sin desbordamientos:</strong> Guía, Cargar y .ladder se acomodan en una rejilla estable incluso en tarjetas y pantallas estrechas.</li>
+        <li><strong>Clic derecho útil:</strong> muestra propiedades, duplicar, girar, eliminar, ajustar el lienzo, acciones de práctica, enlaces o edición de texto según el lugar seleccionado.</li>
+        <li><strong>3D identificado correctamente:</strong> toda vista 3D lleva una nota roja de «Experimental» porque continúa en desarrollo. El contexto ilustrado sigue siendo la explicación recomendada.</li>
+        <li><strong>Aplicación instalada cuidada:</strong> el icono CodeGO tiene variantes normal y recortable para Android; al abrir la PWA aparece una portada de marca breve, accesible y sin porcentajes ficticios.</li>
+        <li><strong>40 prácticas con El Supervisor:</strong> desde una campana con arranque y paro hasta una planta de pintura con mezcla, llenado, banda y rechazo; también hay elevadores, bandas, brazos, bombas, tanques y semáforos. Cada práctica trae un objetivo corto, un escenario real y pistas sin Ladder. El Supervisor te pide «aprieta tal botón» y se enoja, grita o se decepciona si algo se quema, se derrama, se desperdicia o es inseguro.</li>
+        <li><strong>Líquidos de colores:</strong> el depósito guarda capas, la mezcladora de paletas las funde y el detector de color de líquido lee el tono a su altura. Se llena por arriba o por el costado, se vacía por su desagüe y derrama si lo rebasas. Una bomba sin líquido se calienta y se quema con el tiempo.</li>
+        <li><strong>Conexiones con imán:</strong> al arrastrar una pieza, las bocas compatibles se iluminan y la atraen con sonido; si no encajan, la rechaza. Banda con desviador, tolva con banda, tubería con depósito: se ve y se oye al instante.</li>
+        <li><strong>Barras ajustables:</strong> arrastra el asa de la biblioteca de Ladder, de la de planta o del inspector; doble clic restablece el ancho y las tarjetas se reacomodan en columnas.</li>
+        <li><strong>Botón i con lecciones animadas:</strong> 39 equipos de planta y 10 instrucciones Ladder con escena real, subtítulos, pausa y avance paso a paso. Son demostraciones aisladas: no tocan tu proyecto ni el Arduino.</li>
+        <li><strong>Elevador con puertas por mando:</strong> abre y cierra su puerta desde tu Ladder. El Supervisor avisa si abres en movimiento o mandas viajar con la puerta abierta. El paro de emergencia apaga la botonera y borra las llamadas pendientes.</li>
+        <li><strong>Tolva y elevador de pallets más realistas:</strong> la tolva suelta cajas al ritmo de la banda, así que no se amontonan mientras la banda espera, y el elevador entrega la pieza al llegar al final de carrera alto.</li>
+        <li><strong>Prácticas comprobadas:</strong> el programa de referencia de cada una se probó en el simulador real con El Supervisor. Esos programas no se publican y los archivos de inicio siguen con el Ladder vacío. Son ejercicios didácticos: no certifican seguridad industrial.</li>
+        <li><strong>Lo que no cambia:</strong> el ciclo de escaneo, el formato .ladder, el mapeo USB y el funcionamiento sin conexión.</li>
+        <li><strong>5.8.0 · Rediseño:</strong> interfaz y planta con una identidad visual común y un movimiento de piezas más natural.</li>
+        <li><strong>Una sola identidad visual:</strong> tipografía Manrope y IBM Plex Mono para datos, paleta grafito y cobalto, iconos vectoriales propios y estados de foco, carga y error uniformes en el editor, el Ladder, los diálogos, las prácticas y los recreativos.</li>
+        <li><strong>Planta dibujada de nuevo:</strong> los 37 equipos se dibujan en vectores con materiales, sombras y luces compartidos. Escalan sin pixelarse y las escenas de las ayudas «i» usan el mismo arte.</li>
+        <li><strong>Movimiento más creíble:</strong> las piezas caen con aceleración, redondean las esquinas del desviador y de las rampas, y llegan al hueco del rack sin saltos. Ejes, aspas y fluidos se interpolan a la frecuencia de tu pantalla; la simulación y sus tiempos no cambian.</li>
+        <li><strong>Lectura más clara:</strong> el nombre y la señal de cada banda quedan bajo ella, la paleta Ladder usa los mismos símbolos que el plano, la vista dividida reparte sus herramientas en dos filas y el pie del inspector siempre es visible.</li>
+        <li><strong>Portal de prácticas renovado:</strong> mismo estilo que el simulador, sin emojis y con la misma guía paso a paso. El Ladder inicial de cada práctica sigue vacío.</li>
+        <li><strong>Lo que no cambia:</strong> motor de simulación, archivos .ladder, temporizadores, contadores, mapeo USB y funcionamiento sin conexión.</li>
+        <li><strong>Equipos redibujados:</strong> mandos, protecciones, señalización, motores, bombas, tuberías, depósitos, sensores, bandas, cajas, manipulación y recreativos comparten una vista ortográfica y un acabado coherente. Se conservan imágenes del usuario y referencias del proyecto.</li>
+        <li><strong>El botón i muestra el funcionamiento:</strong> 37 escenas de planta y 10 ejemplos de Ladder, con explicación de conexiones, pausa, avance de un segundo, reinicio y gráfica de la respuesta. Son demostraciones aisladas, sin audio ni órdenes USB.</li>
+        <li><strong>Biblioteca redimensionable:</strong> arrastra el borde visible o usa las flechas del teclado. Su ancho se conserva y también se puede ajustar desde Paneles.</li>
+        <li><strong>Física y estados:</strong> el elevador espera a cerrar sus puertas; los circuitos con varias bombas suman el caudal sin borrar el de otra bomba; los ejes y flujos se animan con tiempo de simulación. Son modelos educativos, no cálculos de seguridad, presión o fuerzas industriales.</li>
+        <li><strong>Movimiento de las piezas:</strong> recorren la entrada y la salida del desviador hasta su destino. El rack reserva el hueco durante la transferencia y confirma presencia y lleno al terminar la llegada.</li>
+        <li><strong>Geometría compartida:</strong> cargas, rampas y elevadores respetan sus ejes al girar. Las piezas almacenadas siguen visibles en la posición real de la estantería.</li>
+        <li><strong>Parada coherente:</strong> la banda gira según su desplazamiento real y se detiene con el proceso, también en las guías.</li>
+        <li><strong>Interfaz afinada:</strong> controles más legibles, biblioteca más amplia por defecto, foco visible y estilo uniforme. Se conservan los tamaños de panel que ya elegiste, los proyectos y el mapeo USB.</li>
+        <li><strong>Entiende cada paso:</strong> el cursor se acerca, pulsa y suelta. «Debe ocurrir» y «No debe ocurrir» explican el resultado; las pausas de lectura no consumen tiempo del proceso. Incluye selector de paso, pausa y pantalla completa.</li>
+        <li><strong>Recreativos comprobados:</strong> demostraciones de victoria, reinicio, pulsación mantenida y errores de juego. El hipódromo muestra 150 avances sin contadores. Las plantillas siguen sin código: las reglas las programa el alumno.</li>
+        <li><strong>Diagnósticos que puedes cerrar:</strong> botón × y tecla Escape. Un Ladder vacío es una tarea pendiente, no un fallo del navegador. Se corrigió el reajuste circular de las guías; si el navegador aplaza un ajuste visual, se muestra un aviso específico, no un supuesto fallo de Arduino.</li>
+        <li><strong>Ver el proceso funcionando:</strong> grabaciones del motor de simulación con cajas, cintas, sensores, motores, cilindros, depósitos y tableros originales. Reproducción, pausa, recorrido y ampliación.</li>
+        <li><strong>Demostración aislada:</strong> observa los mandos y las señales sin alterar tu Ladder ni enviar órdenes al Arduino. Los programas resueltos no se publican.</li>
+        <li><strong>Ayuda sin revelar la solución:</strong> tres pistas por práctica y comprobaciones de fallos frecuentes. Los archivos de inicio conservan el Ladder vacío.</li>
+        <li><strong>Señales y tiempos corregidos:</strong> referencias de los dos juegos alineadas con su planta; el desviador usa TOF desde que desaparece la detección y ahora incluye una caja preparada.</li>
+        <li><strong>Materiales coherentes:</strong> guía dentro del editor, portal, PDF y ZIP actualizados juntos.</li>
+        <li><strong>Girar sin bloquear el editor:</strong> corregido el error de lectura de «id» al arrastrar la manecilla. Girar y redimensionar respetan los ejes del objeto; deshacer restaura la operación.</li>
+        <li><strong>Acoples y piezas:</strong> conexiones calculadas con la rotación de ambos equipos. Las cajas montadas acompañan el giro y el cambio de tamaño de su cinta.</li>
+        <li><strong>Imágenes y fondos:</strong> se comprueba que el archivo pueda decodificarse; una carga pendiente no se aplica a otro proyecto. Los efectos de giro se conservan al guardar y abrir.</li>
+        <li><strong>Copiar y recuperar:</strong> las entradas internas de equipos duplicados reciben referencias libres. Si faltan direcciones, el cambio se revierte completo. Las prácticas vacías indican «Ladder por programar», no instrucciones desconectadas inexistentes.</li>
+        <li><strong>Pruebas ampliadas:</strong> 37 tipos de planta, 12 prácticas, operaciones reales del editor y matrices de rotación, acople y estados. Esta cobertura no equivale a certificar todas las combinaciones posibles ni hardware físico.</li>
+        <li><strong>USB sin cortes de supervisión:</strong> verificar una conexión sana ya no reconfigura ni apaga las salidas cada tres segundos.</li>
+        <li><strong>Cambios de luces:</strong> se envía la imagen final de salidas una vez por puerto Firmata, sin mensajes intermedios por cada bobina. Entre puertos distintos la transmisión sigue siendo secuencial.</li>
+        <li><strong>Orden del Ladder:</strong> los circuitos del plano se ejecutan de arriba abajo siguiendo los cables, tanto en simulación como al exportar. Ya no dependen del orden de creación. Revisa secuencias antiguas antes de accionar cargas físicas.</li>
+        <li><strong>Temporizadores:</strong> pruebas con 64 timers y ocho semáforos; aviso cuando un contacto lee un timer antes de su bloque y usa el ciclo anterior. El dibujo se actualiza por separado del escaneo.</li>
+        <li><strong>A0–A5 del Uno:</strong> los errores D14/D16 ahora identifican A0/A2 y explican cómo actualizar un puente antiguo una sola vez. Si Firmata ya admite el pin, no necesitas volver a cargarlo.</li>
+        <li><strong>Nano y Leonardo:</strong> A6/A7 del Nano no se mezclan con reportes digitales; los alias físicos del Leonardo no pueden asignarse dos veces.</li>
+        <li><strong>Agente descargable:</strong> preparación guiada sin Arduino IDE, comprobación de versión del puente antes de grabar y confirmación del puerto seleccionado.</li>
+      </ul>
+      </details>
+      <p class="hint">La actualización se activa automáticamente. Si trabajas sin conexión, vuelve a abrir la app cuando tengas Internet para recibir la versión nueva.</p>
+      <div class="dialog-actions"><button type="button" data-close class="primary">Entendido</button></div>
+    </dialog>
+    <dialog id="panels-dialog">
+      <div class="dialog-heading">
+        <h2>Organizar espacio de trabajo</h2>
+        <button type="button" data-close aria-label="Cerrar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <label class="check-label"
+        ><input id="show-library-panel" type="checkbox" checked /> Mostrar
+        biblioteca</label
+      ><label class="check-label"
+        ><input id="show-inspector-panel" type="checkbox" checked /> Mostrar
+        inspector</label
+      ><label
+        >Ancho de biblioteca<input
+          id="library-width"
+          type="range"
+          min="150"
+          max="720"
+          value="216" /></label
+      ><label
+        >Ancho de inspector<input
+          id="inspector-width"
+          type="range"
+          min="240"
+          max="560"
+          value="270" /></label
+      ><label
+        >Posición de la biblioteca<select id="library-position">
+          <option value="left">Lateral izquierda</option>
+          <option value="top">Barra superior</option>
+        </select></label
+      ><label
+        >Disposición Ladder + planta<select id="split-direction">
+          <option value="auto">Automática según pantalla</option>
+          <option value="row">Lado a lado</option>
+          <option value="column">Arriba y abajo</option>
+        </select></label
+      ><label
+        >Espacio para Ladder<input
+          id="split-ratio"
+          type="range"
+          min="25"
+          max="75"
+          value="50" /></label
+      ><button id="reset-layout">Restablecer disposición</button>
+    </dialog>
+    <dialog id="insert-dialog">
+      <div class="dialog-heading">
+        <h2>Insertar instrucción</h2>
+        <button type="button" data-close aria-label="Cerrar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <p class="hint">
+        Elige una instrucción. Se conecta en la posición seleccionada.
+      </p>
+      <div id="insert-options"></div>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+    <dialog id="project-dialog">
+      <p class="program-credit">Programado por Francisco López Velázquez - <a href="https://zolvek.com.mx" target="_blank" rel="noopener">zolvek.com.mx</a></p>
+      <form id="project-form">
+        <div class="dialog-heading">
+          <div>
+            <span class="eyebrow">EMPIEZA A CONSTRUIR</span>
+            <h2>Nuevo proyecto</h2>
+          </div>
+          <button type="button" data-close aria-label="Cerrar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+        </div>
+        <label
+          >Nombre del proyecto<input
+            name="name"
+            required
+            maxlength="80"
+            value="Mi proyecto" /></label
+        ><label>Placa<select name="board" id="new-board"></select></label>
+        <fieldset>
+          <legend>Punto de partida</legend>
+          <label class="radio-option"
+            ><input type="radio" name="template" value="blank" checked />
+            Programa vacío</label
+          ><label class="radio-option"
+            ><input type="radio" name="template" value="motor" /> Arranque /
+            paro con enclavamiento</label
+          >
+        </fieldset>
+        <p class="hint">
+          El proyecto actual queda en las copias recientes de este navegador.
+        </p>
+        <div class="dialog-actions">
+          <button type="button" data-close>Cancelar</button
+          ><button class="primary">Crear proyecto</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="mapping-dialog" class="wide-dialog">
+      <div class="dialog-heading">
+        <div>
+          <span class="eyebrow">CONFIGURACIÓN DEL PROYECTO</span>
+          <h2>Placa y asignación de variables</h2>
+        </div>
+        <button type="button" data-close aria-label="Cerrar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="board-layout">
+        <div class="board-info">
+          <label>Modelo de placa<select id="board-select"></select></label>
+          <div id="board-preview"></div>
+          <p id="board-note" class="hint">
+            Los clones usan el perfil de la placa que emulan. D0 y D1 están
+            reservados para la conexión serie. A0, A1 y los demás pines
+            analógicos aparecen como E/S digitales mediante Firmata.
+          </p>
+          <a id="board-docs" target="_blank" rel="noopener"
+            >Ver pinout oficial <svg class="i" aria-hidden="true"><use href="#i-external"/></svg></a
+          >
+        </div>
+        <div class="mapping-area">
+          <div class="section-title">
+            <strong>Tabla de símbolos</strong
+            ><button id="add-variable"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Variable</button>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dirección · tipo</th>
+                  <th>Nombre</th>
+                  <th class="mapping-device-cell">Placa USB</th>
+                  <th>Pin físico</th>
+                  <th>Cableado de entrada</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="mapping-body"></tbody>
+            </table>
+          </div>
+          <p id="mapping-error" class="error" role="alert"></p>
+          <p class="hint">
+            Crea una entrada %I para leer un sensor o una salida %Q para controlar
+            un actuador, y elige un pin libre. %M, timers y contadores no usan GPIO.
+            Para llevar una señal virtual a un LED: contacto del juego → bobina
+            de tu salida %Q → pin Arduino.
+          </p>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" data-close id="mapping-cancel">Cancelar</button
+        ><button id="apply-mapping" class="primary">
+          Aplicar asignaciones
+        </button>
+      </div>
+    </dialog>
+    <dialog id="hardware-dialog" class="hardware-dialog">
+      <div class="dialog-heading">
+        <div>
+          <span class="eyebrow">DEL DIAGRAMA A LA PLACA</span>
+          <h2>Conectar placa</h2>
+        </div>
+        <button type="button" data-close aria-label="Cerrar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <p class="hardware-intro">
+        1. Confirma la placa y sus pines. 2. Conecta el USB y pulsa Conectar y verificar.
+        3. Si falta el firmware, te guiaremos para prepararla sin Arduino IDE.
+        El Ladder se ejecuta al pulsar Simular. En Palm Beat, los LED indican los guantes incluso en pausa.
+      </p>
+      <div
+        id="hardware-progress"
+        class="hardware-progress"
+        aria-live="polite"
+      ></div>
+      <div class="hardware-profile">
+        <span id="hardware-profile-name"></span
+        ><button id="hardware-mapping">Elegir placa y pines</button>
+      </div>
+      <p id="hardware-profile-detail" class="hint"></p>
+      <div class="connection-methods">
+        <label class="radio-option"
+          ><input type="radio" name="transport" value="agent" checked /><span
+            >Agente local<small
+              >Puente USB para navegadores de escritorio</small
+            ></span
+          ></label
+        ><label class="radio-option"
+          ><input type="radio" name="transport" value="serial" /><span
+            >USB directo<small id="serial-support"
+              >Detectando compatibilidad…</small
+            ></span
+          ></label
+        >
+      </div>
+      <section id="uno-direct-preparation" class="connection-notice" hidden>
+        <strong>Control en vivo con Uno clásico / R3</strong>
+        <p>Si la placa tiene otro programa o no responde, instala el puente USB para usar pulsadores, planta y juegos. Reemplaza el programa grabado; tu Ladder permanece en esta aplicación.</p>
+        <button id="prepare-uno-direct" type="button">Preparar Uno desde USB</button>
+        <p id="uno-preparation-status" role="status" aria-live="polite"></p>
+      </section>
+      <div id="agent-settings">
+        <label
+          >Dirección del agente<input
+            id="agent-url"
+            value="http://localhost:3000"
+            type="url"
+        /></label>
+        <div class="port-row">
+          <label
+            >Puerto USB<select id="serial-port">
+              <option value="">Busca los puertos disponibles</option>
+            </select></label
+          ><button id="refresh-ports">Buscar puertos</button>
+        </div>
+        <details id="board-preparation">
+        <summary>Primera conexión o firmware incompatible · preparar sin IDE</summary>
+        <section class="firmware-preparation" aria-labelledby="prepare-title">
+          <div>
+            <strong id="prepare-title">Preparación automática</strong>
+            <small
+              >Instala las herramientas necesarias, compila y carga el puente
+              CodeGO sin abrir Arduino IDE. Reemplaza el programa actualmente
+              grabado en la placa.</small
+            >
+          </div>
+          <button id="prepare-board" type="button">
+            Preparar / reparar placa
+          </button>
+          <p class="hint"><a href="downloads/CodeGO-USB-Agent.zip" download>Descargar agente USB actualizado</a>. Descomprime en una carpeta nueva, cierra el agente anterior y ejecuta start-ladder.cmd (Windows), start-ladder.command (macOS) o start-ladder.sh (Linux). Necesita Node.js 20 o posterior. Abre http://localhost:3000 y elige la placa y el puerto antes de preparar.</p>
+          <div
+            id="preparation-progress"
+            class="preparation-progress"
+            role="progressbar"
+            aria-label="Preparación de Arduino"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            hidden
+          >
+            <span></span>
+          </div>
+          <p id="preparation-status" aria-live="polite"></p>
+        </section>
+        </details>
+      </div>
+      <label
+        >Velocidad Firmata<select id="baud-rate">
+          <option value="57600">57600 baudios (StandardFirmata)</option>
+          <option value="115200">115200 baudios</option>
+        </select></label
+      >
+      <div id="hardware-status" class="connection-notice" role="status">
+        Conecta la placa por USB y busca su puerto. También se muestran clones
+        CH340, CP210x y FTDI.
+      </div>
+      <label class="radio-option hardware-auto-recovery"
+        ><input id="auto-recover-hardware" type="checkbox" checked /><span
+          >Diagnosticar y recuperar automáticamente<small
+            >Detiene las salidas, vuelve a localizar la misma placa, prueba ambas
+            velocidades y repara la configuración de pines.</small
+          ></span
+        ></label
+      >
+      <div id="hardware-recovery-log" class="hint" aria-live="polite">
+        Autorecuperación preparada.
+      </div>
+      <div id="hardware-remedy" hidden></div>
+      <div id="hardware-feedback" hidden></div>
+      <p class="hardware-execution">
+        Control en vivo: el Ladder se ejecuta en esta app. Conectar y verificar
+        pines no graba el programa en la memoria de la placa.
+      </p>
+      <details id="hardware-guide" open>
+        <summary>Preparar mi placa</summary>
+        <div id="board-guide"></div>
+        <p class="hint">
+          Si ya cargaste el puente compatible, no necesitas volver a subirlo
+          cada vez que editas el Ladder. El botón Simular ejecuta el programa de
+          esta web.
+        </p>
+        <details>
+          <summary>Uso con agente local o problemas de puerto</summary>
+          <p>
+            Para navegadores sin USB directo: instala Node.js 20+, ejecuta
+            <code>npm install</code> y <code>npm start</code> en este proyecto;
+            abre <a href="http://localhost:3000">localhost:3000</a>. Reinicia el
+            agente si actualizaste sus archivos.
+          </p>
+          <p>
+            Usa un cable USB de datos. Cierra el monitor serie y otras pestañas
+            USB. Los clones pueden necesitar el controlador CH340, CP210x o FTDI
+            de su fabricante. En Linux revisa permisos del puerto.
+          </p>
+        </details>
+      </details>
+      <details id="io-diagnostics">
+        <summary>Entradas y salidas · lectura en vivo</summary>
+        <p id="io-execution"></p>
+        <div class="io-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Señal</th>
+                <th>Pin</th>
+                <th>Lectura USB</th>
+                <th>Valor lógico</th>
+              </tr>
+            </thead>
+            <tbody id="io-live"></tbody>
+          </table>
+        </div>
+        <p class="hint">
+          Entrada USB = nivel eléctrico comunicado por la placa. Valor lógico de
+          entrada = lectura USB tras aplicar su polaridad, incluso con el programa
+          detenido. La fuente elegida determina si se usa en Ladder. Una salida muestra la
+          orden enviada; no es una medición de voltaje.
+        </p>
+      </details>
+      <div class="dialog-actions">
+        <button id="hardware-run" hidden>Simular ahora</button
+        ><button id="disconnect-hardware">Desconectar</button
+        ><button id="start-connection" class="primary">
+          Conectar y verificar
+        </button>
+      </div>
+    </dialog>
+    <dialog id="recent-dialog">
+      <div class="dialog-heading">
+        <div>
+          <span class="eyebrow">CONTINUAR TRABAJANDO</span>
+          <h2>Abrir proyecto</h2>
+        </div>
+        <button type="button" data-close aria-label="Cerrar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <button id="open-disk" class="primary">
+        Abrir archivo .ladder / .json
+      </button>
+      <h3>Copias recientes en este navegador</h3>
+      <div id="recent-list"></div>
+      <h3>Recuperación automática</h3>
+      <p class="hint">Mientras trabajas se guardan versiones en este equipo, también sin Internet. Restaurar una reemplaza el proyecto abierto (con Ctrl Z lo recuperas).</p>
+      <div id="recovery-list"></div>
+    </dialog>
+    <dialog id="practices-dialog" class="practices-dialog">
+      <div class="dialog-heading">
+        <div>
+          <span class="eyebrow">LABORATORIO DE AUTOMATIZACIÓN</span>
+          <h2 id="practices-title">40 Prácticas guiadas · CodeGO Industrial</h2>
+          <p class="dialog-subtitle" style="font-size: 13px; color: var(--muted, #627b87); margin: 4px 0 0;">De un ventilador a una planta completa: situaciones reales de industria y comercio. Cada archivo trae la planta lista y el Ladder vacío; El Supervisor prueba tu máquina y te indica qué hacer.</p>
+        </div>
+        <button type="button" data-close aria-label="Cerrar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="practices-download-bar">
+        <a class="button primary" href="practicas/Cuaderno_40_practicas_CodeGO_Industrial.pdf" download="Cuaderno_40_practicas_CodeGO_Industrial.pdf">
+          <svg class="i" aria-hidden="true"><use href="#i-download"/></svg> Descargar Cuaderno PDF (B/N)
+        </a>
+        <a class="button" href="practicas/Materiales_40_practicas.zip" download="Materiales_40_practicas.zip">
+          <svg class="i" aria-hidden="true"><use href="#i-package"/></svg> Paquete de materiales (.zip)
+        </a>
+        <a class="button" href="practicas/" target="_blank" rel="noopener">
+          <svg class="i" aria-hidden="true"><use href="#i-external"/></svg> Ver portal web de prácticas
+        </a>
+      </div>
+      <div id="practices-list" class="practices-grid"></div>
+    </dialog>
+    <dialog id="practice-detail-dialog" class="practice-detail-dialog">
+      <div class="dialog-heading">
+        <div>
+          <div class="practice-detail-badges">
+            <span class="eyebrow" id="sim-p-badge-id">PRÁCTICA 01</span>
+            <span class="badge-level" id="sim-p-badge-level">BÁSICO</span>
+            <span class="badge-time" id="sim-p-badge-time"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>45 MIN</span>
+          </div>
+          <h2 id="sim-p-title">Título de la práctica</h2>
+        </div>
+        <button type="button" data-close aria-label="Cerrar"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="practice-detail-quick-actions">
+        <button type="button" id="sim-p-load-btn" class="button primary"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Cargar esta práctica en el simulador</button>
+        <a id="sim-p-download-btn" href="#" download class="button button-secondary"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Descargar .ladder</a>
+        <a id="sim-p-web-btn" href="practicas/" target="_blank" rel="noopener" class="button button-secondary"><svg class="i" aria-hidden="true"><use href="#i-external"/></svg>Ver en portal web</a>
+      </div>
+      <nav class="practice-guide-tabs" aria-label="Secciones de la guía" role="tablist">
+        <button type="button" class="is-active" data-guide-tab="summary" role="tab" aria-selected="true">1. Entiende el reto</button>
+        <button type="button" data-guide-tab="process" role="tab" aria-selected="false">2. Mira el proceso</button>
+        <button type="button" data-guide-tab="technical" role="tab" aria-selected="false">3. Consulta lo técnico</button>
+      </nav>
+      <div class="practice-detail-scroll">
+        <section class="practice-guide-panel" data-guide-panel="summary">
+        <div class="practice-mission-box">
+          <div class="mission-box-head">
+            <span class="icon"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg></span>
+            <strong>Tu objetivo</strong>
+          </div>
+          <p id="sim-p-mission" class="mission-box-text"></p>
+          <p id="sim-p-scenario" class="mission-box-scenario"></p>
+        </div>
+
+        <div class="practice-detail-block">
+          <h4><svg class="i" aria-hidden="true"><use href="#i-doc"/></svg>Qué debe lograr tu máquina</h4>
+          <ul id="sim-p-requirements" class="detail-req-list"></ul>
+        </div>
+
+        <div id="sim-p-terms" class="practice-terms" hidden></div>
+        <button type="button" class="button primary practice-next-panel" data-guide-tab="process"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Ver el ciclo funcionando</button>
+        </section>
+
+        <section class="practice-guide-panel" data-guide-panel="process" hidden>
+          <div id="sim-p-story"></div>
+          <div id="sim-p-guide"></div>
+        </section>
+
+        <section class="practice-guide-panel practice-technical-panel" data-guide-panel="technical" hidden>
+
+        <details class="practice-detail-block" open>
+          <summary><svg class="i" aria-hidden="true"><use href="#i-chip"/></svg>Piezas del Ladder que vas a necesitar</summary>
+          <div class="practice-detail-content">
+          <h4><svg class="i" aria-hidden="true"><use href="#i-chip"/></svg>Piezas del Ladder que vas a necesitar</h4>
+          <p class="detail-block-desc">Con estas piezas de la biblioteca alcanza para resolverla (pueden repetirse). No te digo dónde ponerlas: eso lo piensas tú.</p>
+          <ul id="sim-p-laddermin" class="laddermin-list"></ul>
+          </div>
+        </details>
+
+        <details class="practice-detail-block">
+          <summary><svg class="i" aria-hidden="true"><use href="#i-layout"/></svg>Equipos de la planta</summary>
+          <div class="practice-detail-content">
+          <h4><svg class="i" aria-hidden="true"><use href="#i-layout"/></svg>Equipos de la planta</h4>
+          <p class="detail-block-desc">La planta ya viene armada y conectada. El Ladder está en blanco: ahí empieza tu trabajo.</p>
+          <ul id="sim-p-setup" class="detail-setup-list"></ul>
+          </div>
+        </details>
+
+        <details class="practice-detail-block">
+          <summary><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg>Tabla de señales E/S y su función</summary>
+          <div class="practice-detail-content">
+          <h4><svg class="i" aria-hidden="true"><use href="#i-plug"/></svg>Tabla de señales E/S y su función en la práctica</h4>
+          <div class="table-responsive">
+            <table class="practice-signals-table">
+              <thead>
+                <tr>
+                  <th>Dirección</th>
+                  <th>Nombre</th>
+                  <th>Tipo</th>
+                  <th>Rol didáctico en el ejercicio</th>
+                </tr>
+              </thead>
+              <tbody id="sim-p-signals"></tbody>
+            </table>
+          </div>
+          </div>
+        </details>
+
+        <details class="practice-detail-block">
+          <summary><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>Preguntas para tu reporte</summary>
+          <div class="practice-detail-content">
+          <h4><svg class="i" aria-hidden="true"><use href="#i-search"/></svg>Preguntas para tu reporte técnico</h4>
+          <ol id="sim-p-questions" class="detail-questions-list"></ol>
+          </div>
+        </details>
+        </section>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="button button-secondary" data-close>Cerrar guía</button>
+        <button type="button" id="sim-p-footer-load-btn" class="button primary"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Cargar y empezar a programar</button>
+      </div>
+    </dialog>
+  </body>
+</html>

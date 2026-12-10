@@ -1,0 +1,161 @@
+/* Portal de prácticas · CodeGO Industrial. Usa los tokens de ../tokens.css (identidad Zolvek · Cobalt).
+   Superficie de lectura: contraste alto, una sola familia tipográfica, iconos SVG propios y sin barras de color laterales. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { min-height: 100vh; display: flex; flex-direction: column; background: var(--n-50); color: var(--n-900); font: 400 var(--fs-lg)/var(--lh-prose) var(--font-ui); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+::selection { background: var(--accent-100); color: var(--n-900); }
+.i { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
+
+/* ── Cabecera: panel oscuro de marca ─────────────────────────────────────────── */
+.page-header { background: var(--n-950); color: var(--z-on-dark); padding: 24px 24px 52px; }
+.header-container { max-width: 1140px; margin: 0 auto; }
+.nav-breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 44px; }
+.back-link { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: var(--r-sm); color: var(--z-muted-dark); font-size: var(--fs-md); font-weight: 600; text-decoration: none; transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out); }
+.back-link:hover { background: rgb(255 255 255 / .08); color: var(--z-on-dark); }
+.badge-edition { padding: 5px 10px; border: 1px solid var(--n-800); border-radius: var(--r-pill); color: var(--n-400); font: 500 var(--fs-2xs)/1 var(--font-mono); letter-spacing: .08em; }
+.page-header h1 { max-width: 22ch; margin-bottom: 18px; color: var(--z-on-dark); font-size: clamp(30px, 4.4vw, 46px); font-weight: 800; line-height: 1.1; letter-spacing: -.025em; text-wrap: balance; }
+.header-subtitle { max-width: 68ch; margin-bottom: 30px; color: var(--z-muted-dark); font-size: var(--fs-xl); line-height: 1.6; text-wrap: pretty; }
+.header-subtitle strong { color: var(--z-on-dark); font-weight: 700; }
+.header-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ── Botones ─────────────────────────────────────────────────────────────────── */
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 18px; border: 1px solid transparent; border-radius: var(--r-sm); font: 600 var(--fs-md)/1 var(--font-ui); text-decoration: none; cursor: pointer; transition: background-color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out), transform var(--dur-1) var(--ease-out); }
+.button:active { transform: scale(.97); }
+.button.primary { background: var(--accent-500); border-color: var(--accent-500); color: var(--n-0); }
+.button.primary:hover { background: var(--accent-600); border-color: var(--accent-600); }
+.button.secondary { background: var(--n-0); border-color: var(--n-300); color: var(--n-900); }
+.button.secondary:hover { background: var(--n-25); border-color: var(--n-400); }
+.button.outline { background: transparent; border-color: var(--z-panel-line); color: var(--z-on-dark); }
+.button.outline:hover { background: rgb(255 255 255 / .08); }
+.practice-modal .button.outline { border-color: var(--n-300); color: var(--n-900); }
+.practice-modal .button.outline:hover { background: var(--n-25); }
+
+/* ── Contenido ───────────────────────────────────────────────────────────────── */
+.page-content { flex: 1; width: 100%; max-width: 1140px; margin: 0 auto; padding: 40px 24px 56px; }
+.instructions-section { margin-top: -28px; margin-bottom: 48px; }
+.instruction-box { padding: 28px 30px; border: 1px solid var(--n-200); border-radius: var(--r-md); background: var(--n-0); box-shadow: var(--sh-2); }
+.instruction-box h2 { margin-bottom: 22px; font-size: var(--fs-3xl); font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
+.steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 22px; border: 1px solid var(--n-200); border-radius: var(--r-sm); }
+.step-card { padding: 20px 22px; border-left: 1px solid var(--n-200); }
+.step-card:first-child { border-left: 0; }
+.step-num { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-bottom: 10px; border-radius: 50%; background: var(--accent-50); color: var(--accent-600); font: 700 var(--fs-xs)/1 var(--font-mono); }
+.step-card h4 { margin-bottom: 6px; font-size: var(--fs-lg); font-weight: 700; line-height: 1.35; }
+.step-card p { color: var(--n-700); font-size: var(--fs-md); line-height: 1.55; }
+.step-card code { font: 500 var(--fs-sm)/1 var(--font-mono); padding: 2px 5px; border-radius: var(--r-xs); background: var(--n-100); color: var(--n-900); }
+.note-box { padding: 12px 16px; border: 1px solid var(--accent-200); border-radius: var(--r-sm); background: var(--accent-50); color: var(--n-900); font-size: var(--fs-md); line-height: 1.55; }
+.note-box .i { color: var(--accent-600); margin-right: 4px; }
+
+.catalog-section { margin-bottom: 48px; }
+.catalog-header { margin-bottom: 24px; }
+.catalog-header h2 { margin-bottom: 6px; font-size: var(--fs-4xl); font-weight: 800; letter-spacing: -.015em; line-height: 1.2; }
+.catalog-hint { color: var(--n-700); font-size: var(--fs-lg); }
+.catalog-hint strong { color: var(--n-900); }
+
+/* ── Tarjetas de práctica ────────────────────────────────────────────────────── */
+.practices-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+.practice-card { position: relative; display: flex; flex-direction: column; padding: 22px; border: 1px solid var(--n-200); border-radius: var(--r-md); background: var(--n-0); cursor: pointer; transition: transform var(--dur-3) var(--ease-out), border-color var(--dur-3) var(--ease-out), box-shadow var(--dur-3) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .practice-card:hover { transform: translateY(-3px); border-color: var(--accent-400); box-shadow: var(--sh-2); } }
+.practice-card:focus-visible { border-color: var(--accent-500); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-500) 22%, transparent); outline: none; }
+.card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.card-id { font: 700 var(--fs-2xl)/1 var(--font-mono); letter-spacing: -.02em; color: var(--accent-600); }
+.card-tags { display: flex; align-items: center; gap: 8px; }
+.tag-level { padding: 3px 8px; border: 1px solid var(--n-300); border-radius: var(--r-pill); background: var(--n-100); color: var(--n-800); font: 700 var(--fs-2xs)/1.3 var(--font-ui); letter-spacing: .05em; text-transform: uppercase; }
+.tag-level.tag-b-sico { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-ink); }
+.tag-level.tag-intermedio { background: var(--accent-50); border-color: var(--accent-200); color: var(--accent-600); }
+.tag-level.tag-avanzado { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-ink); }
+.tag-time { display: inline-flex; align-items: center; gap: 4px; color: var(--n-600); font: 500 var(--fs-xs)/1 var(--font-mono); }
+.card-title { margin-bottom: 8px; font-size: var(--fs-xl); font-weight: 700; line-height: 1.3; text-wrap: balance; }
+.card-goal { margin-bottom: 14px; color: var(--n-700); font-size: var(--fs-md); line-height: 1.5; }
+.card-mission-preview { flex: 1; margin-bottom: 18px; padding: 11px 13px; border: 1px solid var(--n-200); border-radius: var(--r-sm); background: var(--n-25); color: var(--n-800); font-size: var(--fs-sm); line-height: 1.5; }
+.card-mission-preview strong { display: block; margin-bottom: 3px; color: var(--n-900); font-size: var(--fs-xs); font-weight: 700; }
+.card-actions { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+.btn-card-details { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 36px; padding: 0 12px; border: 1px solid var(--accent-200); border-radius: var(--r-sm); background: var(--accent-50); color: var(--accent-600); font: 700 var(--fs-md)/1 var(--font-ui); cursor: pointer; transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out); }
+.btn-card-details:hover { background: var(--accent-500); border-color: var(--accent-500); color: var(--n-0); }
+.card-direct-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.btn-direct-sim, .btn-direct-dl { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 32px; padding: 0 10px; border: 1px solid var(--n-300); border-radius: var(--r-sm); background: var(--n-0); color: var(--n-700); font: 600 var(--fs-sm)/1 var(--font-ui); text-decoration: none; transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out); }
+.btn-direct-sim:hover, .btn-direct-dl:hover { background: var(--n-25); border-color: var(--n-400); color: var(--n-900); }
+
+/* ── Diálogo de misión ───────────────────────────────────────────────────────── */
+.practice-modal { position: fixed; inset: 0; display: flex; flex-direction: column; width: min(920px, calc(100vw - 32px)); max-height: min(88dvh, 860px); margin: auto; padding: 0; overflow: hidden; border: 1px solid var(--n-300); border-radius: var(--r-md); background: var(--n-0); color: var(--n-900); box-shadow: 0 24px 70px rgb(var(--shadow-ink) / .3); outline: none; }
+.practice-modal:not([open]) { display: none; }
+.practice-modal[open] { animation: modal-in var(--dur-3) var(--ease-out); }
+@keyframes modal-in { from { opacity: 0; transform: translateY(6px) scale(.985); } to { opacity: 1; transform: none; } }
+.practice-modal::backdrop { background: rgb(var(--shadow-ink) / .62); backdrop-filter: blur(5px); }
+.modal-dialog-content { display: flex; flex-direction: column; height: 100%; max-height: min(88dvh, 860px); overflow: hidden; }
+.modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 16px 22px 13px; border-bottom: 1px solid var(--n-200); background: var(--n-0); }
+.modal-badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 6px; }
+.modal-badge-id { padding: 3px 8px; border-radius: var(--r-xs); background: var(--n-950); color: var(--z-on-dark); font: 700 var(--fs-xs)/1.3 var(--font-mono); letter-spacing: .05em; }
+.modal-badge-level { padding: 2px 8px; border: 1px solid var(--accent-200); border-radius: var(--r-xs); background: var(--accent-50); color: var(--accent-600); font: 700 var(--fs-xs)/1.4 var(--font-ui); }
+.modal-badge-time { display: inline-flex; align-items: center; gap: 4px; color: var(--n-600); font: 500 var(--fs-xs)/1 var(--font-mono); }
+.modal-title { font-size: var(--fs-2xl); font-weight: 800; line-height: 1.22; letter-spacing: -.01em; text-wrap: balance; }
+.modal-close-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--n-200); border-radius: var(--r-sm); background: var(--n-25); color: var(--n-700); cursor: pointer; transition: background-color var(--dur-2) var(--ease-out); }
+.modal-close-btn:hover { background: var(--n-100); color: var(--n-900); }
+.modal-quick-bar { display: flex; flex-wrap: wrap; gap: 8px; padding: 9px 22px; border-bottom: 1px solid var(--n-200); background: var(--n-25); }
+.modal-quick-bar .button { min-height: 36px; padding-inline: 14px; font-size: var(--fs-sm); }
+.practice-guide-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 8px 22px 0; border-bottom: 1px solid var(--n-200); background: var(--n-0); }
+.practice-guide-tabs button { min-height: 42px; padding: 0 10px 8px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--n-600); font: 700 var(--fs-sm)/1.2 var(--font-ui); cursor: pointer; }
+.practice-guide-tabs button:hover { color: var(--n-900); }
+.practice-guide-tabs button.is-active { border-bottom-color: var(--accent-600); color: var(--accent-700); }
+.practice-guide-tabs button:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.modal-body { display: flex; flex: 1; flex-direction: column; gap: 20px; padding: 18px 22px 28px; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.modal-body > [hidden] { display: none !important; }
+.practice-guide-panel { display: flex; flex-direction: column; gap: 18px; }
+.practice-next-panel { align-self: flex-start; }
+.modal-section { display: flex; flex-direction: column; gap: 7px; }
+.section-title { display: flex; align-items: center; gap: 8px; font-size: var(--fs-xl); font-weight: 700; }
+.section-description { color: var(--n-700); font-size: var(--fs-md); line-height: 1.55; }
+.mission-callout { padding: 15px 17px; border: 1px solid var(--accent-200); border-radius: var(--r-sm); background: var(--accent-50); }
+.callout-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.callout-icon { display: inline-flex; color: var(--accent-600); }
+.callout-icon .i { width: 20px; height: 20px; }
+.callout-head h3 { font-size: var(--fs-2xl); font-weight: 800; color: var(--n-900); }
+.callout-text { color: var(--n-900); font-size: var(--fs-md); font-weight: 550; line-height: 1.55; }
+.callout-scenario { margin-top: 5px; color: var(--n-700); font-size: var(--fs-sm); font-weight: 450; }
+.concepts-text { padding: 12px 16px; border: 1px solid var(--n-200); border-radius: var(--r-sm); background: var(--n-25); color: var(--n-900); font-size: var(--fs-lg); line-height: 1.55; }
+.checklist-bullet, .numbered-requirements, .steps-list, .checks-list, .questions-list { display: flex; flex-direction: column; gap: 10px; padding-left: 20px; }
+.checklist-bullet li, .numbered-requirements li, .steps-list li, .checks-list li, .questions-list li { color: var(--n-900); font-size: var(--fs-lg); line-height: 1.55; }
+.numbered-requirements li { padding-left: 6px; }
+.numbered-requirements li::marker { color: var(--accent-600); font-weight: 800; }
+.practice-terms { padding: 14px 16px; border: 1px solid var(--n-200); border-radius: var(--r-sm); background: var(--n-50); }
+.practice-terms h4 { margin: 0 0 10px; font-size: var(--fs-md); }
+.practice-terms dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin: 0; }
+.practice-terms dl > div { padding: 9px 11px; border-left: 3px solid var(--accent-500); background: var(--n-0); }
+.practice-terms dt { color: var(--n-900); font-size: var(--fs-sm); font-weight: 800; }
+.practice-terms dd { margin: 3px 0 0; color: var(--n-700); font-size: var(--fs-sm); line-height: 1.45; }
+.technical-disclosure { display: block; padding: 0; border: 1px solid var(--n-200); border-radius: var(--r-sm); background: var(--n-0); }
+.technical-disclosure > summary { display: flex; align-items: center; gap: 9px; min-height: 48px; padding: 10px 14px; color: var(--n-800); font-size: var(--fs-md); font-weight: 750; cursor: pointer; list-style: none; }
+.technical-disclosure > summary::-webkit-details-marker { display: none; }
+.technical-disclosure > summary::after { content: '+'; margin-left: auto; color: var(--n-500); font: 700 var(--fs-xl)/1 var(--font-mono); }
+.technical-disclosure[open] > summary::after { content: '−'; }
+.technical-disclosure-content { padding: 0 14px 16px; }
+.checks-list { padding-left: 0; list-style: none; }
+.checks-list li { display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px; border: 1px solid var(--n-200); border-radius: var(--r-sm); background: var(--n-25); }
+.check-box { display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -2px; border: 1.5px solid var(--accent-600); border-radius: var(--r-xs); }
+.table-responsive { width: 100%; overflow-x: auto; border: 1px solid var(--n-200); border-radius: var(--r-sm); }
+.signals-table { width: 100%; border-collapse: collapse; font-size: var(--fs-md); text-align: left; }
+.signals-table th { padding: 10px 14px; border-bottom: 1px solid var(--n-300); background: var(--n-50); color: var(--n-700); font: 700 var(--fs-xs)/1.3 var(--font-ui); letter-spacing: .05em; text-transform: uppercase; }
+.signals-table td { padding: 10px 14px; border-bottom: 1px solid var(--n-200); color: var(--n-900); vertical-align: top; }
+.signals-table tr:last-child td { border-bottom: 0; }
+.signals-table code { padding: 2px 6px; border-radius: var(--r-xs); background: var(--n-100); color: var(--n-900); font: 600 var(--fs-sm)/1 var(--font-mono); }
+.signal-tag { display: inline-block; padding: 2px 8px; border-radius: var(--r-pill); font: 700 var(--fs-2xs)/1.4 var(--font-ui); letter-spacing: .04em; text-transform: uppercase; }
+.signal-tag.input { background: var(--accent-50); color: var(--accent-600); }
+.signal-tag.output { background: var(--warn-bg); color: var(--warn-ink); }
+.modal-footer { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 11px 22px; border-top: 1px solid var(--n-200); background: var(--n-0); box-shadow: 0 -8px 22px rgb(var(--shadow-ink) / .05); }
+
+/* ── Pie ─────────────────────────────────────────────────────────────────────── */
+.page-footer { margin-top: auto; padding: 32px 24px; background: var(--n-950); color: var(--z-muted-dark); font-size: var(--fs-md); line-height: 1.6; }
+.footer-container { max-width: 1140px; margin: 0 auto; }
+.footer-sub { margin-top: 4px; color: var(--n-400); font-size: var(--fs-sm); }
+
+@media (max-width: 880px) { .steps-grid { grid-template-columns: minmax(0, 1fr); } .step-card { border-left: 0; border-top: 1px solid var(--n-200); } .step-card:first-child { border-top: 0; } }
+@media (max-width: 768px) {
+  .page-header { padding: 20px 18px 44px; } .page-content { padding: 24px 18px 40px; } .practices-grid { grid-template-columns: 1fr; }
+  .practice-modal { width: 100vw; max-height: 100dvh; border: 0; border-radius: 0; }
+  .modal-dialog-content { max-height: 100dvh; }
+  .modal-header, .modal-quick-bar, .modal-body, .modal-footer { padding-left: 16px; padding-right: 16px; }
+  .practice-guide-tabs { padding-inline: 10px; }
+  .practice-guide-tabs button { min-height: 48px; padding-inline: 4px; font-size: var(--fs-xs); }
+  .modal-title { font-size: var(--fs-2xl); } .modal-quick-bar { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) { .practice-card, .practice-modal[open] { animation: none; transition: none; } .practice-card:hover { transform: none; } }

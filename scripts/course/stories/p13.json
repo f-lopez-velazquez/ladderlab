@@ -1,0 +1,124 @@
+[
+  {
+    "kind": "escena",
+    "title": "Prensa de estampado con mando bimanual de seguri",
+    "text": "En un taller de estampado metálico, una prensa neumática requiere mando bimanual simultáneo para proteger las manos del operario durante el troquelado.",
+    "focus": [
+      "PRENSANDO",
+      "MANO_IZQ"
+    ],
+    "cast": [
+      {
+        "who": "chuy",
+        "mood": "point",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "idle",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Manos a la obra! Revisemos los equipos antes de ponerlos en marcha.",
+    "at": "reposo"
+  },
+  {
+    "kind": "uso",
+    "title": "Operación normal del puesto de trabajo",
+    "text": "El operador pulsa los mandos de marcha para iniciar el proceso productivo con seguridad, verificando que los sensores y actuadores respondan en el orden previsto.",
+    "focus": [
+      "MANO_IZQ",
+      "PRENSANDO"
+    ],
+    "cast": [
+      {
+        "who": "chuy",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Damos la orden y la máquina arranca de inmediato con suavidad!",
+    "at": "un-boton-izq"
+  },
+  {
+    "kind": "maquina",
+    "title": "Comportamiento continuo y señalización",
+    "text": "Controla el avance seguro de la prensa exigiendo ambos pulsadores casi al mismo tiempo y asegurando el retorno inmediato si se suelta alguno.",
+    "focus": [
+      "PRENSANDO",
+      "PRENSA"
+    ],
+    "cast": [
+      {
+        "who": "chuy",
+        "mood": "happy",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "idle"
+      }
+    ],
+    "speaker": 1,
+    "say": "Señalización clara en el tablero: los actuadores cumplen su ciclo de trabajo.",
+    "at": "un-boton-der"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "choque",
+    "title": "Riesgo de daño o falla en la maniobra",
+    "text": "Si la prensa baja presionando un solo botón o con una mano libre, el operador queda expuesto a un aplastamiento severo si mete la mano en la matriz.",
+    "focus": [
+      "PRENSANDO",
+      "MANO_IZQ"
+    ],
+    "tag": [
+      "PRENSANDO"
+    ],
+    "target": "PRENSANDO",
+    "cast": [
+      {
+        "who": "chuy",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "angry",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Peligro grave! ¡Ambas manos deben presionar sus botones al mismo tiempo!",
+    "at": "desincronismo",
+    "boom": "¡ALTO!"
+  },
+  {
+    "kind": "meta",
+    "title": "Automatización confiable y protegida",
+    "text": "La instalación cumple todas las pautas de seguridad, protege a los operadores, evita mermas de material y supera con éxito la supervisión del puesto.",
+    "focus": [
+      "PRENSANDO",
+      "PRENSA"
+    ],
+    "tag": [
+      "PRENSA"
+    ],
+    "cast": [
+      {
+        "who": "chuy",
+        "mood": "cheer",
+        "pose": "wave"
+      },
+      {
+        "who": "sup",
+        "mood": "happy",
+        "pose": "stand"
+      }
+    ],
+    "say": "¡Excelente trabajo! Proceso estable, seguro y listo para producción.",
+    "at": "reposo"
+  }
+]

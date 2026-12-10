@@ -1,0 +1,124 @@
+[
+  {
+    "kind": "escena",
+    "title": "Banda con modos manual, automático y mantenimien",
+    "text": "En un centro logístico, una banda transportadora opera bajo tres regímenes exclusivos: ciclo automático con dosificación y tope, control manual por impulsos bidireccionales y bloqueo físico por candado de mantenimiento.",
+    "focus": [
+      "BANDA",
+      "AUTO_MANUAL"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "point",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "idle",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Manos a la obra! Revisemos los equipos antes de ponerlos en marcha.",
+    "at": "modo-manual-reposo"
+  },
+  {
+    "kind": "uso",
+    "title": "Operación normal del puesto de trabajo",
+    "text": "El operador pulsa los mandos de marcha para iniciar el proceso productivo con seguridad, verificando que los sensores y actuadores respondan en el orden previsto.",
+    "focus": [
+      "AUTO_MANUAL",
+      "BANDA"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Damos la orden y la máquina arranca de inmediato con suavidad!",
+    "at": "pulso-avanzar"
+  },
+  {
+    "kind": "maquina",
+    "title": "Comportamiento continuo y señalización",
+    "text": "controla los permisos y enclavamientos de los tres modos de operación garantizando prioridad de consignación y corte de seguridad.",
+    "focus": [
+      "BANDA",
+      "TORRE"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "happy",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "idle"
+      }
+    ],
+    "speaker": 1,
+    "say": "Señalización clara en el tablero: los actuadores cumplen su ciclo de trabajo.",
+    "at": "soltar-avanzar"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "choque",
+    "title": "Riesgo de daño o falla en la maniobra",
+    "text": "Si la banda avanza en reversa cuando hay cajas acumuladas o el tope neumático se traba en posición baja, las piezas caen fuera del área de descarga.",
+    "focus": [
+      "BANDA",
+      "AUTO_MANUAL"
+    ],
+    "tag": [
+      "BANDA"
+    ],
+    "target": "BANDA",
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "angry",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Cuidado! ¡No se puede retroceder con el tope neumático retenido!",
+    "at": "pulso-retroceder",
+    "boom": "¡PLAF!"
+  },
+  {
+    "kind": "meta",
+    "title": "Automatización confiable y protegida",
+    "text": "La instalación cumple todas las pautas de seguridad, protege a los operadores, evita mermas de material y supera con éxito la supervisión del puesto.",
+    "focus": [
+      "BANDA",
+      "TORRE"
+    ],
+    "tag": [
+      "TORRE"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "cheer",
+        "pose": "wave"
+      },
+      {
+        "who": "sup",
+        "mood": "happy",
+        "pose": "stand"
+      }
+    ],
+    "say": "¡Excelente trabajo! Proceso estable, seguro y listo para producción.",
+    "at": "modo-manual-reposo"
+  }
+]

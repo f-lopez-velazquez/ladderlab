@@ -1,38 +1,119 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function signedInAs(userId) {
-      return request.auth != null && request.auth.uid == userId;
+    function isSignedIn() {
+      return request.auth != null;
     }
 
-    function validProject() {
-      return request.resource.data.keys().hasOnly([
-        'format', 'version', 'id', 'name', 'selectedPractice', 'speed',
-        'rungs', 'updatedAt', 'serverUpdatedAt'
-      ])
-      && request.resource.data.format == 'ladderlab-project'
-      && request.resource.data.version is int
-      && request.resource.data.id is string
-      && request.resource.data.id.size() <= 80
-      && request.resource.data.name is string
-      && request.resource.data.name.size() <= 72
-      && request.resource.data.selectedPractice is int
-      && request.resource.data.selectedPractice >= 0
-      && request.resource.data.selectedPractice <= 3
-      && request.resource.data.speed is number
-      && request.resource.data.speed >= 0.5
-      && request.resource.data.speed <= 2
-      && request.resource.data.rungs is list
-      && request.resource.data.rungs.size() <= 100
-      && request.resource.data.updatedAt is int
-      && request.resource.data.serverUpdatedAt == request.time;
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
     }
 
-    match /users/{userId}/projects/{projectId} {
-      allow read, delete: if signedInAs(userId);
-      allow create, update: if signedInAs(userId)
-        && projectId == request.resource.data.id
-        && validProject();
+    function validIncident(incidentId) {
+      let d = request.resource.data;
+      return incidentId.matches('^CG-[0-9]{8}-[A-Z0-9]{12}$')
+        && d.keys().hasOnly([
+          'publicId', 'app', 'version', 'status', 'category', 'title',
+          'observed', 'expected', 'steps', 'contact', 'consentDiagnostics',
+          'origin', 'path', 'context', 'environment', 'diagnostics', 'createdAt'
+        ])
+        && d.keys().hasAll([
+          'publicId', 'app', 'version', 'status', 'category', 'title',
+          'observed', 'expected', 'steps', 'contact', 'consentDiagnostics',
+          'origin', 'path', 'context', 'environment', 'diagnostics', 'createdAt'
+        ])
+        && d.publicId == incidentId
+        && d.app == 'codego-industrial'
+        && d.version is string && d.version.size() >= 5 && d.version.size() <= 16
+        && d.status == 'new'
+        && d.category in ['functionality', 'practice', 'visual', 'hardware', 'content', 'other']
+        && d.title is string && d.title.size() >= 8 && d.title.size() <= 100
+        && d.observed is string && d.observed.size() >= 15 && d.observed.size() <= 1200
+        && d.expected is string && d.expected.size() >= 10 && d.expected.size() <= 1000
+        && d.steps is string && d.steps.size() <= 1200
+        && d.contact is string && d.contact.size() <= 180
+        && (d.contact == '' || d.contact.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$'))
+        && d.consentDiagnostics is bool
+        && d.origin in ['study-do', 'zolvek', 'localhost', 'other']
+        && d.path is string && d.path.size() >= 1 && d.path.size() <= 180
+        && d.context is map
+        && d.context.keys().hasOnly(['view', 'practice', 'supervisorPhase', 'supervisorStep', 'running', 'connected'])
+        && d.context.view is string && d.context.view.size() <= 16
+        && d.context.practice is string && d.context.practice.size() <= 4
+        && d.context.supervisorPhase is string && d.context.supervisorPhase.size() <= 60
+        && d.context.supervisorStep is string && d.context.supervisorStep.size() <= 60
+        && d.context.running is bool && d.context.connected is bool
+        && d.environment is map
+        && d.environment.keys().hasOnly(['userAgent', 'language', 'viewport', 'screen', 'displayMode', 'online', 'touch'])
+        && d.environment.userAgent is string && d.environment.userAgent.size() <= 300
+        && d.environment.language is string && d.environment.language.size() <= 16
+        && d.environment.viewport is string && d.environment.viewport.size() <= 30
+        && d.environment.screen is string && d.environment.screen.size() <= 30
+        && d.environment.displayMode in ['browser', 'standalone']
+        && d.environment.online is bool && d.environment.touch is bool
+        && d.diagnostics is map
+        && d.diagnostics.keys().hasOnly(['rungCount', 'instructionCount', 'plantCount', 'mappingCount', 'componentTypes', 'recentErrors'])
+        && d.diagnostics.rungCount is int && d.diagnostics.rungCount >= 0 && d.diagnostics.rungCount <= 1024
+        && d.diagnostics.instructionCount is int && d.diagnostics.instructionCount >= 0 && d.diagnostics.instructionCount <= 4096
+        && d.diagnostics.plantCount is int && d.diagnostics.plantCount >= 0 && d.diagnostics.plantCount <= 500
+        && d.diagnostics.mappingCount is int && d.diagnostics.mappingCount >= 0 && d.diagnostics.mappingCount <= 512
+        && d.diagnostics.componentTypes is string && d.diagnostics.componentTypes.size() <= 600
+        && d.diagnostics.recentErrors is string && d.diagnostics.recentErrors.size() <= 1800
+        && d.createdAt is timestamp && d.createdAt == request.time;
+    }
+
+    match /codegoIncidents/{incidentId} {
+      allow create: if validIncident(incidentId);
+      allow get, list, update, delete: if false;
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow write: if false;
+      allow delete: if false;
+    }
+
+    match /usernames/{username} {
+      allow read, write: if false;
+    }
+
+    match /progress/{uid} {
+      allow read: if isOwner(uid);
+      allow write: if false;
+    }
+
+    match /studyPlans/{uid} {
+      allow read: if isOwner(uid);
+      allow write: if false;
+    }
+
+    match /analytics/{uid} {
+      allow read: if isOwner(uid);
+      allow write: if false;
+    }
+
+    match /exams/{examId} {
+      allow read: if isSignedIn() && resource.data.uid == request.auth.uid;
+      allow write: if false;
+    }
+
+    match /attempts/{attemptId} {
+      allow read: if isSignedIn() && resource.data.uid == request.auth.uid;
+      allow write: if false;
+    }
+
+    match /content/{docId} {
+      allow read: if true;
+      allow write: if false;
+
+      match /{subCollection}/{docEntry} {
+        allow read: if true;
+        allow write: if false;
+      }
+    }
+
+    match /answerKeys/{questionId} {
+      allow read, write: if false;
     }
 
     match /{document=**} {

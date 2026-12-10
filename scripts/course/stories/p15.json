@@ -1,0 +1,240 @@
+[
+  {
+    "kind": "escena",
+    "title": "Lunes en el sótano del edificio",
+    "text": "Memo baja al cuarto de bombas con su lámpara de mano. El tinaco principal abastece a sesenta departamentos, pero la presión cae en las mañanas cuando todos abren la regadera. Si las bombas no responden solas, los vecinos se quedan enjabonados a medio baño.",
+    "focus": [
+      "TANQUE",
+      "B1",
+      "B2"
+    ],
+    "cast": [
+      {
+        "who": "memo",
+        "mood": "point",
+        "pose": "stand",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "idle",
+        "pose": "stand",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Sesenta familias esperando agua caliente y el depósito casi en el fondo!",
+    "at": "reposo"
+  },
+  {
+    "kind": "uso",
+    "title": "Un giro a la perilla de control",
+    "text": "Memo gira el selector a la posición de automático para poner en servicio la estación. En cuanto la perilla encaja, la primera bomba despierta y la torreta enciende su piloto verde para avisar que el agua ya va subiendo con fuerza.",
+    "focus": [
+      "SW_AUTO",
+      "B1"
+    ],
+    "tag": [
+      "SW_AUTO"
+    ],
+    "cast": [
+      {
+        "who": "memo",
+        "pose": "press",
+        "mood": "happy",
+        "side": "left"
+      }
+    ],
+    "say": "¡Modo automático listo! Arranca la uno sin que nadie le empuje.",
+    "at": "arranque-b1:press",
+    "boom": "¡CLAC!"
+  },
+  {
+    "kind": "maquina",
+    "title": "Corte exacto en el nivel alto",
+    "text": "El agua alcanza el sensor superior y la bomba se apaga sola antes de derramar una sola gota. Cuando el vecindario abre las llaves y el tanque se vacía por debajo del mínimo, no vuelve a prender la misma: ahora entra la bomba dos a relevarla.",
+    "focus": [
+      "TANQUE",
+      "B2"
+    ],
+    "tag": [
+      "TANQUE"
+    ],
+    "cast": [
+      {
+        "who": "memo",
+        "mood": "happy",
+        "pose": "stand",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "point",
+        "pose": "stand",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "Un turno cada una. Así ninguna se gasta antes de tiempo.",
+    "at": "alternancia-b2"
+  },
+  {
+    "kind": "maquina",
+    "title": "Relevo al vuelo ante la falla",
+    "text": "A mitad de camino salta la protección térmica de la bomba dos por calentamiento. Sin perder un segundo ni dejar caer la presión, la bomba uno salta a trabajar y la torreta pasa a color ámbar fijo para advertir que el equipo de respaldo asumió el mando.",
+    "focus": [
+      "FALLA_B2",
+      "B1",
+      "TORRETA"
+    ],
+    "tag": [
+      "FALLA_B2",
+      "TORRETA"
+    ],
+    "cast": [
+      {
+        "who": "memo",
+        "mood": "worry",
+        "pose": "read",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "point",
+        "pose": "stand",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Cayó la dos por sobrecalentamiento, pero la uno entró al rescate de volada!",
+    "at": "falla-b2",
+    "fx": [
+      "warn"
+    ]
+  },
+  {
+    "kind": "peligro",
+    "peligro": "quemado",
+    "title": "Empujar un motor con sobrecarga",
+    "text": "Si el control ignora el relevador térmico e intenta arrancar una bomba con sobrecarga, el motor echa humo al instante. Un equipo forzado en caliente termina quemado en segundos y deja al edificio con miles de pesos en reparaciones urgentes.",
+    "focus": [
+      "FALLA_B1",
+      "B1"
+    ],
+    "tag": [
+      "FALLA_B1",
+      "B1"
+    ],
+    "target": "B1",
+    "cast": [
+      {
+        "who": "memo",
+        "mood": "shock",
+        "pose": "cover",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "rage",
+        "pose": "stand",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Tiene el térmico disparado! Si la fuerzas a girar, la achicharras por completo.",
+    "at": "falla-b2",
+    "boom": "¡FSSSH!",
+    "fx": [
+      "smoke",
+      "sparks"
+    ],
+    "force": {
+      "on": [
+        "%Q0.0"
+      ]
+    },
+    "states": {
+      "FALLA_B1": {
+        "latched": true
+      }
+    }
+  },
+  {
+    "kind": "peligro",
+    "peligro": "derrame",
+    "title": "Dos bombas juntas contra el tubo",
+    "text": "Meter las dos bombas al mismo tiempo duplica el caudal contra la misma tubería. La sobrepresión revienta las uniones de los tubos o hace que el agua desborde el depósito superior, inundando el cubo de escaleras y las cocheras del sótano.",
+    "focus": [
+      "B1",
+      "B2",
+      "TANQUE"
+    ],
+    "tag": [
+      "B1",
+      "B2"
+    ],
+    "target": "TANQUE",
+    "cast": [
+      {
+        "who": "memo",
+        "mood": "shock",
+        "pose": "slip",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "annoyed",
+        "pose": "back",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Arrancaron las dos a la vez! ¡La tubería va a tronar por exceso de presión!",
+    "at": "arranque-b1",
+    "boom": "¡SPLASH!",
+    "fx": [
+      "puddle",
+      "splash"
+    ],
+    "force": {
+      "on": [
+        "%Q0.0",
+        "%Q0.1"
+      ]
+    }
+  },
+  {
+    "kind": "meta",
+    "title": "Presión constante y vecinos contentos",
+    "text": "Con las protecciones rearmadas y el modo automático en marcha, los departamentos reciben agua sin interrupciones. Cada bomba descansa en su turno y la señalización avisa cualquier anomalía antes de que falte una sola gota en los grifos.",
+    "focus": [
+      "TANQUE",
+      "TORRETA",
+      "SW_AUTO"
+    ],
+    "tag": [
+      "TORRETA"
+    ],
+    "cast": [
+      {
+        "who": "memo",
+        "mood": "cheer",
+        "pose": "jump",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "happy",
+        "pose": "stand",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Tanque al tope, bombas alternando parejito y ni una queja en todo el edificio!",
+    "at": "recupera-b2",
+    "fx": [
+      "check",
+      "confetti"
+    ]
+  }
+]

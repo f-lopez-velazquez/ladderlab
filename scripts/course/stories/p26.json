@@ -1,0 +1,124 @@
+[
+  {
+    "kind": "escena",
+    "title": "Túnel de autolavado con tres estaciones",
+    "text": "En una estación de servicio con túnel de autolavado continuo, cada vehículo avanza por una banda y recibe jabón, cepillado neumático y secado antes de salir a la bahía de entrega.",
+    "focus": [
+      "TUNEL",
+      "INICIO"
+    ],
+    "cast": [
+      {
+        "who": "tono",
+        "mood": "point",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "idle",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Manos a la obra! Revisemos los equipos antes de ponerlos en marcha.",
+    "at": "habilitar-modo"
+  },
+  {
+    "kind": "uso",
+    "title": "Operación normal del puesto de trabajo",
+    "text": "El operador pulsa los mandos de marcha para iniciar el proceso productivo con seguridad, verificando que los sensores y actuadores respondan en el orden previsto.",
+    "focus": [
+      "INICIO",
+      "TUNEL"
+    ],
+    "cast": [
+      {
+        "who": "tono",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Damos la orden y la máquina arranca de inmediato con suavidad!",
+    "at": "prioridad-paro"
+  },
+  {
+    "kind": "maquina",
+    "title": "Comportamiento continuo y señalización",
+    "text": "Coordina el avance por estaciones de jabón, cepillos y secado con semáforo de entrada y repliegue seguro ante emergencias.",
+    "focus": [
+      "TUNEL",
+      "SEMAFORO"
+    ],
+    "cast": [
+      {
+        "who": "tono",
+        "mood": "happy",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "idle"
+      }
+    ],
+    "speaker": 1,
+    "say": "Señalización clara en el tablero: los actuadores cumplen su ciclo de trabajo.",
+    "at": "arranque-linea"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "choque",
+    "title": "Riesgo de daño o falla en la maniobra",
+    "text": "Si los rodillos de lavado bajan con fuerza excesiva o el vehículo avanza sin enjuagar, los cepillos pueden rayar la pintura o romper un espejo retrovisor.",
+    "focus": [
+      "TUNEL",
+      "INICIO"
+    ],
+    "tag": [
+      "TUNEL"
+    ],
+    "target": "TUNEL",
+    "cast": [
+      {
+        "who": "tono",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "angry",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Detengan el túnel! ¡El cepillo bajó con demasiada presión sobre el auto!",
+    "at": "auto-en-entrada",
+    "boom": "¡CRASH!"
+  },
+  {
+    "kind": "meta",
+    "title": "Automatización confiable y protegida",
+    "text": "La instalación cumple todas las pautas de seguridad, protege a los operadores, evita mermas de material y supera con éxito la supervisión del puesto.",
+    "focus": [
+      "TUNEL",
+      "SEMAFORO"
+    ],
+    "tag": [
+      "SEMAFORO"
+    ],
+    "cast": [
+      {
+        "who": "tono",
+        "mood": "cheer",
+        "pose": "wave"
+      },
+      {
+        "who": "sup",
+        "mood": "happy",
+        "pose": "stand"
+      }
+    ],
+    "say": "¡Excelente trabajo! Proceso estable, seguro y listo para producción.",
+    "at": "habilitar-modo"
+  }
+]

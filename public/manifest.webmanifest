@@ -1,12 +1,58 @@
 {
-  "name": "LadderLab — Automatización y electrónica",
-  "short_name": "LadderLab",
-  "description": "Prácticas de Ladder Logic y simulación de circuitos electrónicos en el navegador.",
+  "id": "/",
+  "name": "CodeGO Industrial",
+  "short_name": "CodeGO",
+  "lang": "es",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#071523",
-  "theme_color": "#071523",
+  "background_color": "#f2f5fb",
+  "theme_color": "#101b30",
+  "description": "Editor Ladder y planta industrial con simulación sin Internet.",
   "icons": [
-    { "src": "/industrial-cell.png", "sizes": "1717x916", "type": "image/png", "purpose": "any" }
+    {
+      "src": "/icon-192-v621.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512-v621.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "orientation": "any",
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
+  "file_handlers": [
+    {
+      "action": "/",
+      "accept": {
+        "application/json": [
+          ".ladder"
+        ]
+      }
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Prácticas guiadas",
+      "short_name": "Prácticas",
+      "description": "Abrir la lista de prácticas guiadas",
+      "url": "/?practicas=1"
+    }
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "board": "uno",
+  "chip": "ATmega328P",
+  "fqbn": "arduino:avr:uno",
+  "role": "gateway",
+  "file": "uno-hub.hex",
+  "flashBytes": 7296,
+  "sha256": "e046a8e356af8a66ee694b30d25b35a9fa6c7ffb37b36e0a396027d537091745",
+  "sourceSha256": "35565047121a78c2569903797a57fbd9d97ffbc685d21df927670ec3682be943"
+}

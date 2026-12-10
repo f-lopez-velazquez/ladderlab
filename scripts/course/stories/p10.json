@@ -1,0 +1,217 @@
+[
+  {
+    "kind": "escena",
+    "title": "La salida de la escuela frente a la plaza",
+    "text": "Kevin sale de clases y necesita cruzar la avenida para tomar su camión. Los coches avanzan rápido con su semáforo en verde continuo: mientras nadie se acerque a pedir el paso, el tráfico de la plaza no se detiene nunca.",
+    "focus": [
+      "AUTOS",
+      "PEATON_ROJO"
+    ],
+    "cast": [
+      {
+        "who": "kevin",
+        "mood": "idle",
+        "pose": "stand",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "point",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "La avenida no se frena sola: el semáforo le da el paso a los coches hasta que tú pidas tu turno.",
+    "at": "inicio-verde"
+  },
+  {
+    "kind": "uso",
+    "title": "Un toque al botón y la máquina se acuerda",
+    "text": "Kevin llega a la esquina y presiona el botón PEATON una sola vez. No hace falta quedarse aplastando el botón: el control guarda el recado de inmediato y espera a que los coches cumplan su tiempo antes de avisar con el ámbar.",
+    "focus": [
+      "PEATON",
+      "AUTOS"
+    ],
+    "tag": [
+      "PEATON"
+    ],
+    "cast": [
+      {
+        "who": "kevin",
+        "pose": "press",
+        "mood": "happy",
+        "side": "left"
+      }
+    ],
+    "say": "¡Un solo piquete al botón y ya quedó pedida la pasada!",
+    "boom": "¡CLIC!",
+    "at": "peticion-peaton:press"
+  },
+  {
+    "kind": "maquina",
+    "title": "Nadie frena de golpe en la avenida",
+    "text": "Aunque Kevin pulse el botón, los coches tienen asegurados seis segundos de paso para no amontonarse. Cuando vence ese tiempo, el semáforo cambia a luz ámbar de advertencia y luego a rojo; sólo entonces enciende el verde para cruzar.",
+    "focus": [
+      "AUTOS",
+      "PEATON_VERDE"
+    ],
+    "cast": [
+      {
+        "who": "kevin",
+        "mood": "impatient",
+        "pose": "stand",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "point",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "Primero avisa con ámbar para que los choferes alcancen a frenar, y luego le da el paso a la gente.",
+    "at": "cruce-peatonal"
+  },
+  {
+    "kind": "uso",
+    "title": "Modo nocturno con el selector",
+    "text": "A medianoche baja el tráfico de la plaza. Don Chuy gira el selector INTERMITENTE y el semáforo suspende el ciclo normal: las luces fijas se apagan y únicamente destella el ámbar para que los autos crucen con precaución.",
+    "focus": [
+      "INTERMITENTE",
+      "AUTOS"
+    ],
+    "tag": [
+      "INTERMITENTE"
+    ],
+    "cast": [
+      {
+        "who": "kevin",
+        "mood": "idle",
+        "side": "left"
+      },
+      {
+        "who": "chuy",
+        "pose": "press",
+        "mood": "happy",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "De noche nadie espera un verde peatonal: dejamos el ámbar parpadeando para pasar con cuidado.",
+    "at": "modo-nocturno:press"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "choque",
+    "title": "Verde para todos: choque asegurado",
+    "text": "Alguien conectó mal el cruce y encendió el verde de los coches junto con el verde de peatones. Doña Mari baja confiada de la banqueta mientras un camión viene embalado. Un cruce jamás debe dar paso a los dos lados a la vez.",
+    "focus": [
+      "AUTOS",
+      "PEATON_VERDE"
+    ],
+    "tag": [
+      "AUTOS",
+      "PEATON_VERDE"
+    ],
+    "target": "AUTOS",
+    "cast": [
+      {
+        "who": "kevin",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "angry",
+        "pose": "cover",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Verde para autos y peatones al mismo tiempo! ¡Eso es un atropello seguro!",
+    "boom": "¡FRENÓN!",
+    "at": "cruce-peatonal",
+    "fx": [
+      "warn",
+      "sparks"
+    ],
+    "force": {
+      "on": [
+        "%Q0.2",
+        "%Q0.3"
+      ]
+    }
+  },
+  {
+    "kind": "peligro",
+    "peligro": "choque",
+    "title": "Sin despeje: autos encima de la gente",
+    "text": "Terminó el tiempo de cruce y el semáforo le dio verde a los autos sin dejar el segundo de todo rojo. Kevin sigue a medio arroyo y un coche arranca acelerando. Ese segundo de pausa con ambos en rojo es vital para que la gente alcance la banqueta.",
+    "focus": [
+      "AUTOS",
+      "PEATON_ROJO"
+    ],
+    "target": "AUTOS",
+    "cast": [
+      {
+        "who": "kevin",
+        "mood": "shock",
+        "pose": "jump",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "rage",
+        "pose": "cover",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Les diste verde antes de vaciar el cruce! ¡Casi se llevan al muchacho!",
+    "boom": "¡PIII-PIII!",
+    "at": "todo-rojo",
+    "fx": [
+      "warn",
+      "lines"
+    ],
+    "force": {
+      "on": [
+        "%Q0.2"
+      ]
+    }
+  },
+  {
+    "kind": "meta",
+    "title": "Cruce seguro para toda la plaza",
+    "text": "Kevin cruza con calma, la avenida avanza sin atascos y de noche el ámbar destella para advertir precaución. Cada fase tiene su turno, el despeje protege a los rezagados y el cruce funciona con total puntualidad y orden.",
+    "focus": [
+      "AUTOS",
+      "PEATON_VERDE"
+    ],
+    "tag": [
+      "AUTOS",
+      "PEATON_VERDE"
+    ],
+    "cast": [
+      {
+        "who": "kevin",
+        "mood": "cheer",
+        "pose": "jump",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "happy",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Así se protege al peatón sin ahogar el tráfico! ¡Prueba superada!",
+    "boom": "¡EXCELENTE!",
+    "at": "cierre",
+    "fx": [
+      "confetti"
+    ]
+  }
+]

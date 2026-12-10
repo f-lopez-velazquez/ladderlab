@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Verificador de entregas | CodeGO Industrial</title>
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <meta name="description" content="Comprueba la autoría, la cronología y los parecidos de los archivos .ladder entregados. Todo se procesa en tu navegador, sin enviar nada.">
+  <link rel="stylesheet" href="../tokens.css?v=7.22.0">
+  <link rel="stylesheet" href="verificador.css?v=7.22.0">
+  <script defer src="../icons.js?v=7.22.0"></script>
+  <script defer src="../identity.js?v=7.22.0"></script>
+  <script defer src="verificador.js?v=7.22.0"></script>
+</head>
+<body>
+  <header class="vf-header">
+    <a class="vf-back" href="../"><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg>Volver al simulador</a>
+    <h1>Verificador de entregas</h1>
+    <p>Suelta aquí los archivos <code>.ladder</code> de tu grupo. Se comprueba quién los creó, que su huella no esté alterada, cuánto se trabajó en ellos y si hay programas idénticos entre personas distintas.</p>
+    <p class="vf-privacy"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span><strong>Todo se procesa en este navegador.</strong> Los archivos no se envían a ningún servidor y la página funciona sin Internet.</span></p>
+  </header>
+  <main class="vf-main">
+    <label id="vf-drop" class="vf-drop" tabindex="0">
+      <input id="vf-input" type="file" accept=".ladder,.json,.ld" multiple hidden>
+      <strong>Arrastra los archivos aquí</strong>
+      <span>o toca para elegirlos (puedes seleccionar varios)</span>
+    </label>
+    <section id="vf-summary" class="vf-summary" hidden aria-live="polite"></section>
+    <section id="vf-results" hidden>
+      <div class="vf-toolbar">
+        <h2>Entregas</h2>
+        <div class="vf-actions">
+          <button id="vf-csv" type="button">Descargar CSV</button>
+          <button id="vf-print" type="button">Imprimir</button>
+          <button id="vf-clear" type="button">Limpiar</button>
+        </div>
+      </div>
+      <div class="vf-scroll"><table id="vf-table" class="vf-table">
+        <thead><tr><th>Alumno y equipo</th><th>Práctica</th><th>Huella</th><th>Creado</th><th>Actividad</th><th>Supervisor</th><th>Alertas</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <h2 id="vf-pairs-title">Programas parecidos</h2>
+      <ul id="vf-pairs" class="vf-pairs"></ul>
+    </section>
+    <section class="vf-help">
+      <h2>Cómo leer el resultado</h2>
+      <ul>
+        <li><strong>Huella íntegra y firmada:</strong> la cadena de bloques es coherente, cada bloque lleva la firma digital del equipo que lo escribió y el programa es el mismo que se guardó.</li>
+        <li><strong>Supervisor 100 % vigente:</strong> la revisión se aprobó sin un solo susto y corresponde al programa exacto que se entrega. Si el programa cambió después, deja de ser vigente.</li>
+        <li><strong>Modificado fuera de CodeGO:</strong> alguien cambió el programa en el archivo después de guardarlo.</li>
+        <li><strong>Huella alterada:</strong> se cambió el nombre, el equipo, la clave o algún bloque del archivo, o el programa lleva marcas ocultas de otro archivo. Trata esa entrega con cautela.</li>
+        <li><strong>Marcas ocultas y linaje:</strong> aunque alguien borre la huella, el programa conserva marcas invisibles del archivo de origen; una copia declarada lleva la cadena completa de su origen.</li>
+        <li><strong>Programas parecidos:</strong> se comparan sólo archivos de la misma práctica y de personas distintas. En prácticas sencillas la solución correcta puede coincidir; revisa también la cronología.</li>
+      </ul>
+      <p>La huella es una herramienta de trazabilidad, no un candado: delata cambios y copias, pero quien conozca el formato podría reconstruirla. Úsala junto con la cronología y una conversación con el alumno.</p>
+    </section>
+  </main>
+</body>
+</html>

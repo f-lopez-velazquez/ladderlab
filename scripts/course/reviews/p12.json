@@ -1,0 +1,65 @@
+{
+  "id": 12,
+  "extra": [
+    {
+      "before": "start",
+      "steps": [
+        {
+          "say": "Antes de tocar nada, observa la planta en reposo.",
+          "act": {
+            "none": true
+          },
+          "settle": 0.8,
+          "within": 3,
+          "expect": {
+            "all": [
+              {
+                "sig": "%Q0.0",
+                "is": false
+              },
+              {
+                "sig": "%Q0.1",
+                "is": false
+              }
+            ]
+          },
+          "title": "La planta en reposo",
+          "ok": "Así es: la banda M_BANDA está detenida y la luz verde de TORRETA está apagada.",
+          "fail": "No es lo que esperaba: la banda M_BANDA debe estar detenida y la luz verde de TORRETA debe estar apagada.",
+          "note": "En esta situación la banda M_BANDA debe estar detenida y la luz verde de TORRETA debe estar apagada. Si no es así, algo falta en cómo se decide esa salida.",
+          "avoid": "No debe pasar lo contrario: la banda M_BANDA avanzando y la luz verde de TORRETA encendida.",
+          "id": "prueba-1-1",
+          "auto": true
+        }
+      ],
+      "rules": [],
+      "kind": "state"
+    },
+    {
+      "before": "start",
+      "steps": [
+        {
+          "say": "Antes de tocar nada, observa la planta en reposo.",
+          "act": {
+            "none": true
+          },
+          "settle": 0.8,
+          "within": 3,
+          "expect": {
+            "sig": "%Q0.4",
+            "is": false
+          },
+          "title": "La planta en reposo",
+          "ok": "Así es: la sirena BZ_ALARMA está callada.",
+          "fail": "No es lo que esperaba: la sirena BZ_ALARMA debe estar callada.",
+          "note": "En esta situación la sirena BZ_ALARMA debe estar callada. Si no es así, algo falta en cómo se decide esa salida.",
+          "avoid": "No debe pasar lo contrario: la sirena BZ_ALARMA sonando.",
+          "id": "prueba-2-1",
+          "auto": true
+        }
+      ],
+      "rules": [],
+      "kind": "state"
+    }
+  ]
+}

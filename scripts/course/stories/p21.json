@@ -1,0 +1,193 @@
+[
+  {
+    "kind": "escena",
+    "title": "Sed en los pisos altos",
+    "text": "El Ing. Ramírez revisa el cuarto de bombas de la unidad habitacional. Los tinacos de la azotea están secos, pero aquí abajo no se puede bombear a ciegas: el agua tiene que clorar y mezclarse bien antes de subir.",
+    "focus": [
+      "TK1_CISTERNA",
+      "TK2_ELEVADO"
+    ],
+    "cast": [
+      {
+        "who": "ramirez",
+        "mood": "worry",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "point",
+        "pose": "stand"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Los vecinos se van a quedar sin agua si no echamos a andar el sistema!",
+    "at": "arranque"
+  },
+  {
+    "kind": "uso",
+    "title": "Un toque a la marcha general",
+    "text": "Con una sola pulsación en el botón verde de marcha, el Ing. Ramírez pone en servicio toda la estación. La válvula de la red abre para reponer la cisterna y el clorador dosifica exactamente su tanda química.",
+    "focus": [
+      "S1_MARCHA",
+      "V_RED"
+    ],
+    "cast": [
+      {
+        "who": "ramirez",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Arranca la reposición y entra la dosis exacta de cloro!",
+    "at": "arranque:press"
+  },
+  {
+    "kind": "maquina",
+    "title": "Primero desinfectar, luego bombear",
+    "text": "La mezcladora bate el agua en la cisterna mientras el sensor óptico vigila el tono del líquido. Las bombas centrífugas no arrancan por capricho: esperan a que el agua esté bien clorada y con nivel suficiente.",
+    "focus": [
+      "MX_CISTERNA",
+      "S_CLORO"
+    ],
+    "cast": [
+      {
+        "who": "ramirez",
+        "mood": "point",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "idle",
+        "pose": "stand"
+      }
+    ],
+    "speaker": 0,
+    "say": "Agua limpia garantizada: sin color verde confirmado, ninguna bomba arranca.",
+    "at": "mezcla-calidad"
+  },
+  {
+    "kind": "maquina",
+    "title": "El relevo que salva el día",
+    "text": "Las dos bombas se turnan la carga de trabajo. Si una sufre sobrecarga y dispara su protección, la torreta roja suena y la bomba hermana entra al quite de inmediato para que el edificio nunca se quede a secas.",
+    "focus": [
+      "B1_BOMBA",
+      "B2_BOMBA",
+      "TL_ROJO"
+    ],
+    "cast": [
+      {
+        "who": "ramirez",
+        "mood": "cheer",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "happy",
+        "pose": "stand"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Una falla y la otra toma el turno sin tirar la presión!",
+    "at": "bombeo-b1"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "general",
+    "title": "Agua cruda directo a las casas",
+    "text": "Por brincarse la verificación del sensor de cloro, la bomba mandó agua sin desinfectar al tanque de azotea. El agua turbia llega a las llaves de los departamentos y puede causar una infección a cientos de familias.",
+    "focus": [
+      "S_CLORO",
+      "B1_BOMBA"
+    ],
+    "tag": [
+      "S_CLORO"
+    ],
+    "cast": [
+      {
+        "who": "ramirez",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "rage",
+        "pose": "stand",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Alto ahí! ¡Estás bombeando agua sin clorar y vas a enfermar a los vecinos!",
+    "at": "bombeo-b1",
+    "fx": [
+      "warn"
+    ]
+  },
+  {
+    "kind": "peligro",
+    "peligro": "quemado",
+    "title": "Sobrecarga sorda en la bomba",
+    "text": "Al dispararse la protección térmica de la bomba uno, el sistema ignoró el aviso y no transfirió el relevo a la segunda bomba. El motor se recalienta entre humo y el tinaco elevado se vacía sin que nadie lo note.",
+    "focus": [
+      "SW_FALLA_B1",
+      "B1_BOMBA",
+      "TL_ROJO"
+    ],
+    "target": "B1_BOMBA",
+    "cast": [
+      {
+        "who": "ramirez",
+        "mood": "worry",
+        "pose": "cover",
+        "side": "left"
+      },
+      {
+        "who": "chuy",
+        "mood": "shock",
+        "pose": "jump",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Huele a barniz quemado! ¡Si falla la bomba uno, la dos debe entrar sola!",
+    "at": "falla-relevo",
+    "fx": [
+      "smoke",
+      "sparks"
+    ],
+    "force": {
+      "on": [
+        "%Q0.3",
+        "%Q0.5"
+      ]
+    }
+  },
+  {
+    "kind": "meta",
+    "title": "Tanques llenos y colonia tranquila",
+    "text": "El tanque de la azotea llega a su nivel alto y el bombeo corta con suavidad. El Ing. Ramírez oprime el paro general y la estación descansa en silencio, lista para el siguiente ciclo sin desperdiciar una sola gota.",
+    "focus": [
+      "TK2_ELEVADO",
+      "S2_PARO"
+    ],
+    "tag": [
+      "TK2_ELEVADO"
+    ],
+    "cast": [
+      {
+        "who": "ramirez",
+        "mood": "happy",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "cheer",
+        "pose": "jump"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Azotea con agua segura y estación en reposo impecable!",
+    "at": "tanque-lleno"
+  }
+]

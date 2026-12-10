@@ -1,0 +1,124 @@
+[
+  {
+    "kind": "escena",
+    "title": "Brazo robótico de paletizado",
+    "text": "En la celda de empaque de una fábrica, un brazo robótico transfiere cajas desde la banda A hacia la banda B que las lleva al estante de almacenamiento.",
+    "focus": [
+      "BANDA_A",
+      "S1_LINEA"
+    ],
+    "cast": [
+      {
+        "who": "lupita",
+        "mood": "point",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "idle",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Manos a la obra! Revisemos los equipos antes de ponerlos en marcha.",
+    "at": "arranque"
+  },
+  {
+    "kind": "uso",
+    "title": "Operación normal del puesto de trabajo",
+    "text": "El operador pulsa los mandos de marcha para iniciar el proceso productivo con seguridad, verificando que los sensores y actuadores respondan en el orden previsto.",
+    "focus": [
+      "S1_LINEA",
+      "BANDA_A"
+    ],
+    "cast": [
+      {
+        "who": "lupita",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Damos la orden y la máquina arranca de inmediato con suavidad!",
+    "at": "llegada-caja"
+  },
+  {
+    "kind": "maquina",
+    "title": "Comportamiento continuo y señalización",
+    "text": "Automatiza el brazo robótico y su pinza para transferir las cajas entre bandas hasta llenar el estante sin tirar ninguna al piso.",
+    "focus": [
+      "BANDA_A",
+      "BANDA_B"
+    ],
+    "cast": [
+      {
+        "who": "lupita",
+        "mood": "happy",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "idle"
+      }
+    ],
+    "speaker": 1,
+    "say": "Señalización clara en el tablero: los actuadores cumplen su ciclo de trabajo.",
+    "at": "sujecion"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "choque",
+    "title": "Riesgo de daño o falla en la maniobra",
+    "text": "Si el brazo robótico gira mientras la banda todavía está en movimiento o sin tener la pieza sujeta con firmeza, la carga sale despedida contra la celda.",
+    "focus": [
+      "BANDA_A",
+      "S1_LINEA"
+    ],
+    "tag": [
+      "BANDA_A"
+    ],
+    "target": "BANDA_A",
+    "cast": [
+      {
+        "who": "lupita",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "angry",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Cuidado! ¡El robot giró sin asegurar la sujeción de la pieza!",
+    "at": "giro-destino",
+    "boom": "¡CRASH!"
+  },
+  {
+    "kind": "meta",
+    "title": "Automatización confiable y protegida",
+    "text": "La instalación cumple todas las pautas de seguridad, protege a los operadores, evita mermas de material y supera con éxito la supervisión del puesto.",
+    "focus": [
+      "BANDA_A",
+      "BANDA_B"
+    ],
+    "tag": [
+      "BANDA_B"
+    ],
+    "cast": [
+      {
+        "who": "lupita",
+        "mood": "cheer",
+        "pose": "wave"
+      },
+      {
+        "who": "sup",
+        "mood": "happy",
+        "pose": "stand"
+      }
+    ],
+    "say": "¡Excelente trabajo! Proceso estable, seguro y listo para producción.",
+    "at": "arranque"
+  }
+]

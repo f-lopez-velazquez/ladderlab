@@ -1,0 +1,177 @@
+[
+  {
+    "kind": "escena",
+    "title": "Un encargo urgente de verde bosque",
+    "text": "Un cliente exigente pidió pintura verde para antes del mediodía. Memo revisa los tanques de azul y amarillo: si la proporción falla o no se baten bien, el tono se arruina y la cubeta terminará en la basura.",
+    "focus": [
+      "TK_MEZCLA",
+      "DETECTOR"
+    ],
+    "cast": [
+      {
+        "who": "memo",
+        "mood": "point",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "idle",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Tiene que salir el tono exacto o el cliente nos regresa el pedido entero!",
+    "at": "arranque-azul"
+  },
+  {
+    "kind": "uso",
+    "title": "Arranque de la dosificación",
+    "text": "Memo oprime el botón verde de INICIO para poner en marcha el lote. La primera bomba despierta y manda el líquido azul hacia el tanque hasta que el sensor detecta que llegó justo a la mitad.",
+    "focus": [
+      "INICIO",
+      "B_AZUL"
+    ],
+    "cast": [
+      {
+        "who": "memo",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Un toque a INICIO y que empiece la carga!",
+    "at": "arranque-azul:press"
+  },
+  {
+    "kind": "maquina",
+    "title": "Amarillo entra al relevo exacto",
+    "text": "Al llegar al nivel medio, la bomba de azul se apaga sola y entra la bomba amarilla. Ninguna de las dos compite ni se estorban: cada color entra a su debido turno hasta dejar el recipiente lleno.",
+    "focus": [
+      "B_AMARILLO",
+      "TK_MEZCLA"
+    ],
+    "cast": [
+      {
+        "who": "memo",
+        "mood": "idle",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "point",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "Mitad azul y mitad amarillo, ni una gota de más.",
+    "at": "arranque-amarillo"
+  },
+  {
+    "kind": "maquina",
+    "title": "El batido y la prueba del ojo electrónico",
+    "text": "Con el tanque lleno, las paletas del agitador giran con fuerza para fundir ambos colores. Solo cuando el sensor óptico verifica que el líquido es verde de verdad, se da permiso para enviarlo a producto.",
+    "focus": [
+      "AGITADOR",
+      "DETECTOR"
+    ],
+    "cast": [
+      {
+        "who": "memo",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Ya tomó buen cuerpo y el sensor nos dio luz verde!",
+    "at": "fin-mezcla-verde"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "derrame",
+    "title": "Descarga a rayas sin batir",
+    "text": "Por querer apurar el despacho, alguien abrió la válvula de salida sin esperar a que las paletas hicieran su trabajo. La pintura salió jaspeada, mitad azul y mitad amarilla: cubeta echada a perder y reclamo seguro.",
+    "focus": [
+      "TK_MEZCLA",
+      "PRODUCTO"
+    ],
+    "cast": [
+      {
+        "who": "memo",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "angry",
+        "pose": "cover",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Estás abriendo el desagüe con la pintura sin mezclar! ¡Va a salir a rayas!",
+    "boom": "¡CHAF!",
+    "fx": [
+      "splash",
+      "warn"
+    ],
+    "at": "descarga-producto"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "general",
+    "title": "El detector no miente: lote rechazado",
+    "text": "Faltó amarillo en la fórmula y el líquido quedó azulado. El sensor óptico se negó a dar el visto bueno, la sirena roja aulló de inmediato y la válvula quedó sellada para no contaminar el depósito final.",
+    "focus": [
+      "DETECTOR",
+      "RECHAZO"
+    ],
+    "cast": [
+      {
+        "who": "memo",
+        "mood": "worry",
+        "pose": "stand",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "rage",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Alarma de rechazo! ¡Esa mezcla no es verde y no sale de aquí!",
+    "boom": "¡BEEP BEEP!",
+    "fx": [
+      "warn",
+      "bolt"
+    ],
+    "at": "fin-mezcla-verde"
+  },
+  {
+    "kind": "meta",
+    "title": "Pintura aprobada y cliente contento",
+    "text": "La lámpara de LISTO enciende con orgullo y el tanque descarga la pintura verde perfecta hacia el depósito de entrega. Memo limpia su estación con la satisfacción del trabajo bien hecho y a tiempo.",
+    "focus": [
+      "LISTO",
+      "PRODUCTO"
+    ],
+    "cast": [
+      {
+        "who": "memo",
+        "mood": "cheer",
+        "pose": "jump",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "happy",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Verde impecable! Listo para envasar y cobrar.",
+    "fx": [
+      "confetti",
+      "check"
+    ],
+    "at": "vaciado-completo"
+  }
+]

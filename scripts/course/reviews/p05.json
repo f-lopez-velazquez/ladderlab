@@ -1,0 +1,61 @@
+{
+  "id": 5,
+  "extra": [
+    {
+      "before": "end",
+      "steps": [],
+      "rules": [
+        {
+          "id": "auto-1-1",
+          "when": {
+            "all": [
+              {
+                "sig": "%I0.1",
+                "is": false
+              },
+              {
+                "sig": "%Q0.0",
+                "is": true
+              }
+            ]
+          },
+          "for": 0.06,
+          "say": [
+            "¡Alto! El motor M1 está girando con el paro de emergencia E1 pulsado. ¡Eso no debe pasar!",
+            "¡Oye! El motor M1 no debe estar girando con el paro de emergencia E1 pulsado."
+          ],
+          "severity": "danger",
+          "target": "M1"
+        }
+      ]
+    },
+    {
+      "before": "end",
+      "steps": [],
+      "rules": [
+        {
+          "id": "auto-2-1",
+          "when": {
+            "all": [
+              {
+                "sig": "%I0.4",
+                "is": true
+              },
+              {
+                "sig": "%Q0.0",
+                "is": true
+              }
+            ]
+          },
+          "for": 0.06,
+          "say": [
+            "¡Alto! El motor M1 está girando con el selector FALLA_TERMICA en 1. ¡Eso no debe pasar!",
+            "¡Oye! El motor M1 no debe estar girando con el selector FALLA_TERMICA en 1."
+          ],
+          "severity": "danger",
+          "target": "M1"
+        }
+      ]
+    }
+  ]
+}

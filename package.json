@@ -1,25 +1,38 @@
 {
-  "name": "ladderlab",
-  "private": true,
-  "version": "1.0.0",
-  "type": "module",
+  "name": "simulador-control-electrico",
+  "version": "7.22.0",
+  "description": "Editor Ladder, proyectos portables y agente USB Firmata para Arduino y placas compatibles",
+  "main": "server.js",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
-    "preview": "vite preview",
-    "audit": "npm audit --audit-level=moderate",
-    "test": "node --test tests/*.unit.test.mjs",
-    "test:rules": "node --test tests/firestore.rules.test.mjs"
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test tests/*.test.cjs",
+    "test:incident-rules": "npx --yes firebase-tools emulators:exec --only firestore --log-verbosity QUIET --project demo-codego-industrial --config firebase.json \"node scripts/test-incident-rules.cjs\"",
+    "check": "node scripts/sync-release.cjs && node scripts/check.cjs",
+    "doctor": "node scripts/doctor.cjs",
+    "package:agent": "node scripts/package-agent.cjs",
+    "check:bridge": "node scripts/check-bridge.cjs",
+    "incidents": "node scripts/incidents.cjs list",
+    "deploy:incident-rules": "npx --yes firebase-tools deploy --only firestore:rules --project study-do --non-interactive",
+    "deploy": "npm run check && npm test && npm run package:agent && npx --yes firebase-tools deploy --only hosting --project study-do --non-interactive"
   },
   "dependencies": {
-    "firebase": "12.18.0",
-    "lucide-react": "1.40.0",
-    "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "express": "^4.19.2",
+    "serialport": "^13.0.0",
+    "socket.io": "^4.7.5"
   },
-  "devDependencies": {
-    "@firebase/rules-unit-testing": "5.0.2",
-    "@vitejs/plugin-react": "6.1.1",
-    "vite": "8.2.2"
+  "keywords": [
+    "pc-simu",
+    "arduino",
+    "socket.io",
+    "express",
+    "control-electrico",
+    "scada",
+    "firmata"
+  ],
+  "author": "",
+  "license": "ISC",
+  "engines": {
+    "node": ">=20"
   }
 }

@@ -1,0 +1,174 @@
+{
+  "id": 18,
+  "extra": [
+    {
+      "before": "end",
+      "steps": [],
+      "rules": [
+        {
+          "id": "auto-1-1",
+          "when": {
+            "all": [
+              {
+                "sig": "%I0.1",
+                "is": false
+              },
+              {
+                "sig": "%Q0.5",
+                "is": true
+              }
+            ]
+          },
+          "for": 0.06,
+          "say": [
+            "¡Alto! La luz H1_MARCHA está encendida con el botón S2_PARO apretado. ¡Eso no debe pasar!",
+            "¡Oye! La luz H1_MARCHA no debe estar encendida con el botón S2_PARO apretado."
+          ],
+          "severity": "warn",
+          "target": "H1_MARCHA"
+        },
+        {
+          "id": "auto-1-2",
+          "when": {
+            "all": [
+              {
+                "sig": "%I0.1",
+                "is": false
+              },
+              {
+                "sig": "%Q0.0",
+                "is": true
+              }
+            ]
+          },
+          "for": 0.06,
+          "say": [
+            "¡Alto! La banda BANDA_A está avanzando con el botón S2_PARO apretado. ¡Eso no debe pasar!",
+            "¡Oye! La banda BANDA_A no debe estar avanzando con el botón S2_PARO apretado."
+          ],
+          "severity": "danger",
+          "target": "BANDA_A"
+        },
+        {
+          "id": "auto-1-3",
+          "when": {
+            "all": [
+              {
+                "sig": "%I0.1",
+                "is": false
+              },
+              {
+                "sig": "%Q0.1",
+                "is": true
+              }
+            ]
+          },
+          "for": 0.06,
+          "say": [
+            "¡Alto! La banda BANDA_B está avanzando con el botón S2_PARO apretado. ¡Eso no debe pasar!",
+            "¡Oye! La banda BANDA_B no debe estar avanzando con el botón S2_PARO apretado."
+          ],
+          "severity": "danger",
+          "target": "BANDA_B"
+        }
+      ]
+    },
+    {
+      "before": "reinicio-y-cierre",
+      "steps": [
+        {
+          "say": "Mantén apretado el botón S2_PARO y, sin soltarlo, mantén apretado el botón S1_MARCHA 1 segundo y suéltalo.",
+          "act": {
+            "all": [
+              {
+                "hold": "S2_PARO",
+                "s": 2.6
+              },
+              {
+                "hold": "S1_MARCHA",
+                "s": 1,
+                "after": 0.6
+              }
+            ]
+          },
+          "id": "prueba-2-1",
+          "auto": true,
+          "title": "Prueba a fondo: S2_PARO y S1_MARCHA",
+          "ok": "Bien: la máquina se portó como debe en esa situación.",
+          "fail": "Eso no es lo que esperaba de la máquina.",
+          "note": "Estoy vigilando que la máquina no haga nada indebido mientras haces esto: si algo se enciende cuando no debe, te lo voy a gritar.",
+          "avoid": "No debe pasar: la luz H1_MARCHA encendida, la banda BANDA_A avanzando y la banda BANDA_B avanzando."
+        }
+      ],
+      "rules": [
+        {
+          "id": "auto-2-1",
+          "when": {
+            "all": [
+              {
+                "sig": "%I0.1",
+                "is": false
+              },
+              {
+                "sig": "%Q0.5",
+                "is": true
+              }
+            ]
+          },
+          "for": 0.06,
+          "say": [
+            "¡Alto! La luz H1_MARCHA está encendida con el botón S2_PARO apretado. ¡Eso no debe pasar!",
+            "¡Oye! La luz H1_MARCHA no debe estar encendida con el botón S2_PARO apretado."
+          ],
+          "severity": "warn",
+          "target": "H1_MARCHA"
+        },
+        {
+          "id": "auto-2-2",
+          "when": {
+            "all": [
+              {
+                "sig": "%I0.1",
+                "is": false
+              },
+              {
+                "sig": "%Q0.0",
+                "is": true
+              }
+            ]
+          },
+          "for": 0.06,
+          "say": [
+            "¡Alto! La banda BANDA_A está avanzando con el botón S2_PARO apretado. ¡Eso no debe pasar!",
+            "¡Oye! La banda BANDA_A no debe estar avanzando con el botón S2_PARO apretado."
+          ],
+          "severity": "danger",
+          "target": "BANDA_A"
+        },
+        {
+          "id": "auto-2-3",
+          "when": {
+            "all": [
+              {
+                "sig": "%I0.1",
+                "is": false
+              },
+              {
+                "sig": "%Q0.1",
+                "is": true
+              }
+            ]
+          },
+          "for": 0.06,
+          "say": [
+            "¡Alto! La banda BANDA_B está avanzando con el botón S2_PARO apretado. ¡Eso no debe pasar!",
+            "¡Oye! La banda BANDA_B no debe estar avanzando con el botón S2_PARO apretado."
+          ],
+          "severity": "danger",
+          "target": "BANDA_B"
+        }
+      ],
+      "kind": "pulse"
+    }
+  ]
+}

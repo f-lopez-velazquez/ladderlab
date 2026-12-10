@@ -1,0 +1,202 @@
+[
+  {
+    "kind": "escena",
+    "title": "Mañana ajetreada en la tienda departamental",
+    "text": "El Ing. Ramírez supervisa el montacargas de tres pisos antes de que abran las puertas al público. Los compañeros de almacén suben tarimas de ropa y electrodomésticos piso por piso, así que la cabina no puede fallar ni quedarse trabada a mitad de jornada.",
+    "focus": [
+      "E1",
+      "PUERTA_ABIERTA"
+    ],
+    "cast": [
+      {
+        "who": "ramirez",
+        "mood": "point"
+      },
+      {
+        "who": "paty",
+        "mood": "happy"
+      }
+    ],
+    "say": "Día de ofertas: este montacargas no va a descansar ni un minuto.",
+    "at": "puerta-p1"
+  },
+  {
+    "kind": "uso",
+    "title": "Llamar desde el pasillo o pedir desde adentro",
+    "text": "Desde cualquier piso aprietas el botón exterior y la cabina viaja directo a buscarte. Si ya estás adentro con las cajas, seleccionas tu piso en la botonera de pared: un toque breve basta para poner en marcha el viaje sin tener que dejar el dedo pegado.",
+    "focus": [
+      "E1",
+      "EN_MOVIMIENTO"
+    ],
+    "tag": [
+      "E1"
+    ],
+    "cast": [
+      {
+        "who": "ramirez",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Un toque a la botonera y la cabina se encarga!",
+    "at": "subir-p2:press"
+  },
+  {
+    "kind": "maquina",
+    "title": "Fila de espera y parada exacta en cada nivel",
+    "text": "Si llaman de varios pisos a la vez, el montacargas no se vuelve loco: guarda el turno de cada quien y atiende una llamada tras otra en orden de llegada. Al alcanzar el piso correcto, frena al ras del suelo para que las carretillas rueden sin tropezar.",
+    "focus": [
+      "E1",
+      "PUERTA_ABIERTA"
+    ],
+    "cast": [
+      {
+        "who": "ramirez",
+        "mood": "point"
+      },
+      {
+        "who": "beto",
+        "mood": "cheer"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Qué chulada! Nadie se queda esperando de más su turno.",
+    "at": "cola-peticiones"
+  },
+  {
+    "kind": "maquina",
+    "title": "Seguridad ante todo: puertas y movimiento",
+    "text": "La cabina jamás avanza con la puerta abierta; primero debe cerrar por completo. El piloto ámbar avisa que el mecanismo está en viaje y la luz verde autoriza meter cajas. Si alguien intenta forzar la marcha mientras cargan mercancía, el motor ni se inmuta.",
+    "focus": [
+      "EN_MOVIMIENTO",
+      "PUERTA_ABIERTA"
+    ],
+    "tag": [
+      "PUERTA_ABIERTA"
+    ],
+    "cast": [
+      {
+        "who": "sup",
+        "mood": "point"
+      },
+      {
+        "who": "ramirez",
+        "mood": "idle"
+      }
+    ],
+    "speaker": 0,
+    "say": "Luz verde encendida es permiso para cargar; con luz ámbar nadie mete mano.",
+    "at": "reposo-cola"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "puerta",
+    "title": "Arrancar con la puerta abierta",
+    "text": "Beto acomoda cajas en la entrada y de pronto la cabina intenta subir con la puerta entreabierta. Una caja se atora contra el marco y casi le prensa el pie. Si la cabina se mueve con la puerta sin cerrar, el riesgo de atrapamiento o caída al vacío es inminente.",
+    "focus": [
+      "E1",
+      "PUERTA_ABIERTA"
+    ],
+    "tag": [
+      "E1",
+      "PUERTA_ABIERTA"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "ramirez",
+        "mood": "angry",
+        "pose": "cover",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Alto ahí! ¡Jamás se viaja con la puerta abierta!",
+    "boom": "¡CUIDADO!",
+    "fx": [
+      "warn",
+      "lines"
+    ],
+    "at": "puerta-p1",
+    "force": {
+      "on": [
+        "%Q0.0",
+        "%Q0.3"
+      ]
+    }
+  },
+  {
+    "kind": "peligro",
+    "peligro": "choque",
+    "title": "La emergencia ignorada en pleno viaje",
+    "text": "Una tarima se ladea a medio tiro y el Ing. Ramírez aplasta la seta roja, pero el cable tensor sigue tirando sin parar. Un segundo de retraso en la emergencia revienta la polea y tira la carga. El paro debe quitarle la corriente al motor al instante y sin pretextos.",
+    "focus": [
+      "PARO_EMERG",
+      "E1"
+    ],
+    "tag": [
+      "PARO_EMERG"
+    ],
+    "cast": [
+      {
+        "who": "ramirez",
+        "mood": "shock",
+        "pose": "cover",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "rage",
+        "pose": "stand",
+        "side": "right"
+      }
+    ],
+    "say": "¡Golpeé el botón rojo y esto sigue subiendo!",
+    "boom": "¡CRASH!",
+    "fx": [
+      "sparks",
+      "bolt"
+    ],
+    "at": "paro-emergencia:press",
+    "force": {
+      "on": [
+        "%Q0.0"
+      ]
+    },
+    "states": {
+      "PARO_EMERG": {
+        "latched": true
+      }
+    }
+  },
+  {
+    "kind": "meta",
+    "title": "Piso firme y mercancía segura al final del día",
+    "text": "Terminó la jornada sin contratiempos. El montacargas descansa en planta baja con su puerta abierta, listo para recibir los envíos de mañana. Nivelación milimétrica, llamadas atendidas a tiempo y seguridad total para todo el personal de la tienda.",
+    "focus": [
+      "E1",
+      "PUERTA_ABIERTA"
+    ],
+    "tag": [
+      "E1"
+    ],
+    "cast": [
+      {
+        "who": "ramirez",
+        "mood": "cheer",
+        "pose": "jump"
+      },
+      {
+        "who": "paty",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Cero fallas! Así da gusto operar en bodega.",
+    "at": "cierre"
+  }
+]

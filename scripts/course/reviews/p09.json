@@ -1,0 +1,31 @@
+{
+  "id": 9,
+  "extra": [
+    {
+      "before": "start",
+      "steps": [
+        {
+          "say": "Antes de tocar nada, observa la planta en reposo.",
+          "act": {
+            "none": true
+          },
+          "settle": 0.8,
+          "within": 3,
+          "expect": {
+            "sig": "%Q0.2",
+            "is": false
+          },
+          "title": "La planta en reposo",
+          "ok": "Así es: la luz H1_SIN_AGUA está apagada.",
+          "fail": "No es lo que esperaba: la luz H1_SIN_AGUA debe estar apagada.",
+          "note": "En esta situación la luz H1_SIN_AGUA debe estar apagada. Si no es así, algo falta en cómo se decide esa salida.",
+          "avoid": "No debe pasar lo contrario: la luz H1_SIN_AGUA encendida.",
+          "id": "prueba-1-1",
+          "auto": true
+        }
+      ],
+      "rules": [],
+      "kind": "state"
+    }
+  ]
+}

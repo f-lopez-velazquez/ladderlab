@@ -1,0 +1,124 @@
+[
+  {
+    "kind": "escena",
+    "title": "Conteo de cajas por lote",
+    "text": "En la zona de empaque final, una banda transporta cajas hacia el contenedor de despacho. La máquina debe agrupar lotes de exactamente 4 cajas y detenerse para que el operario cierre el paquete.",
+    "focus": [
+      "M1_BANDA",
+      "SW_LINEA"
+    ],
+    "cast": [
+      {
+        "who": "lupita",
+        "mood": "point",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "idle",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Manos a la obra! Revisemos los equipos antes de ponerlos en marcha.",
+    "at": "reposo-inicial"
+  },
+  {
+    "kind": "uso",
+    "title": "Operación normal del puesto de trabajo",
+    "text": "El operador pulsa los mandos de marcha para iniciar el proceso productivo con seguridad, verificando que los sensores y actuadores respondan en el orden previsto.",
+    "focus": [
+      "SW_LINEA",
+      "M1_BANDA"
+    ],
+    "cast": [
+      {
+        "who": "lupita",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Damos la orden y la máquina arranca de inmediato con suavidad!",
+    "at": "arranque-linea"
+  },
+  {
+    "kind": "maquina",
+    "title": "Comportamiento continuo y señalización",
+    "text": "Controla la banda para contar lotes de 4 cajas con aviso acústico y torreta, deteniendo la marcha hasta que el operario reinicie el ciclo.",
+    "focus": [
+      "M1_BANDA",
+      "BZ_AVISO"
+    ],
+    "cast": [
+      {
+        "who": "lupita",
+        "mood": "happy",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "idle"
+      }
+    ],
+    "speaker": 1,
+    "say": "Señalización clara en el tablero: los actuadores cumplen su ciclo de trabajo.",
+    "at": "reanudar-linea"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "atasco",
+    "title": "Riesgo de daño o falla en la maniobra",
+    "text": "Si el registro de conteo no detiene la banda al alcanzar la meta o se siguen sumando cajas fuera de tiempo, las cajas se amontonan al final de la mesa y caen al piso.",
+    "focus": [
+      "M1_BANDA",
+      "SW_LINEA"
+    ],
+    "tag": [
+      "M1_BANDA"
+    ],
+    "target": "M1_BANDA",
+    "cast": [
+      {
+        "who": "lupita",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "angry",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Alto! ¡El lote ya se completó y la banda sigue empujando!",
+    "at": "paro-linea",
+    "boom": "¡ALTO!"
+  },
+  {
+    "kind": "meta",
+    "title": "Automatización confiable y protegida",
+    "text": "La instalación cumple todas las pautas de seguridad, protege a los operadores, evita mermas de material y supera con éxito la supervisión del puesto.",
+    "focus": [
+      "M1_BANDA",
+      "BZ_AVISO"
+    ],
+    "tag": [
+      "BZ_AVISO"
+    ],
+    "cast": [
+      {
+        "who": "lupita",
+        "mood": "cheer",
+        "pose": "wave"
+      },
+      {
+        "who": "sup",
+        "mood": "happy",
+        "pose": "stand"
+      }
+    ],
+    "say": "¡Excelente trabajo! Proceso estable, seguro y listo para producción.",
+    "at": "reposo-inicial"
+  }
+]

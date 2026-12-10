@@ -1,0 +1,124 @@
+[
+  {
+    "kind": "escena",
+    "title": "Selladora de bolsas con cilindro y lote",
+    "text": "En una línea de empaque de botanas, una selladora neumática baja su barra térmica, sella durante dos segundos y regresa; cada lote de tres bolsas emite un aviso para retirar la caja.",
+    "focus": [
+      "PARO",
+      "CICLO"
+    ],
+    "cast": [
+      {
+        "who": "lety",
+        "mood": "point",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "idle",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Manos a la obra! Revisemos los equipos antes de ponerlos en marcha.",
+    "at": "arranque"
+  },
+  {
+    "kind": "uso",
+    "title": "Operación normal del puesto de trabajo",
+    "text": "El operador pulsa los mandos de marcha para iniciar el proceso productivo con seguridad, verificando que los sensores y actuadores respondan en el orden previsto.",
+    "focus": [
+      "CICLO",
+      "PARO"
+    ],
+    "cast": [
+      {
+        "who": "lety",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Damos la orden y la máquina arranca de inmediato con suavidad!",
+    "at": "sellado"
+  },
+  {
+    "kind": "maquina",
+    "title": "Comportamiento continuo y señalización",
+    "text": "Controla el ciclo de sellado temporizado con cilindro neumático, antirrepetición y conteo de piezas por lote con aviso sonoro.",
+    "focus": [
+      "PARO",
+      "LOTE"
+    ],
+    "cast": [
+      {
+        "who": "lety",
+        "mood": "happy",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "idle"
+      }
+    ],
+    "speaker": 1,
+    "say": "Señalización clara en el tablero: los actuadores cumplen su ciclo de trabajo.",
+    "at": "retorno"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "quemado",
+    "title": "Riesgo de daño o falla en la maniobra",
+    "text": "Si el cilindro se queda abajo más tiempo del debido por falta de temporización, la mordaza caliente quema el plástico, derrite el empaque y genera humo tóxico.",
+    "focus": [
+      "PARO",
+      "CICLO"
+    ],
+    "tag": [
+      "PARO"
+    ],
+    "target": "PARO",
+    "cast": [
+      {
+        "who": "lety",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "angry",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Cuidado! ¡La mordaza caliente está quemando la película de plástico!",
+    "at": "antirrepeticion",
+    "boom": "¡HUMO!"
+  },
+  {
+    "kind": "meta",
+    "title": "Automatización confiable y protegida",
+    "text": "La instalación cumple todas las pautas de seguridad, protege a los operadores, evita mermas de material y supera con éxito la supervisión del puesto.",
+    "focus": [
+      "PARO",
+      "LOTE"
+    ],
+    "tag": [
+      "LOTE"
+    ],
+    "cast": [
+      {
+        "who": "lety",
+        "mood": "cheer",
+        "pose": "wave"
+      },
+      {
+        "who": "sup",
+        "mood": "happy",
+        "pose": "stand"
+      }
+    ],
+    "say": "¡Excelente trabajo! Proceso estable, seguro y listo para producción.",
+    "at": "arranque"
+  }
+]

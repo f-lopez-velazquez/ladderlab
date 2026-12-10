@@ -1,0 +1,124 @@
+[
+  {
+    "kind": "escena",
+    "title": "Fusión de dos líneas con alternancia",
+    "text": "Dos líneas de producción desembocan en una banda de salida compartida. Para evitar atascos en el entronque, las cajas deben fusionarse con alternancia estricta y dar prioridad de paso si una línea se queda sin producto.",
+    "focus": [
+      "BANDA_SALIDA",
+      "LINEA"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "point",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "idle",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Manos a la obra! Revisemos los equipos antes de ponerlos en marcha.",
+    "at": "arranque"
+  },
+  {
+    "kind": "uso",
+    "title": "Operación normal del puesto de trabajo",
+    "text": "El operador pulsa los mandos de marcha para iniciar el proceso productivo con seguridad, verificando que los sensores y actuadores respondan en el orden previsto.",
+    "focus": [
+      "LINEA",
+      "BANDA_SALIDA"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Damos la orden y la máquina arranca de inmediato con suavidad!",
+    "at": "llegada-cajas"
+  },
+  {
+    "kind": "maquina",
+    "title": "Comportamiento continuo y señalización",
+    "text": "Coordina la alternancia entre ambas líneas con memoria de turno, paso libre si una línea se vacía y conteo en la banda de salida.",
+    "focus": [
+      "BANDA_SALIDA",
+      "TORRE"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "happy",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "idle"
+      }
+    ],
+    "speaker": 1,
+    "say": "Señalización clara en el tablero: los actuadores cumplen su ciclo de trabajo.",
+    "at": "libera-linea-a"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "atasco",
+    "title": "Riesgo de daño o falla en la maniobra",
+    "text": "Si ambas líneas de alimentación liberan sus topes simultáneamente en la zona de fusión, las cajas chocan entre sí y se produce un cuello de botella.",
+    "focus": [
+      "BANDA_SALIDA",
+      "LINEA"
+    ],
+    "tag": [
+      "BANDA_SALIDA"
+    ],
+    "target": "BANDA_SALIDA",
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "angry",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Colisión en la intersección! ¡Las dos líneas deben alternar turno!",
+    "at": "cruce-salida-a",
+    "boom": "¡CLONK!"
+  },
+  {
+    "kind": "meta",
+    "title": "Automatización confiable y protegida",
+    "text": "La instalación cumple todas las pautas de seguridad, protege a los operadores, evita mermas de material y supera con éxito la supervisión del puesto.",
+    "focus": [
+      "BANDA_SALIDA",
+      "TORRE"
+    ],
+    "tag": [
+      "TORRE"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "cheer",
+        "pose": "wave"
+      },
+      {
+        "who": "sup",
+        "mood": "happy",
+        "pose": "stand"
+      }
+    ],
+    "say": "¡Excelente trabajo! Proceso estable, seguro y listo para producción.",
+    "at": "arranque"
+  }
+]

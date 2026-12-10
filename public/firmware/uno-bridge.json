@@ -1,0 +1,9 @@
+{
+  "board": "uno",
+  "chip": "ATmega328P",
+  "fqbn": "arduino:avr:uno",
+  "file": "uno-bridge.hex",
+  "flashBytes": 3712,
+  "sha256": "b2efb9268c38960192f62a22d7987fc25539f523f2a8307e97c72437ce069972",
+  "sourceSha256": "fa02d9a2fbb28168bbe703265c24441513e800d6eb20f31e71fed1fb4be1a56b"
+}

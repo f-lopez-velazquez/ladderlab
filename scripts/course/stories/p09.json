@@ -1,0 +1,124 @@
+[
+  {
+    "kind": "escena",
+    "title": "Cisterna y tinaco con protección contra marcha e",
+    "text": "Una electrobomba eleva agua desde la cisterna del piso hacia el tinaco en la azotea. Si la cisterna se queda sin agua, la bomba debe parar de inmediato para no quemarse por marcha en seco.",
+    "focus": [
+      "SW_REPOSICION",
+      "SW_AUTOMATICO"
+    ],
+    "cast": [
+      {
+        "who": "mari",
+        "mood": "point",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "idle",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Manos a la obra! Revisemos los equipos antes de ponerlos en marcha.",
+    "at": "arranque-automatico"
+  },
+  {
+    "kind": "uso",
+    "title": "Operación normal del puesto de trabajo",
+    "text": "El operador pulsa los mandos de marcha para iniciar el proceso productivo con seguridad, verificando que los sensores y actuadores respondan en el orden previsto.",
+    "focus": [
+      "SW_AUTOMATICO",
+      "SW_REPOSICION"
+    ],
+    "cast": [
+      {
+        "who": "mari",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Damos la orden y la máquina arranca de inmediato con suavidad!",
+    "at": "iniciar-consumo"
+  },
+  {
+    "kind": "maquina",
+    "title": "Comportamiento continuo y señalización",
+    "text": "Controla el llenado automático del tinaco por histéresis y protege la bomba bloqueando el encendido si la cisterna no tiene nivel suficiente.",
+    "focus": [
+      "SW_REPOSICION",
+      "H1_BOMBEANDO"
+    ],
+    "cast": [
+      {
+        "who": "mari",
+        "mood": "happy",
+        "pose": "stand"
+      },
+      {
+        "who": "sup",
+        "mood": "idle"
+      }
+    ],
+    "speaker": 1,
+    "say": "Señalización clara en el tablero: los actuadores cumplen su ciclo de trabajo.",
+    "at": "bombeando-tinaco"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "seco",
+    "title": "Riesgo de daño o falla en la maniobra",
+    "text": "Si la bomba enciende cuando la cisterna está vacía, el impulsor gira en seco, se recalienta en segundos y el sello mecánico termina completamente destruido.",
+    "focus": [
+      "SW_REPOSICION",
+      "SW_AUTOMATICO"
+    ],
+    "tag": [
+      "SW_REPOSICION"
+    ],
+    "target": "SW_REPOSICION",
+    "cast": [
+      {
+        "who": "mari",
+        "mood": "shock",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "angry",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Peligro de bomba en seco! ¡Cisterna vacía sin agua!",
+    "at": "arranque-automatico",
+    "boom": "¡SSSS!"
+  },
+  {
+    "kind": "meta",
+    "title": "Automatización confiable y protegida",
+    "text": "La instalación cumple todas las pautas de seguridad, protege a los operadores, evita mermas de material y supera con éxito la supervisión del puesto.",
+    "focus": [
+      "SW_REPOSICION",
+      "H1_BOMBEANDO"
+    ],
+    "tag": [
+      "H1_BOMBEANDO"
+    ],
+    "cast": [
+      {
+        "who": "mari",
+        "mood": "cheer",
+        "pose": "wave"
+      },
+      {
+        "who": "sup",
+        "mood": "happy",
+        "pose": "stand"
+      }
+    ],
+    "say": "¡Excelente trabajo! Proceso estable, seguro y listo para producción.",
+    "at": "arranque-automatico"
+  }
+]

@@ -1,0 +1,183 @@
+[
+  {
+    "kind": "escena",
+    "title": "Día pesado en la bodega de dos pisos",
+    "text": "Beto recibe las cajas en la planta baja y debe subirlas al segundo piso para separar las piezas rojas especiales del resto del surtido. Todo tiene que fluir sin que nada se atore ni se estrelle en el camino.",
+    "focus": [
+      "BANDA_A",
+      "ELEVADOR"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "happy",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "point",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Beto, las rojas van al rack B y las demás al almacén general!",
+    "at": "arranque"
+  },
+  {
+    "kind": "uso",
+    "title": "Arranque firme con el botón verde",
+    "text": "Beto presiona el botón verde de marcha para activar el sistema y la luz indicadora confirma que todo empieza a rodar. Las bandas despiertan y la plataforma queda lista para recibir la primera carga del turno.",
+    "focus": [
+      "S1_MARCHA",
+      "H1_MARCHA"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "pose": "press",
+        "mood": "happy"
+      }
+    ],
+    "say": "¡Un toque a la marcha y la nave cobra vida!",
+    "at": "arranque:press"
+  },
+  {
+    "kind": "maquina",
+    "title": "Entrega coordinada en dos niveles",
+    "text": "La banda baja acerca cada caja hasta la entrada del elevador y se detiene en seco. La plataforma sube con la carga, la pasa con cuidado a la banda alta del segundo piso y desciende de inmediato a esperar la siguiente.",
+    "focus": [
+      "ELEVADOR",
+      "BANDA_B"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "point",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "idle",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "Sube, entrega arriba y baja puntual sin perder el ritmo.",
+    "at": "transferencia-alta"
+  },
+  {
+    "kind": "maquina",
+    "title": "El ojo detector aparta las rojas",
+    "text": "Arriba, el sensor óptico vigila cada paquete que pasa. Si descubre una caja roja, acciona el brazo desviador para empujarla al rack B; las cajas comunes siguen su camino derechitas hasta el almacén del rack A.",
+    "focus": [
+      "SENSOR_ROJO",
+      "DESVIADOR"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "cheer"
+      }
+    ],
+    "say": "¡Caja roja detectada, directo al desvío especial!",
+    "at": "caja-roja-desviador"
+  },
+  {
+    "kind": "peligro",
+    "peligro": "caida",
+    "title": "Caja al vacío por foso abierto",
+    "text": "La banda baja siguió empujando cajas cuando la plataforma todavía estaba en el segundo piso. El paquete cayó de lleno al foso vacío, reventando el cartón contra el piso de concreto de la bodega.",
+    "focus": [
+      "BANDA_A",
+      "ELEVADOR"
+    ],
+    "tag": [
+      "BANDA_A",
+      "ELEVADOR"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "shock",
+        "pose": "cover",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "rage",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡La banda aventó la caja con el elevador arriba!",
+    "at": "subida-elevador",
+    "fx": [
+      "boxfall",
+      "warn"
+    ],
+    "force": {
+      "on": [
+        "%Q0.0"
+      ]
+    }
+  },
+  {
+    "kind": "peligro",
+    "peligro": "general",
+    "title": "Caja roja sin desviar al rack B",
+    "text": "El sensor no detectó el color o el desviador no actuó a tiempo, así que la caja roja terminó en el rack A junto a la mercancía normal. Mezclar producto dañado o especial con el lote general frena todo el despacho.",
+    "focus": [
+      "SENSOR_ROJO",
+      "DESVIADOR"
+    ],
+    "tag": [
+      "SENSOR_ROJO",
+      "DESVIADOR"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "worry",
+        "pose": "back",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "angry",
+        "side": "right"
+      }
+    ],
+    "speaker": 1,
+    "say": "¡Se fue una roja al rack equivocado por no activar el desvío!",
+    "at": "primer-rack",
+    "fx": [
+      "warn"
+    ]
+  },
+  {
+    "kind": "meta",
+    "title": "Almacén clasificado y turno en paz",
+    "text": "Cada caja llegó a su estante correspondiente sin caídas ni choques. Al concluir el día, Beto oprime el botón de paro, todo se detiene en orden y la planta queda en perfecto reposo para mañana.",
+    "focus": [
+      "S2_PARO",
+      "RACK_A",
+      "RACK_B"
+    ],
+    "cast": [
+      {
+        "who": "beto",
+        "mood": "cheer",
+        "pose": "jump",
+        "side": "left"
+      },
+      {
+        "who": "sup",
+        "mood": "happy",
+        "side": "right"
+      }
+    ],
+    "speaker": 0,
+    "say": "¡Ni una pieza al foso y cada rack con sus cajas correctas!",
+    "at": "prueba-seguridad-paro:press"
+  }
+]
